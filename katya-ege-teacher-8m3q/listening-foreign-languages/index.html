@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Иностранные языки · Аудирование ЕГЭ</title>
+<style>
+:root{color-scheme:light;--bg:#f1f3ec;--paper:#fffef8;--ink:#182e26;--muted:#4f6257;--line:#cad5c8;--green:#184e3d;--accent:#def0c7;--error:#8c3031;--error-bg:#fbe8e4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+button,select{font:inherit}
+button,summary,select{cursor:pointer}
+:focus-visible{outline:3px solid #226954;outline-offset:3px}
+[hidden]{display:none!important}
+.page{width:min(1120px,calc(100% - 40px));margin:26px auto 52px}
+.heading{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:18px}
+.label{font-size:.77rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
+h1,h2,p{margin:0}
+h1{font:500 clamp(2.12rem,5vw,3.75rem)/1 Georgia,serif;letter-spacing:-.045em;margin-top:7px}
+h2{font:500 clamp(1.65rem,3vw,2.3rem)/1.12 Georgia,serif;margin:5px 0 12px}
+.total{color:var(--muted);font-size:.9rem;white-space:nowrap}
+.layout{display:grid;grid-template-columns:255px minmax(0,1fr);gap:16px;align-items:start}
+.sidebar{display:grid;gap:12px}
+.nav,.panel,.extra{border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+.nav{padding:8px;display:grid;gap:4px}
+.tab{padding:9px 11px;text-align:left;background:none;border:1px solid transparent;border-radius:10px;color:inherit}
+.tab strong,.tab small{display:block}
+.tab small{color:var(--muted)}
+.tab[aria-current=true]{background:var(--accent);border-color:#aabf94}
+.tab:hover{border-color:#aabf94}
+.panel{padding:22px 25px}
+.panel-head{padding-bottom:13px;border-bottom:1px solid var(--line)}
+.instructions{color:var(--muted);font-size:.92rem}
+.player{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:13px}
+audio{width:min(100%,475px);height:40px}
+.player a{color:var(--green);font-size:.88rem}
+.statements{padding-left:1.6rem;margin:14px 0}
+.statements li{padding-left:.24rem;margin:4px 0}
+.answers{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.answers label{display:grid;gap:4px;text-align:center;font-weight:700}
+select{width:100%;min-height:37px;border:1px solid #aebfb0;border-radius:8px;background:white;color:var(--ink);padding:3px 5px}
+.judgment{display:grid;grid-template-columns:22px 1fr minmax(128px,155px);gap:9px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.legend{margin:12px 0 0;font-size:.9rem;color:var(--muted)}
+fieldset{margin:0;padding:9px 0 12px;border:0;border-bottom:1px solid var(--line);min-width:0}
+legend{padding:10px 0 0;font-weight:680}
+.options{display:flex;gap:6px;flex-wrap:wrap}
+.choice{display:flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid var(--line);border-radius:8px;background:white;cursor:pointer}
+.choice:has(:checked){background:#edf4e8;border-color:#6d9a77}
+.choice input{accent-color:var(--green);margin:0}
+[data-mark=right]{background:var(--accent)!important;border-color:#8cad76!important}
+[data-mark=wrong]{background:var(--error-bg)!important;border-color:#dba3a0!important}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.actions button{border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);padding:7px 13px}
+.actions button[type=submit]{background:var(--green);border-color:var(--green);color:white;font-weight:680}
+.result{margin-top:12px;padding:10px 13px;border-radius:9px;background:#edf4e8}
+.result:empty{display:none}
+.result[data-error=true],.audio-error{background:var(--error-bg);color:var(--error)}
+details{padding:10px 13px}
+summary{color:var(--green);font-weight:700}
+.review{margin-top:12px;padding-inline:0;border-top:1px solid var(--line)}
+details p{margin-top:8px}
+.extra{font-size:.9rem}
+.extra ul{padding-left:1.25rem;margin:8px 0 3px}
+.audio-error{margin-top:8px;padding:6px 9px;border-radius:6px}
+@media(max-width:730px){
+ .page{width:calc(100% - 24px);margin-top:17px}
+ .layout{grid-template-columns:1fr}
+ .nav{grid-template-columns:1fr 1fr}
+ .heading{align-items:start;flex-direction:column;gap:5px}
+ .panel{padding:16px}
+ .extra{display:inline-block}
+}
+@media(max-width:440px){
+ .answers{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .judgment{grid-template-columns:19px minmax(0,1fr)}
+ .judgment select{grid-column:2}
+ .options{display:grid}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="heading">
+    <div><div class="label">ЕГЭ · письменная часть · аудирование</div><h1>Иностранные языки</h1></div>
+    <div><a href="../?v=20261129a">← Katya EGE - Teacher</a><p class="total" id="total"></p></div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <nav class="nav" id="nav" aria-label="Записи"></nav>
+      <details class="extra">
+        <summary>Перед прослушиванием</summary>
+        <p lang="en">Which matters most when you learn a language: travel, work or culture?</p>
+        <ul>
+          <li><b lang="en">career opportunities</b> — возможности для карьеры</li>
+          <li><b lang="en">language barrier</b> — языковой барьер</li>
+          <li><b lang="en">native speaker</b> — носитель языка</li>
+          <li><b lang="en">interpreter</b> — устный переводчик</li>
+        </ul>
+        <p lang="en">Which phrase describes a problem? Which one names a job?</p>
+      </details>
+      <details class="extra">
+        <summary>После прослушивания</summary>
+        <p lang="en">Would you study German or Chinese? Give one reason from the recordings and one of your own.</p>
+        <p lang="en">Then summarise one tip from the interpreter and explain how you could use it.</p>
+      </details>
+    </aside>
+    <main class="panel">
+      <div class="panel-head">
+        <div class="label" id="section"></div>
+        <h2 id="title" lang="en" tabindex="-1"></h2>
+        <p class="instructions" id="instructions"></p>
+        <div class="player">
+          <audio id="audio" controls preload="metadata" aria-label="Запись для задания"></audio>
+          <a id="audio-link" target="_blank" rel="noopener">Открыть MP3 отдельно</a>
+        </div>
+        <p class="audio-error" id="audio-error" hidden>Аудио не загрузилось. Обновите страницу или откройте MP3 отдельно.</p>
+      </div>
+      <form id="form">
+        <div id="questions" lang="en"></div>
+        <div class="actions">
+          <button type="submit">Проверить</button>
+          <button type="button" id="reset" hidden>Начать заново</button>
+        </div>
+      </form>
+      <div class="result" id="result" role="status" aria-live="polite"></div>
+      <details class="review" id="transcript" hidden>
+        <summary>Скрипт записи</summary>
+        <div id="script-text" lang="en"></div>
+      </details>
+    </main>
+  </div>
+</div>
+<script id="exam-data" type="application/json">[
+  {
+    "id": "german",
+    "kind": "matching",
+    "variant": 24,
+    "title": "Learning German",
+    "short": "Немецкий язык",
+    "audio": "audio/german.mp3",
+    "section": "Задание 1",
+    "key": [
+      "4",
+      "7",
+      "5",
+      "6",
+      "2",
+      "3"
+    ],
+    "items": [
+      "You can’t learn the German language quickly.",
+      "Knowing German offers you more career opportunities.",
+      "I learn German because I’m attracted by the culture.",
+      "German isn’t as difficult as you may think.",
+      "Writers, philosophers and scientists need to learn German.",
+      "Some unique academic books exist only in German.",
+      "German is almost an impossible language to learn."
+    ],
+    "script": [
+      "Speaker A. I'd like to debunk the myth that German is especially hard. Despite all the jokes that are being made about it being an impossible language, if you are an English speaker, you are actually already quite advantaged because German and English share the same roots. Consequently, there are many thousands of words which are closely related. Besides, there's no new alphabet to learn, unlike in Chinese or Japanese. So it's not that hard after all.",
+      "Speaker B. I honestly don't understand why some people might want to learn German. Isn't there a more comfortable and fun way to pass your time than studying this complex language? I mean, there are four noun cases, endless verb conjugations, umlauts and grammar rules with more exceptions than rules. Mark Twain said a person who has not studied German can form no idea of what a perplexing language it is, and I agree with him here.",
+      "Speaker C. They say Germany is the country of poets and thinkers. I'm definitely not a poet, but I'd like to become a scientist in the future. That's why I learned German. You see, a large percentage of the world's most impressive achievements belong to Germany. Over 100 Nobel prizes have gone to Germans for accomplishments in physics, medicine, chemistry and other areas. I'd love to read their famous publications in their native language.",
+      "Speaker D. I guess everybody knows that there are a lot of award-winning scientists born in Germany, so it doesn't come as a surprise that German is very important in the academic community. As far as I know, it ranks second as the most commonly used scientific language. The German book market is the third largest in the world. Few of these books that are translated into other languages, so knowing German will give me access to them.",
+      "Speaker E. My friends and I attend courses of German at our local linguistic centre. I'm a rather ambitious person and I hope knowing German will help me go up the career ladder faster. You know, Germany is the biggest economy within the European Union and the fourth largest worldwide. Knowing the language of your German business partners can greatly improve your chances for effective communication and successful professional relationships.",
+      "Speaker F. I learn German because I'm interested in art and literature. Though Germans have a reputation for being left-brained and analytical, the German-speaking world has also produced some of the greatest literary, musical, artistic and philosophical minds in human history. For instance, it is the language of Goethe, Kafka, Brecht and Mahn. I want the real thing. I want to read my favourite authors in the original, so I learn German with pleasure."
+    ]
+  },
+  {
+    "id": "chinese",
+    "kind": "matching",
+    "variant": 25,
+    "title": "Learning Chinese",
+    "short": "Китайский язык",
+    "audio": "audio/chinese.mp3",
+    "section": "Задание 1",
+    "key": [
+      "6",
+      "4",
+      "1",
+      "2",
+      "7",
+      "5"
+    ],
+    "items": [
+      "Learning Chinese is simpler than many people think.",
+      "I agreed to learn Chinese for a better career.",
+      "Chinese is the most romantic language in the world.",
+      "I don’t see good reasons for learning Chinese.",
+      "Knowing Chinese you may see China’s hidden culture.",
+      "I need a good teacher to learn Chinese.",
+      "Modern technologies make learning Chinese easier."
+    ],
+    "script": [
+      "Speaker A. I live in a small town where there are few opportunities to learn such an exotic language as Chinese. I don't think textbooks and internet podcasts are enough to start learning such a difficult language. You still need a teacher. I hope one day I'll be able to learn Chinese because it's an exciting language, very beautiful and a great way to train your brain. Moreover, if you speak Chinese well enough, you have a wider choice in the job market.",
+      "Speaker B. I honestly don't understand why people choose to learn Chinese as a foreign language. They say there are a lot of native speakers of Chinese, but in my opinion, European languages are the ones of business, art and literature. Besides, Chinese is incredibly hard as it's composed of pictograms and semi-phonetic ideograms. So it's difficult, impractical and it's also impossible to find a good textbook or a professional teacher to learn it.",
+      "Speaker C. When I tell people that I learn Chinese, they are usually very surprised because they think Chinese is a very difficult language to learn. They are even more surprised when. I say it's a stereotype. Well, I admit there are languages easier to learn than Chinese, but still, apart from the writing system, it's not that hard. Chinese has no cases, no genders, and simple grammar. It also treats tenses in a very simplistic way, unlike other languages.",
+      "Speaker D. The Chinese language is high in demand now, so my parents advise me to try and learn it. School is not difficult for me, so I have a lot of free time on my hands. I think I'll try learning Chinese, and I hope I'll be good at it. The truth is, of all the things you can do with your spare time, learning Mandarin Chinese is one of the best investments you can make. I'm sure it will look good on my CV and will help me to climb the career ladder.",
+      "Speaker E. I want to try to learn Chinese. There are courses of Chinese in our local linguistic centre, so I think it's a wonderful opportunity for me. I've read it on the internet that now there are very effective ways to learn Chinese faster with the help of computer programmes. Huge dictionaries and poorly recorded tapes have long been forgotten. I hope computer-based learning will help me master the Chinese language quicker and without problems.",
+      "Speaker F. Not many people know this, but while much of the world shares a common online space, this is not the case for China. Due to government restrictions and the ever- present language barrier, China's internet sites are largely inaccessible to outsiders. The Chinese internet is full of its own unique multimedia, memes and other content virtually unknown to the rest of the world. I want to have access to this stuff, so I do my best to learn Chinese."
+    ]
+  },
+  {
+    "id": "dialogue",
+    "kind": "judgment",
+    "variant": 21,
+    "title": "Jack and Amanda",
+    "short": "Диалог о поездке",
+    "audio": "audio/dialogue.mp3",
+    "section": "Задание 2",
+    "key": [
+      "2",
+      "1",
+      "3",
+      "2",
+      "1",
+      "3",
+      "1"
+    ],
+    "items": [
+      "Jack has come back from a five-month trip.",
+      "Jack has visited several countries in Asia.",
+      "It was Jack’s first visit to Japan.",
+      "In Asia Jack stayed in expensive hotels.",
+      "Jack was satisfied with public transport in Asia.",
+      "Jack wants to go to Asia one more time.",
+      "Amanda and Jack are going to meet tomorrow."
+    ],
+    "script": [
+      "Amanda: Hi, Jack. Long time no see.",
+      "Jack: Oh, hi, Amanda. It's good to see you. You look great.",
+      "Amanda: Thank you very much. How are you getting on?",
+      "Jack: Not bad, thanks. I've just come back from my backpacking trip around Asia.",
+      "Amanda: Really? It sounds exciting. How long were you there?",
+      "Jack: I was there for two months only. I wish I had spent more time there, really. Two months isn't enough to see everything there. You need at least five months, I think. But I didn't have so much time and so much money, sorry to say.",
+      "Amanda: Well, two months is better than nothing, right? Which places did you visit? I bet you've been everywhere.",
+      "Jack: Well, I started with Bangkok, and then I went to Vietnam and Hong Kong. I also visited royal palaces and national parks in South Korea, and climbed to the summit of Mount Fuji in Japan.",
+      "Amanda: You're so lucky. Where did you stay on your tour?",
+      "Jack: I couldn't afford any expensive accommodation after all, I'm only a student, remember? So I stayed mainly in cheap hostels, along with a lot of other young people.",
+      "Amanda: You must have made many friends then.",
+      "Jack: Kind of. We may never meet ever again, but we had a very good time together there and then.",
+      "Amanda: How did you travel?",
+      "Jack: When I arrived in a city, I mainly used public transport. It's quite good in most Asian countries. At least it was in my experience. Of course, I took planes to go from one country to another.",
+      "Amanda: Did you have any problems while travelling? There are lots of frightening stories in travel blogs, you know.",
+      "Jack: Well, I was afraid about the language barrier, but it wasn't a problem at all. Most people seem to understand English and can speak it at least a little. That was enough for me. Maybe my only big problem was the insects.",
+      "Amanda: So, how do you feel on coming back to London?",
+      "Jack: You know, Amanda, once you've got the travel bug, it becomes very hard to stay in one place for too long. I've got itchy feet now. I wish I could go travelling again.",
+      "Amanda: Well, Jack, maybe next summer. The new academic year starts in two weeks.",
+      "Jack: Yeah, I know. Look, Amanda, I've got to go now. But if you wish to learn more about my adventures, we can have dinner together. How about tomorrow evening?",
+      "Amanda: Sounds good to me. I'd love to learn more about your adventures. Give me a ring so that we can agree about the restaurant and the exact time.",
+      "Jack: I will. Bye for now.",
+      "Amanda: Bye."
+    ]
+  },
+  {
+    "id": "interview",
+    "kind": "choice",
+    "variant": 1,
+    "title": "Interview with Liza May",
+    "short": "Интервью с переводчицей",
+    "audio": "audio/interview.mp3",
+    "section": "Задания 3–9",
+    "key": [
+      "3",
+      "2",
+      "3",
+      "1",
+      "2",
+      "3",
+      "1"
+    ],
+    "items": [
+      [
+        "What do we learn about Liza May at the beginning of the interview?",
+        "She will advertise her first book.",
+        "She has her own radio program.",
+        "She is a well-known specialist in her area."
+      ],
+      [
+        "Liza thinks interpretation is harder than translation because interpreters have to …",
+        "work while standing in one place.",
+        "translate in two directions in real-time.",
+        "express their emotions."
+      ],
+      [
+        "What does Liza point out about becoming an interpreter?",
+        "It’s too expensive.",
+        "It takes too much time.",
+        "It may require extra courses."
+      ],
+      [
+        "What does Liza NOT list as a reason for a growing demand for interpreters in the USA?",
+        "They get an exceptionally high salary.",
+        "The immigration rate to the USA is high.",
+        "The USA trades with many countries."
+      ],
+      [
+        "According to Liza, where can future interpreters get work experience?",
+        "By working as tour guides.",
+        "As unpaid volunteers.",
+        "By starting an import business."
+      ],
+      [
+        "Liza thinks an interpreter must be …",
+        "opinionated.",
+        "emotional.",
+        "accurate."
+      ],
+      [
+        "Liza advises future interpreters to …",
+        "watch TV in a foreign language.",
+        "ignore the cultural aspect of a language.",
+        "use smartphone translation apps."
+      ]
+    ],
+    "script": [
+      "Interviewer: Good afternoon, everybody and welcome to our weekly programme ‘Your Dream Job’. Today in our studio we have Lisa May, a famous translator and interpreter, who has recently published her second textbook on interpretation. Hello Lisa.",
+      "Lisa May: Good afternoon, everyone. Thank you for inviting me here today.",
+      "Interviewer: My first question is about the difference between translation and interpretation. Which one is more difficult?",
+      "Lisa May: Well, an interpreter is someone who translates spoken words in two directions. An interpreter should be able to act spontaneously, since most of the time specialists work without any reference material or resources. Interpreters are also a bridge between two or more people, as the specialist has to translate the tone, emotions and intentions of the speakers. And that's not easy!",
+      "Interviewer: Is it hard to become an interpreter then?",
+      "Lisa May: In order to become an interpreter, you would need at least a bachelor's degree in a foreign language or a specific area in which you want to work. To improve your job prospects, you can consider getting a master's degree or taking some postgraduate courses, which takes about two more years. In case you want to work in a specific industry, you should consider undergoing specialised training, which means extra expenses. For example, a medical interpreter certificate will cost you around $500 and take about 40 hours of training.",
+      "Interviewer: Are interpreters in high demand now?",
+      "Lisa May: According to statistics, between 2010 and 2020, the American interpreter job market has grown by about 40%. That's a lot faster than the average for all occupations in the USA. This is happening because more and more foreigners are coming to the USA. Moreover, the country's growing international trade also needs plenty of interpreters.",
+      "Interviewer: As far as I understand, work experience is important for an interpreter. How can a beginner get it?",
+      "Lisa May: I think aspiring interpreters shouldn't overlook the advantages of volunteer opportunities. There are many places which offer opportunities for polishing your interpretation skills while volunteering. Many of these opportunities are in the medical field, although there are some for future court or business interpreters as well. Internships, both paid and unpaid, can also help.",
+      "Interviewer: What do you think a good interpreter must be like?",
+      "Lisa May: I'd say that truly successful interpreters never editorialize. You must resign yourself to expressing only what the speaker is saying. You can learn a lot as an interpreter by being a fly on the wall through whom the whole conversation flows. However, you need to keep your own thoughts silent, acting only as a voice for others. Even if you strongly disagree with what's being said, your job is to render it accurately, without commentary. And it's not just the words you say — you'll need to control your facial expressions as well, so that you don't colour the speaker's meaning in any way. And it goes without saying that the conversations you interpret must remain confidential.",
+      "Interviewer: What's your final tip for future interpreters?",
+      "Lisa May: You must definitely keep up to date with both your native and foreign languages and pay attention to new or unfamiliar words and expressions. Also, you should remember that language is more than just words and expressions. You have to learn a language in its ever-evolving cultural context. Foreign movies and TV shows are a convenient way to understand not just the language but also the people who speak it.",
+      "Interviewer: Thank you, Lisa.",
+      "Lisa May: Thank you."
+    ]
+  }
+]</script>
+<script>
+'use strict';
+const exercises = JSON.parse(document.getElementById('exam-data').textContent);
+const byId = id => document.getElementById(id);
+const letters = 'ABCDEFG';
+const judgments = ['True', 'False', 'Not stated'];
+const instructions = {
+  matching: 'Прослушайте запись дважды. Для каждого говорящего A–F выберите утверждение 1–7. Одно утверждение лишнее, номера ответов не повторяются.',
+  judgment: 'Прослушайте диалог дважды. Для каждого утверждения A–G выберите 1, 2 или 3.',
+  choice: 'Прослушайте интервью дважды. Для каждого вопроса 3–9 выберите один ответ.'
+};
+const storageKey = 'ege-foreign-languages-listening-v1';
+let state = {};
+try { state = JSON.parse(localStorage.getItem(storageKey) || '{}') || {}; } catch {}
+let current = 0;
+const audio = byId('audio');
+const questions = byId('questions');
+const result = byId('result');
+const transcript = byId('transcript');
+const form = byId('form');
+
+function node(tag, text, className) {
+  const element = document.createElement(tag);
+  if (text) element.textContent = text;
+  if (className) element.className = className;
+  return element;
+}
+
+function save() {
+  try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch {}
+}
+
+function progress() {
+  const finished = exercises.filter(exercise => state[exercise.id]?.checked).length;
+  byId('total').textContent = 'Проверено записей: ' + finished + ' из ' + exercises.length;
+}
+
+function numberSelect(index, names, label, initial) {
+  const select = node('select');
+  select.name = 'answer-' + index;
+  select.setAttribute('aria-label', label);
+  select.append(new Option('—', ''));
+  names.forEach((name, index) => select.append(new Option(name, String(index + 1))));
+  select.value = initial || '';
+  return select;
+}
+
+function renderQuestions(exercise, answers) {
+  questions.replaceChildren();
+  if (exercise.kind === 'matching') {
+    const list = node('ol', '', 'statements');
+    exercise.items.forEach(text => list.append(node('li', text)));
+    const grid = node('div', '', 'answers');
+    exercise.key.forEach((_, index) => {
+      const label = node('label', letters[index]);
+      label.append(numberSelect(index, ['1', '2', '3', '4', '5', '6', '7'], 'Speaker ' + letters[index], answers[index]));
+      grid.append(label);
+    });
+    questions.append(list, grid);
+    return;
+  }
+  if (exercise.kind === 'judgment') {
+    questions.append(node('p', '1 — True · 2 — False · 3 — Not stated', 'legend'));
+    exercise.items.forEach((text, index) => {
+      const row = node('label', '', 'judgment');
+      row.append(node('b', letters[index]), node('span', text),
+        numberSelect(index, judgments.map((value, i) => (i + 1) + ' — ' + value), letters[index] + '. ' + text, answers[index]));
+      questions.append(row);
+    });
+    return;
+  }
+  exercise.items.forEach(([text, ...options], index) => {
+    const group = node('fieldset');
+    group.append(node('legend', (index + 3) + '. ' + text));
+    const row = node('div', '', 'options');
+    options.forEach((text, option) => {
+      const label = node('label', '', 'choice');
+      const radio = node('input');
+      radio.type = 'radio';
+      radio.name = 'answer-' + index;
+      radio.value = String(option + 1);
+      radio.checked = radio.value === answers[index];
+      label.append(radio, node('span', (option + 1) + '. ' + text));
+      row.append(label);
+    });
+    group.append(row);
+    questions.append(group);
+  });
+}
+
+function readAnswers(exercise) {
+  const data = new FormData(form);
+  return exercise.key.map((_, index) => data.get('answer-' + index) || '');
+}
+
+function showReview(exercise, entry) {
+  const correct = exercise.key.filter((value, index) => entry.answers[index] === value).length;
+  const key = exercise.key.map((value, index) => {
+    const label = exercise.kind === 'choice' ? index + 3 : letters[index];
+    return label + ' → ' + value;
+  }).join(' · ');
+  result.dataset.error = 'false';
+  result.replaceChildren(node('strong', 'Верно ' + correct + ' из ' + exercise.key.length), node('div', 'Ключ: ' + key));
+  questions.querySelectorAll('input, select').forEach(input => {
+    const index = Number(input.name.split('-')[1]);
+    const expected = exercise.key[index];
+    if (input.tagName === 'SELECT') input.dataset.mark = input.value === expected ? 'right' : 'wrong';
+    if (input.type === 'radio' && input.value === expected) input.parentElement.dataset.mark = 'right';
+    if (input.type === 'radio' && input.checked && input.value !== expected) input.parentElement.dataset.mark = 'wrong';
+    input.disabled = true;
+  });
+  transcript.hidden = false;
+  byId('script-text').replaceChildren(...exercise.script.map(line => node('p', line)));
+  byId('reset').hidden = false;
+  form.querySelector('[type=submit]').hidden = true;
+}
+
+function openExercise(index, moveFocus = false) {
+  current = index;
+  const exercise = exercises[index];
+  const entry = state[exercise.id];
+  Array.from(byId('nav').children).forEach((button, position) => {
+    button.setAttribute('aria-current', String(position === index));
+  });
+  byId('section').textContent = exercise.section + ' · Вариант ' + exercise.variant;
+  byId('title').textContent = exercise.title;
+  byId('instructions').textContent = instructions[exercise.kind];
+  byId('audio-error').hidden = true;
+  if (audio.getAttribute('src') !== exercise.audio) {
+    audio.pause();
+    audio.src = exercise.audio;
+    byId('audio-link').href = exercise.audio;
+  } else if (audio.error) {
+    byId('audio-error').hidden = false;
+  }
+  result.replaceChildren();
+  result.dataset.error = 'false';
+  transcript.hidden = true;
+  transcript.open = false;
+  byId('script-text').replaceChildren();
+  form.querySelector('[type=submit]').hidden = false;
+  byId('reset').hidden = true;
+  renderQuestions(exercise, entry?.answers || []);
+  if (entry?.checked) showReview(exercise, entry);
+  progress();
+  if (moveFocus) byId('title').focus();
+}
+
+audio.addEventListener('error', () => { byId('audio-error').hidden = false; });
+form.addEventListener('change', () => {
+  const exercise = exercises[current];
+  state[exercise.id] = { answers: readAnswers(exercise), checked: false };
+  result.replaceChildren();
+  save();
+});
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const exercise = exercises[current];
+  if (state[exercise.id]?.checked) return;
+  const answers = readAnswers(exercise);
+  if (answers.includes('') || (exercise.kind === 'matching' && new Set(answers).size !== answers.length)) {
+    result.dataset.error = 'true';
+    result.textContent = answers.includes('') ? 'Укажите ответ для каждого пункта.' : 'Используйте каждый номер только один раз.';
+    return;
+  }
+  const entry = { answers, checked: true };
+  state[exercise.id] = entry;
+  save();
+  showReview(exercise, entry);
+  progress();
+  byId('reset').focus();
+});
+byId('reset').addEventListener('click', () => {
+  const exercise = exercises[current];
+  delete state[exercise.id];
+  save();
+  audio.pause();
+  if (audio.readyState) audio.currentTime = 0;
+  openExercise(current, true);
+});
+exercises.forEach((exercise, index) => {
+  const button = node('button', '', 'tab');
+  button.type = 'button';
+  button.append(node('strong', exercise.short), node('small', exercise.section + ' · Вариант ' + exercise.variant));
+  button.addEventListener('click', () => openExercise(index, true));
+  byId('nav').append(button);
+});
+openExercise(0);
+</script>
+</body>
+</html>
