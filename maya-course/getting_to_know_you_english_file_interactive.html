@@ -1,0 +1,1892 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex,nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Getting to Know You | English File Pre-Intermediate</title>
+  <style>
+    :root {
+      --teal: #00a7b8;
+      --teal-dark: #087984;
+      --cyan: #55c8ef;
+      --green: #9dca2e;
+      --pink: #df2385;
+      --ink: #101319;
+      --muted: #61707d;
+      --paper: rgba(255,255,255,.94);
+      --line: rgba(17,24,39,.12);
+      --shadow: 0 18px 55px rgba(13, 55, 68, .24);
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: #effbfc;
+      overflow: hidden;
+    }
+
+    .app {
+      min-height: 100vh;
+      position: relative;
+      background-image: linear-gradient(90deg, rgba(255,255,255,.12), rgba(255,255,255,.08)), url("media/getting-to-know-you/cover.png");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 8px;
+      left: 10px;
+      right: 10px;
+      z-index: 20;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      pointer-events: none;
+    }
+
+    .badge {
+      pointer-events: auto;
+      border: 1px solid rgba(255,255,255,.75);
+      background: rgba(255,255,255,.88);
+      color: var(--teal-dark);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-weight: 800;
+      font-size: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.08);
+      backdrop-filter: blur(8px);
+      white-space: nowrap;
+    }
+
+    .progress {
+      width: min(260px, 28vw);
+      height: 6px;
+      background: rgba(255,255,255,.68);
+      border-radius: 999px;
+      overflow: hidden;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,.06);
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--teal), var(--pink));
+      transition: width .25s ease;
+    }
+
+    .side {
+      position: fixed;
+      top: 12px;
+      left: 10px;
+      z-index: 15;
+      width: 124px;
+      display: grid;
+      gap: 5px;
+    }
+
+    .nav-btn {
+      border: 0;
+      border-radius: var(--radius);
+      padding: 7px 8px;
+      color: #fff;
+      background: rgba(0, 148, 165, .92);
+      box-shadow: 0 8px 20px rgba(0, 85, 98, .18);
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 11px;
+      text-align: left;
+      letter-spacing: .01em;
+    }
+
+    .nav-btn:hover, .nav-btn.active { background: var(--pink); transform: translateX(2px); }
+    .nav-btn small { display: none; }
+
+    .home-note {
+      position: fixed;
+      left: 148px;
+      bottom: 12px;
+      z-index: 10;
+      width: min(520px, calc(100vw - 172px));
+      padding: 10px 12px;
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.82);
+      box-shadow: 0 10px 28px rgba(0,0,0,.10);
+      backdrop-filter: blur(8px);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .home-cover {
+      position: fixed;
+      left: 148px;
+      right: 12px;
+      top: 12px;
+      bottom: 76px;
+      z-index: 9;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #fff;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,.8);
+    }
+
+    .home-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .home-start {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      border: 0;
+      border-radius: var(--radius);
+      padding: 13px 18px;
+      background: var(--pink);
+      color: #fff;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(223,35,133,.25);
+    }
+
+    .panel {
+      display: none;
+      position: fixed;
+      z-index: 18;
+      top: 12px;
+      left: 148px;
+      right: 12px;
+      bottom: 12px;
+      border-radius: var(--radius);
+      background: var(--paper);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,.75);
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    .panel.active { display: grid; grid-template-rows: auto 1fr; }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(90deg, rgba(0,167,184,.13), rgba(223,35,133,.10));
+    }
+
+    .panel-head h2 {
+      margin: 0;
+      font-size: clamp(16px, 1.45vw, 20px);
+      line-height: 1.1;
+    }
+
+    .panel-head p {
+      display: none;
+    }
+
+    .close {
+      border: 0;
+      background: #101319;
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 7px 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .panel-body {
+      overflow: auto;
+      padding: 9px;
+      scrollbar-width: thin;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .box {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 10px;
+    }
+
+    .box h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+    }
+
+    .hint { color: var(--muted); font-size: 13px; line-height: 1.4; }
+    .tight { margin: 0; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(0,167,184,.12);
+      color: var(--teal-dark);
+      font-size: 13px;
+      font-weight: 800;
+      margin: 4px 4px 4px 0;
+    }
+
+    button, select, input, textarea { font: inherit; }
+    .action {
+      border: 0;
+      border-radius: var(--radius);
+      padding: 7px 9px;
+      font-weight: 800;
+      cursor: pointer;
+      color: #fff;
+      background: var(--teal);
+      margin: 4px 4px 4px 0;
+    }
+    .action.secondary { background: #2c3440; }
+    .action.pink { background: var(--pink); }
+    .action.green { background: var(--green); color: #142000; }
+
+    .flash-wrap {
+      display: grid;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .flashcard {
+      min-height: 330px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, #fff, #e8fbfd);
+      border: 1px solid rgba(0,167,184,.25);
+      box-shadow: 0 12px 35px rgba(0,118,132,.12);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 20px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .flashcard .front {
+      font-size: clamp(34px, 4vw, 58px);
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.05;
+    }
+
+    .flashcard .back {
+      display: none;
+      font-size: clamp(22px, 2.2vw, 32px);
+      line-height: 1.25;
+      font-weight: 800;
+      color: var(--teal-dark);
+    }
+
+    .flashcard.flipped .front { display: none; }
+    .flashcard.flipped .back { display: block; }
+    .card-meta {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .word-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-height: 260px;
+      overflow: auto;
+      align-content: flex-start;
+    }
+
+    .task-menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .task-btn {
+      border: 0;
+      border-radius: var(--radius);
+      padding: 7px 10px;
+      min-height: 32px;
+      background: #fff;
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1px rgba(0,167,184,.22);
+      cursor: pointer;
+      font-weight: 900;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .task-btn:hover, .task-btn.active {
+      background: var(--teal);
+      color: #fff;
+    }
+
+    .task-view {
+      display: none;
+      min-height: 0;
+    }
+
+    .task-view.active { display: block; }
+
+    .full-task {
+      min-height: 0;
+      display: grid;
+      align-content: start;
+      gap: 8px;
+    }
+
+    .warmup-card {
+      min-height: 310px;
+      display: grid;
+      gap: 10px;
+      align-items: center;
+      border-radius: var(--radius);
+      border: 1px solid rgba(0,167,184,.25);
+      background: linear-gradient(135deg, #fff, #eefcff);
+      padding: 20px;
+      cursor: pointer;
+      box-shadow: 0 12px 35px rgba(0,118,132,.12);
+    }
+
+    .warmup-card.flipped .ru-side { display: none; }
+    .warmup-card:not(.flipped) .en-side { display: none; }
+
+    .ru-side, .en-side {
+      font-size: clamp(32px, 3.8vw, 54px);
+      line-height: 1.08;
+      font-weight: 900;
+    }
+
+    .en-side { color: var(--teal-dark); }
+
+    .visual-hint { display: none; }
+
+    .mini-visual {
+      width: min(260px, 100%);
+      aspect-ratio: 1 / .78;
+      position: relative;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #e9fbfd, #fff4f9);
+      overflow: hidden;
+    }
+
+    .mini-visual .book {
+      position: absolute;
+      width: 42%;
+      height: 48%;
+      left: 18%;
+      bottom: 17%;
+      border-radius: 8px;
+      background: #13a7b5;
+      box-shadow: 10px 10px 0 #0d7885;
+    }
+
+    .mini-visual .book::after {
+      content: "";
+      position: absolute;
+      inset: 14px 12px;
+      border-top: 4px solid rgba(255,255,255,.85);
+      border-bottom: 4px solid rgba(255,255,255,.85);
+    }
+
+    .mini-visual .heart {
+      position: absolute;
+      width: 72px;
+      height: 64px;
+      right: 20%;
+      top: 20%;
+      background: var(--pink);
+      transform: rotate(-45deg);
+      border-radius: 10px;
+    }
+
+    .mini-visual .heart::before,
+    .mini-visual .heart::after {
+      content: "";
+      position: absolute;
+      width: 72px;
+      height: 64px;
+      background: var(--pink);
+      border-radius: 50%;
+    }
+
+    .mini-visual .heart::before { top: -34px; left: 0; }
+    .mini-visual .heart::after { left: 34px; top: 0; }
+
+    .mini-visual.family::before,
+    .mini-visual.family::after {
+      content: "";
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--teal);
+      top: 34px;
+      left: 48px;
+      box-shadow: 78px 0 0 var(--pink), 156px 0 0 var(--green);
+    }
+
+    .mini-visual.family::after {
+      width: 44px;
+      height: 96px;
+      border-radius: 26px 26px 8px 8px;
+      top: 94px;
+      left: 52px;
+      box-shadow: 78px 0 0 var(--pink), 156px 0 0 var(--green);
+    }
+
+    .mini-visual.weather .sun {
+      position: absolute;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: #ffd34d;
+      right: 38px;
+      top: 34px;
+      box-shadow: 0 0 0 14px rgba(255,211,77,.28);
+    }
+
+    .mini-visual.weather .cloud {
+      position: absolute;
+      width: 150px;
+      height: 52px;
+      left: 32px;
+      bottom: 56px;
+      border-radius: 40px;
+      background: #fff;
+      box-shadow: 0 10px 26px rgba(0,0,0,.12);
+    }
+
+    .mini-visual.weather .cloud::before,
+    .mini-visual.weather .cloud::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    .mini-visual.weather .cloud::before { width: 78px; height: 78px; left: 18px; top: -34px; }
+    .mini-visual.weather .cloud::after { width: 58px; height: 58px; right: 22px; top: -24px; }
+
+    .mini-visual.calendar::before {
+      content: "";
+      position: absolute;
+      inset: 42px 42px 34px;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: inset 0 32px 0 var(--pink), 0 12px 28px rgba(0,0,0,.12);
+    }
+
+    .mini-visual.calendar::after {
+      content: "31";
+      position: absolute;
+      inset: 96px 0 0;
+      text-align: center;
+      font-size: 64px;
+      font-weight: 900;
+      color: var(--teal-dark);
+    }
+
+    .video-full {
+      width: min(620px, 100%);
+      max-height: 340px;
+      background: #111;
+      border-radius: var(--radius);
+    }
+
+    .chip {
+      border: 1px solid rgba(0,167,184,.25);
+      background: #e7f7f8;
+      color: #073f48;
+      border-radius: var(--radius);
+      padding: 8px 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .quiz-row {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) minmax(180px, .65fr) 54px;
+      gap: 6px;
+      align-items: center;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(17,24,39,.08);
+    }
+
+    .quiz-row select, .quiz-row input {
+      min-height: 32px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(17,24,39,.18);
+      padding: 5px 7px;
+      background: #fff;
+      width: 100%;
+    }
+
+    .mark {
+      font-weight: 900;
+      text-align: center;
+      border-radius: 999px;
+      padding: 5px 6px;
+      background: #f3f4f6;
+      color: var(--muted);
+    }
+
+    .mark.ok { background: #e8f7de; color: #2f6b13; }
+    .mark.no { background: #fff0f3; color: #b1174a; }
+
+    .word-order-row {
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(17,24,39,.08);
+    }
+
+    .word-order-row label {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 54px;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .word-order-row input {
+      width: 100%;
+      min-height: 32px;
+      border: 1px solid rgba(17,24,39,.18);
+      border-radius: var(--radius);
+      padding: 5px 7px;
+    }
+
+    .oral-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .oral-card {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+      border: 1px solid rgba(0,167,184,.22);
+      border-radius: var(--radius);
+      background: #fff;
+      padding: 11px 12px;
+      font-size: clamp(20px, 1.9vw, 28px);
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .answer-line {
+      grid-column: 1 / -1;
+      display: none;
+      color: var(--teal-dark);
+      background: #eafafb;
+      border-left: 4px solid var(--teal);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: clamp(20px, 1.8vw, 27px);
+    }
+
+    .oral-card.open .answer-line { display: block; }
+
+    .reveal {
+      border: 0;
+      border-radius: var(--radius);
+      background: var(--teal);
+      color: #fff;
+      padding: 8px 10px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .media {
+      width: 100%;
+      border-radius: var(--radius);
+      background: #111;
+      max-height: 52vh;
+    }
+
+    .audio-card audio { width: 100%; margin-top: 6px; }
+
+    .cinema {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(0,0,0,.86);
+      padding: 28px;
+      place-items: center;
+    }
+
+    .cinema.active { display: grid; }
+
+    .cinema video {
+      width: min(1100px, 96vw);
+      max-height: 86vh;
+      background: #111;
+      border-radius: var(--radius);
+    }
+
+    .cinema-close {
+      position: fixed;
+      right: 22px;
+      top: 18px;
+      border: 0;
+      background: #fff;
+      color: #111;
+      border-radius: var(--radius);
+      padding: 9px 12px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .mcq {
+      display: grid;
+      gap: 10px;
+      padding: 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(86px, 1fr));
+      gap: 7px;
+    }
+
+    .option {
+      border: 1px solid rgba(17,24,39,.15);
+      background: #fff;
+      min-height: 38px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .option.correct { border-color: #65a30d; background: #ecf8df; color: #315b0d; }
+    .option.wrong { border-color: #e11d48; background: #fff1f4; color: #981139; }
+    .explain {
+      display: none;
+      padding: 8px 10px;
+      background: #f8fafc;
+      border-left: 3px solid var(--teal);
+      color: #334155;
+      font-size: 13px;
+    }
+    .explain.show { display: block; }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .tab {
+      border: 1px solid rgba(0,167,184,.25);
+      background: #e7f7f8;
+      border-radius: var(--radius);
+      padding: 8px 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tab.active { background: var(--pink); color: #fff; border-color: var(--pink); }
+    .reading-text {
+      min-height: 220px;
+      line-height: 1.7;
+      font-size: clamp(19px, 1.8vw, 25px);
+      background: #fff;
+    }
+
+    .tabs .tab {
+      font-size: 16px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .form-grid label {
+      display: grid;
+      gap: 4px;
+      font-weight: 800;
+      font-size: 13px;
+      color: #334155;
+    }
+    .form-grid input, textarea {
+      border: 1px solid rgba(17,24,39,.18);
+      border-radius: var(--radius);
+      min-height: 38px;
+      padding: 8px 9px;
+      background: #fff;
+    }
+
+    .speaking-stage {
+      display: grid;
+      grid-template-columns: minmax(260px, .75fr) minmax(280px, 1.25fr);
+      gap: 14px;
+    }
+    .prompt-card {
+      min-height: 220px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 22px;
+      border: 1px solid rgba(223,35,133,.22);
+      background: linear-gradient(135deg, #fff, #fff2f8);
+      border-radius: var(--radius);
+      font-size: clamp(24px, 3vw, 42px);
+      font-weight: 900;
+      line-height: 1.12;
+    }
+
+    .timer {
+      height: 12px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+    .timer span {
+      display: block;
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--green), var(--teal));
+      transition: width 1s linear;
+    }
+
+    .image-ref {
+      width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      cursor: zoom-in;
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0,0,0,.76);
+      padding: 26px;
+      place-items: center;
+    }
+    .lightbox.active { display: grid; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      object-fit: contain;
+      background: #fff;
+    }
+
+    .scoreline {
+      margin-top: 10px;
+      font-weight: 900;
+      color: var(--teal-dark);
+    }
+
+    @media (max-width: 980px) {
+      body { overflow: auto; }
+      .app { min-height: 100vh; background-position: 58% center; }
+      .topbar { position: sticky; padding: 10px; top: 0; left: 0; right: 0; background: rgba(239,251,252,.85); }
+      .side {
+        position: sticky;
+        top: 58px;
+        width: auto;
+        padding: 8px;
+        left: 0;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        background: rgba(239,251,252,.82);
+        backdrop-filter: blur(8px);
+      }
+      .nav-btn { font-size: 12px; padding: 8px; text-align: center; }
+      .nav-btn small { display: none; }
+      .panel {
+        position: relative;
+        top: auto;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        margin: 10px;
+        max-height: none;
+      }
+      .home-note {
+        position: relative;
+        left: auto;
+        bottom: auto;
+        width: auto;
+        margin: 220px 10px 10px;
+      }
+      .home-cover {
+        position: relative;
+        left: auto;
+        right: auto;
+        top: auto;
+        bottom: auto;
+        margin: 10px;
+        height: 58vh;
+      }
+      .grid, .grid-3, .flash-wrap, .speaking-stage, .warmup-card { grid-template-columns: 1fr; }
+      .task-menu { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .quiz-row, .word-order-row label { grid-template-columns: 1fr; }
+      .options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="badge">Teacher · English File Pre-Intermediate 1A</div>
+      <div class="progress" aria-label="lesson progress"><span id="progressBar"></span></div>
+      <div class="badge">Getting to know you</div>
+    </div>
+
+    <nav class="side" aria-label="Lesson menu">
+      <button class="nav-btn active" data-panel="home">Main <small>lesson cover</small></button>
+      <button class="nav-btn" data-panel="warmup">Warm-up <small>RU cards</small></button>
+      <button class="nav-btn" data-panel="vocab">Vocabulary <small>cards + practice</small></button>
+      <button class="nav-btn" data-panel="grammar">Grammar <small>word order</small></button>
+      <button class="nav-btn" data-panel="listening">Listening <small>spelling + numbers</small></button>
+      <button class="nav-btn" data-panel="video">Video <small>verbs + tasks</small></button>
+      <button class="nav-btn" data-panel="reading">Reading <small>profiles</small></button>
+      <button class="nav-btn" data-panel="wordformation">Word Formation <small>families</small></button>
+      <button class="nav-btn" data-panel="speaking">Speaking <small>ask me</small></button>
+    </nav>
+
+    <div id="homeScreen">
+      <div class="home-cover">
+        <img src="media/getting-to-know-you/cover.png" alt="Getting to know you lesson cover">
+        <button class="home-start" id="startLesson">Start warm-up</button>
+      </div>
+      <div class="home-note">
+        <strong>Lesson route:</strong> translate warm-up questions, practise useful phrases, build correct questions, listen for names and numbers, watch the life-stories video, then read and interview a partner.
+      </div>
+    </div>
+
+    <section class="panel" id="panel-warmup">
+      <div class="panel-head">
+        <div>
+          <h2>Warm-up: Translate the Questions</h2>
+          <p>Front: Russian prompt. Back: English question.</p>
+        </div>
+        <button class="close" data-close>Back</button>
+      </div>
+      <div class="panel-body">
+        <div class="warmup-card" id="warmupCard" tabindex="0" role="button">
+          <div>
+            <div class="card-meta" style="position:static; margin-bottom:18px"><span id="warmupCount">1 / 9</span><span>Click to flip</span></div>
+            <div class="ru-side" id="warmupRu"></div>
+            <div class="en-side" id="warmupEn"></div>
+          </div>
+        </div>
+        <div style="margin-top:10px">
+          <button class="action secondary" id="prevWarmup">Previous</button>
+          <button class="action secondary" id="nextWarmup">Next</button>
+          <button class="action" id="speakWarmup">Play English</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-vocab">
+      <div class="panel-head">
+        <div>
+          <h2>Vocabulary: Getting to Know You</h2>
+          <p>Large Quizlet-style cards first. Practice opens only under buttons.</p>
+        </div>
+        <button class="close" data-close>Back</button>
+      </div>
+      <div class="panel-body">
+        <div class="task-menu">
+          <button class="task-btn active" data-task="vocab" data-view="cards">Cards</button>
+          <button class="task-btn" data-task="vocab" data-view="wordlist">Word list</button>
+          <button class="task-btn" data-task="vocab" data-view="collocations">Collocations</button>
+          <button class="task-btn" data-task="vocab" data-view="translate">Translate RU to EN</button>
+          <button class="task-btn" data-task="vocab" data-view="finish">Finish sentences</button>
+          <button class="task-btn" data-task="vocab" data-view="would">Would you rather</button>
+        </div>
+
+        <div class="task-view active" data-task-view="vocab-cards">
+          <div class="full-task">
+            <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Flip vocabulary card">
+              <div class="card-meta"><span id="cardCount">1 / 18</span><span>Click to flip</span></div>
+              <div class="front" id="cardFront"></div>
+              <div class="back" id="cardBack"></div>
+            </div>
+            <div>
+              <button class="action" id="speakCard">Play audio</button>
+              <button class="action secondary" id="prevCard">Previous</button>
+              <button class="action secondary" id="nextCard">Next</button>
+              <button class="action green" id="knowCard">I know it</button>
+              <button class="action pink" id="deleteCard">Remove card</button>
+            </div>
+            <div class="scoreline" id="knownScore">Known: 0</div>
+          </div>
+        </div>
+
+        <div class="task-view" data-task-view="vocab-wordlist">
+          <div class="box full-task">
+            <h3>Hidden word list</h3>
+            <p class="hint">Use it only after students have tried the cards.</p>
+            <div class="word-list" id="wordList"></div>
+          </div>
+        </div>
+
+        <div class="task-view" data-task-view="vocab-collocations">
+          <div class="box full-task">
+            <h3>Collocations in Sentences</h3>
+            <p class="hint">Use the phrases and make necessary changes.</p>
+            <div id="collocationBank"></div>
+            <div id="collocationQuiz"></div>
+          </div>
+        </div>
+
+        <div class="task-view" data-task-view="vocab-translate">
+          <div class="box full-task">
+            <h3>Translate into English</h3>
+            <div id="translationQuiz"></div>
+          </div>
+        </div>
+
+        <div class="task-view" data-task-view="vocab-finish">
+          <div class="box full-task">
+            <h3>Finish the Sentences</h3>
+            <div id="finishQuiz"></div>
+          </div>
+        </div>
+
+        <div class="task-view" data-task-view="vocab-would">
+          <div class="box full-task">
+            <h3>Would You Rather?</h3>
+            <div class="flashcard" id="wouldCard" tabindex="0" role="button" aria-label="Flip would you rather card">
+              <div class="card-meta"><span id="wouldCount">1 / 8</span><span>Click to flip</span></div>
+              <div class="front" id="wouldFront"></div>
+              <div class="back" id="wouldBack"></div>
+            </div>
+            <div>
+              <button class="action secondary" id="prevWould">Previous</button>
+              <button class="action secondary" id="nextWould">Next</button>
+              <button class="action" id="speakWould">Play question</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-grammar">
+      <div class="panel-head">
+        <div>
+          <h2>Grammar: Word Order in Questions</h2>
+          <p>Build correct questions. Focus: question word + auxiliary + subject + verb.</p>
+        </div>
+        <button class="close" data-close>Back</button>
+      </div>
+      <div class="panel-body">
+        <div class="box">
+          <h3>Rule noticing</h3>
+          <p class="tight"><span class="pill">Are you?</span> <span class="pill">Do you?</span> <span class="pill">Did you?</span> <span class="pill">Can you?</span></p>
+          <p class="hint">In English questions, the auxiliary usually comes before the subject: Where do you live? not Where you live?</p>
+          <div class="grid-3" style="margin-top:10px">
+            <div class="box"><strong>Be</strong><br>Where are you from?<br>When were you born?</div>
+            <div class="box"><strong>Do / Does</strong><br>What do you do?<br>Where does she live?</div>
+            <div class="box"><strong>Did / Can</strong><br>What did you do?<br>Can you speak French?</div>
+          </div>
+        </div>
+        <div class="task-menu" style="margin-top:12px">
+          <button class="task-btn active" data-task="grammar" data-view="build">Build questions</button>
+          <button class="task-btn" data-task="grammar" data-view="correction">Mini correction</button>
+          <button class="task-btn" data-task="grammar" data-view="questionwords">Question words</button>
+        </div>
+        <div class="task-view active" data-task-view="grammar-build">
+          <div class="box full-task">
+            <h3>Build the Questions</h3>
+            <div id="wordOrderQuiz"></div>
+          </div>
+        </div>
+        <div class="task-view" data-task-view="grammar-correction">
+          <div class="box">
+            <h3>Mini correction</h3>
+            <div id="miniCorrection"></div>
+          </div>
+        </div>
+        <div class="task-view" data-task-view="grammar-questionwords">
+          <div class="box full-task">
+            <h3>Question Words</h3>
+            <p class="hint">Some question words can be used more than once. Then answer the questions about your life.</p>
+            <div id="questionWordsQuiz"></div>
+            <button class="action" data-check="questionWordsQuiz">Check</button>
+            <button class="action secondary" data-reset="questionWordsQuiz">Clear</button>
+            <div class="scoreline" id="questionWordsQuizScore"></div>
+            <textarea id="personalAnswers" rows="6" style="width:100%; margin-top:12px" placeholder="Answer 3 questions about yourself."></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-listening">
+      <div class="panel-head">
+        <div>
+          <h2>Listening: Spelling, Numbers and Greetings</h2>
+          <p>Track 7/8 for English File spelling and numbers. Then extra greeting task with names and how people know each other.</p>
+        </div>
+        <button class="close" data-close>Back</button>
+      </div>
+      <div class="panel-body">
+        <div class="task-menu">
+          <button class="task-btn active" data-task="listening" data-view="spelling">Track 7: names</button>
+          <button class="task-btn" data-task="listening" data-view="numbers">Track 8: numbers</button>
+          <button class="task-btn" data-task="listening" data-view="greetings">People greeting</button>
+          <button class="task-btn" data-task="listening" data-view="connections">How do they know each other?</button>
+        </div>
+        <div class="task-view active" data-task-view="listening-spelling">
+          <div class="box audio-card full-task">
+            <h3>Listen and Write Six First Names</h3>
+            <audio controls preload="metadata">
+              <source src="media/getting-to-know-you/spelling.mp3" type="audio/mpeg">
+            </audio>
+            <div class="form-grid" style="margin-top:12px">
+              <label>1 <input></label><label>2 <input></label><label>3 <input></label>
+              <label>4 <input></label><label>5 <input></label><label>6 <input></label>
+            </div>
+            <p class="hint">Follow-up: choose one name and spell it to a partner.</p>
+          </div>
+        </div>
+        <div class="task-view" data-task-view="listening-numbers">
+          <div class="box audio-card full-task">
+            <h3>Listen and Write the Numbers</h3>
+            <audio controls preload="metadata">
+              <source src="media/getting-to-know-you/numbers.mp3" type="audio/mpeg">
+            </audio>
+            <div class="form-grid" style="margin-top:12px">
+              <label>1 Gate <input></label>
+              <label>2 ______ miles <input></label>
+              <label>3 Tel: <input></label>
+              <label>4 Population: <input></label>
+              <label>5 £ <input></label>
+            </div>
+            <p class="hint">Number practice before listening: 13, 30, 76, 100, 150, 375, 600, 1,500, 2,000, 10,500.</p>
+          </div>
+        </div>
+        <div class="task-view" data-task-view="listening-greetings">
+          <div class="box audio-card full-task">
+            <h3>People are Greeting Each Other</h3>
+            <p class="hint">Listen and write each person's name. First name is Elise.</p>
+            <audio controls preload="metadata">
+              <source src="media/getting-to-know-you/connections.mp3" type="audio/mpeg">
+            </audio>
+            <div class="form-grid" style="margin-top:12px">
+              <label>1 Elise <input value="Elise"></label><label>2 <input></label><label>3 <input></label>
+              <label>4 <input></label><label>5 <input></label><label>6 <input></label>
+            </div>
+          </div>
+        </div>
+        <div class="task-view" data-task-view="listening-connections">
+          <div class="box audio-card full-task">
+            <h3>Listen Again: How Do They Know Each Other?</h3>
+            <audio controls preload="metadata">
+              <source src="media/getting-to-know-you/connections.mp3" type="audio/mpeg">
+            </audio>
+            <div id="connectionsQuiz"></div>
+            <button class="action secondary" id="clearConnections">Clear</button>
+            <p class="hint">Options: a from work, b from the gym, c from school, d from a friend's party, e from the boy's mother, f from the bus stop.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-video">
+      <div class="panel-head">
+        <div>
+          <h2>Video: Tell Me About Your Life</h2>
+          <p>Pre-watch prediction, while-watch matching, then evidence check.</p>
+        </div>
+        <button class="close" data-close>Back</button>
+      </div>
+      <div class="panel-body">
+        <div class="task-menu">
+          <button class="task-btn active" data-task="video" data-view="verbs">Before video: verbs</button>
+          <button class="task-btn" data-task="video" data-view="watch">Watch</button>
+          <button class="task-btn" data-task="video" data-view="quiz">Who is it?</button>
+          <button class="task-btn" data-task="video" data-view="details">Details</button>
+          <button class="task-btn" data-task="video" data-view="allabout">All about you video</button>
+          <button class="task-btn" data-task="video" data-view="allaboutTasks">All about you tasks</button>
+          <button class="task-btn" data-task="video" data-view="transcript">Transcript</button>
+        </div>
+        <div class="task-view active" data-task-view="video-verbs">
+          <div class="box full-task">
+            <h3>Before Video: Verb Forms</h3>
+            <div id="videoVerbQuiz"></div>
+          </div>
+        </div>
+        <div class="task-view" data-task-view="video-watch">
+          <div class="box full-task">
+            <h3>Watch</h3>
+            <video id="lessonVideo" class="video-full" controls preload="metadata">
+              <source src="media/getting-to-know-you/life-stories.mp4" type="video/mp4">
+            </video>
+            <button class="action secondary" id="openCinema">Open full screen</button>
+          </div>
+        </div>
+        <div class="task-view" data-task-view="video-quiz">
+          <div class="box full-task">
+            <h3>Who is it?</h3>
+            <div id="videoQuiz"></div>
+            <div class="scoreline" id="videoScore"></div>
+          </div>
+        </div>
+        <div class="task-view" data-task-view="video-details">
+          <div class="box full-task">
+            <h3>Video Details</h3>
+            <div id="videoDetailQuiz"></div>
+          </div>
+        </div>
+        <div class="task-view" data-task-view="video-allabout">
+          <div class="box full-task">
+            <h3>All about you: Watch</h3>
+            <video id="allAboutVideo" class="video-full" controls preload="metadata">
+              <source src="media/getting-to-know-you/all-about-me.mp4" type="video/mp4">
+            </video>
+            <button class="action secondary" id="openAllAboutCinema">Open full screen</button>
+          </div>
+        </div>
+        <div class="task-view" data-task-view="video-allaboutTasks">
+          <div class="box full-task">
+            <h3>All about you: Video Tasks</h3>
+            <div class="tabs">
+              <button class="tab active" data-allabout-tab="people">1 People</button>
+              <button class="tab" data-allabout-tab="numbers">2 Question numbers</button>
+              <button class="tab" data-allabout-tab="phrases">3 Useful answers</button>
+            </div>
+            <div id="allAboutTaskBox"></div>
+          </div>
+        </div>
+        <div class="task-view" data-task-view="video-transcript">
+          <div class="box full-task">
+            <h3>Transcript support</h3>
+            <button class="action secondary" id="toggleTranscript">Show transcript</button>
+            <div id="transcriptBox" style="display:none; margin-top:10px; line-height:1.65"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-reading">
+      <div class="panel-head">
+        <div>
+          <h2>Reading: Five Short Profiles</h2>
+          <p>Read for detail and recycle the video language in text form.</p>
+        </div>
+        <button class="close" data-close>Back</button>
+      </div>
+      <div class="panel-body">
+        <div class="task-menu">
+          <button class="task-btn" data-task="reading" data-view="profiles">Profiles</button>
+          <button class="task-btn" data-task="reading" data-view="check">Reading check</button>
+        </div>
+        <div class="task-view" data-task-view="reading-profiles">
+          <div class="box full-task">
+            <div class="tabs" id="readingTabs"></div>
+            <div class="box reading-text" id="readingText"></div>
+          </div>
+        </div>
+        <div class="task-view" data-task-view="reading-check">
+          <div class="box full-task">
+            <h3>Reading check</h3>
+            <div id="readingQuiz"></div>
+            <button class="action" data-check="readingQuiz">Check</button>
+            <button class="action secondary" data-reset="readingQuiz">Clear</button>
+            <div class="scoreline" id="readingQuizScore"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-wordformation">
+      <div class="panel-head">
+        <div>
+          <h2>Word Formation</h2>
+          <p>Short pre-intermediate word families from the lesson texts.</p>
+        </div>
+        <button class="close" data-close>Back</button>
+      </div>
+      <div class="panel-body">
+        <div class="task-menu">
+          <button class="task-btn" data-task="wordformation" data-view="complete">Complete sentences</button>
+          <button class="task-btn" data-task="wordformation" data-view="families">Word families</button>
+        </div>
+        <div class="task-view" data-task-view="wordformation-complete">
+          <div class="box full-task">
+            <h3>Complete the sentences</h3>
+            <div id="wordFormationQuiz"></div>
+          </div>
+        </div>
+        <div class="task-view" data-task-view="wordformation-families">
+          <div class="box full-task">
+            <h3>Word families</h3>
+            <table style="width:100%; border-collapse:collapse; font-size:14px">
+              <tbody id="familyTable"></tbody>
+            </table>
+            <p class="hint">Fast follow-up: students write three true sentences about themselves using any three words from the table.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-speaking">
+      <div class="panel-head">
+        <div>
+          <h2>Speaking: Ask Me a Question</h2>
+          <p>Final task: interview a partner and return each question naturally.</p>
+        </div>
+        <button class="close" data-close>Back</button>
+      </div>
+      <div class="panel-body">
+        <div class="speaking-stage">
+          <div class="box">
+            <h3>Random question</h3>
+            <div class="prompt-card" id="speakingPrompt">What do you usually have for breakfast?</div>
+            <button class="action" id="newPrompt">New question</button>
+            <button class="action secondary" id="startTimer">40-second timer</button>
+            <div class="timer"><span id="timerBar"></span></div>
+            <div class="scoreline" id="timerText">Ready</div>
+          </div>
+          <div class="box">
+            <h3>Conversation frame</h3>
+            <p><strong>A:</strong> Ask the question and listen.</p>
+            <p><strong>B:</strong> Answer with two sentences. Add one detail.</p>
+            <p><strong>A:</strong> Return the question: <span class="pill">And you?</span> <span class="pill">What about you?</span> <span class="pill">How about you?</span></p>
+            <div class="form-grid">
+              <label>My partner's interesting fact <input></label>
+              <label>Follow-up question I asked <input></label>
+            </div>
+            <h3 style="margin-top:14px">Question bank</h3>
+            <div class="word-list" id="speakingBank"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="cinema" id="cinema">
+    <button class="cinema-close" id="closeCinema">Close</button>
+    <video id="cinemaVideo" controls preload="metadata">
+      <source src="media/getting-to-know-you/life-stories.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <script>
+    const panels = [...document.querySelectorAll('.panel')];
+    const navButtons = [...document.querySelectorAll('.nav-btn')];
+    const homeScreen = document.getElementById('homeScreen');
+    const progressBar = document.getElementById('progressBar');
+    const visited = new Set(['home']);
+
+    function openPanel(id) {
+      navButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.panel === id));
+      panels.forEach(panel => panel.classList.remove('active'));
+      homeScreen.style.display = id === 'home' ? 'block' : 'none';
+      if (id !== 'home') document.getElementById('panel-' + id).classList.add('active');
+      visited.add(id);
+      progressBar.style.width = Math.min(100, Math.round((visited.size - 1) / (navButtons.length - 1) * 100)) + '%';
+    }
+
+    navButtons.forEach(btn => btn.addEventListener('click', () => openPanel(btn.dataset.panel)));
+    document.querySelectorAll('[data-close]').forEach(btn => btn.addEventListener('click', () => openPanel('home')));
+    document.getElementById('startLesson').addEventListener('click', () => openPanel('warmup'));
+    let activeCinemaSource = null;
+    async function openVideoCinema(videoId) {
+      const video = document.getElementById(videoId);
+      activeCinemaSource = video;
+      try {
+        if (video.requestFullscreen) {
+          await video.requestFullscreen();
+          await video.play();
+          return;
+        }
+      } catch (error) {}
+      const cinema = document.getElementById('cinema');
+      const cinemaVideo = document.getElementById('cinemaVideo');
+      const source = video.currentSrc || video.querySelector('source').src;
+      if (cinemaVideo.src !== source) {
+        cinemaVideo.src = source;
+        cinemaVideo.load();
+      }
+      cinema.classList.add('active');
+      cinemaVideo.currentTime = video.currentTime || 0;
+      cinemaVideo.play().catch(() => {});
+    }
+    document.getElementById('openCinema').addEventListener('click', () => openVideoCinema('lessonVideo'));
+    document.getElementById('openAllAboutCinema').addEventListener('click', () => openVideoCinema('allAboutVideo'));
+    document.getElementById('closeCinema').addEventListener('click', () => {
+      const cinema = document.getElementById('cinema');
+      const cinemaVideo = document.getElementById('cinemaVideo');
+      if (activeCinemaSource) activeCinemaSource.currentTime = cinemaVideo.currentTime || 0;
+      cinemaVideo.pause();
+      cinema.classList.remove('active');
+    });
+
+    document.querySelectorAll('.task-btn').forEach(btn => btn.addEventListener('click', () => {
+      const task = btn.dataset.task;
+      document.querySelectorAll(`.task-btn[data-task="${task}"]`).forEach(x => x.classList.toggle('active', x === btn));
+      document.querySelectorAll(`[data-task-view^="${task}-"]`).forEach(view => view.classList.toggle('active', view.dataset.taskView === `${task}-${btn.dataset.view}`));
+    }));
+
+    const warmupCards = [
+      ['Кто твой любимый актер?', 'Who is your favourite actor?'],
+      ['Когда твой следующий отпуск?', 'When is your next holiday?'],
+      ['Какая твоя любимая книга?', 'What is your favourite book?'],
+      ['Какое твое любимое время года?', 'What is your favourite season of the year?'],
+      ['Сколько времени у тебя есть на хобби каждую неделю?', 'How much time is there for your hobbies each week?'],
+      ['Откуда ты?', 'Where are you from?'],
+      ['Сколько человек в твоей семье?', 'How many people are in your family?'],
+      ['Какая сейчас погода на улице?', 'How is the weather outside?'],
+      ['Почему твой лучший друг важен для тебя?', 'Why is your best friend important to you?']
+    ];
+
+    let warmupIndex = 0;
+    const warmupCard = document.getElementById('warmupCard');
+    const warmupRu = document.getElementById('warmupRu');
+    const warmupEn = document.getElementById('warmupEn');
+    const warmupCount = document.getElementById('warmupCount');
+    function renderWarmup() {
+      warmupIndex = (warmupIndex + warmupCards.length) % warmupCards.length;
+      const card = warmupCards[warmupIndex];
+      warmupCard.classList.remove('flipped');
+      warmupRu.textContent = card[0];
+      warmupEn.textContent = card[1];
+      warmupCount.textContent = (warmupIndex + 1) + ' / ' + warmupCards.length;
+    }
+
+    warmupCard.addEventListener('click', () => warmupCard.classList.toggle('flipped'));
+    warmupCard.addEventListener('keydown', e => { if (e.key === 'Enter') warmupCard.classList.toggle('flipped'); });
+    document.getElementById('prevWarmup').addEventListener('click', () => { warmupIndex--; renderWarmup(); });
+    document.getElementById('nextWarmup').addEventListener('click', () => { warmupIndex++; renderWarmup(); });
+    document.getElementById('speakWarmup').addEventListener('click', () => speak(warmupCards[warmupIndex][1]));
+
+    const cards = [
+      ['be born', 'to start life in a place or year<br><small>Where were you born?</small>'],
+      ['grow up', 'to spend your childhood in a place<br><small>I grew up in Brooklyn.</small>'],
+      ['move to', 'to go and live in another place<br><small>Carlos moved to Canada.</small>'],
+      ['live in', 'to have your home in a place<br><small>Where do you live?</small>'],
+      ['work as', 'to have a particular job<br><small>She works as an engineer.</small>'],
+      ['study at', 'to be a student at a school or university<br><small>He studied at Oxford.</small>'],
+      ['get married', 'to become husband and wife<br><small>They got married in 2015.</small>'],
+      ['have children', 'to be a parent<br><small>James has two children.</small>'],
+      ['own a business', 'to have a shop, cafe or company<br><small>Linda owns a bookshop.</small>'],
+      ['work with family', 'to work in the same place as a relative<br><small>Emily works with her dad.</small>'],
+      ['go for a walk', 'to walk for pleasure<br><small>I go for a walk after dinner.</small>'],
+      ['spend time with family', 'to be with your family and do things together<br><small>I want to spend more time with my family.</small>'],
+      ['listen to music', 'to enjoy songs or bands'],
+      ['play a board game', 'to play a table game with pieces or cards'],
+      ['ride a bike', 'to go somewhere by bicycle'],
+      ['visit a museum', 'to go to a museum and learn about culture'],
+      ['try out a new recipe', 'to cook something new for practice'],
+      ['go to a concert', 'to see musicians perform live']
+    ];
+
+    let cardIndex = 0;
+    let known = 0;
+    const flashcard = document.getElementById('flashcard');
+    const cardFront = document.getElementById('cardFront');
+    const cardBack = document.getElementById('cardBack');
+    const cardCount = document.getElementById('cardCount');
+    const wordList = document.getElementById('wordList');
+
+    function renderCard() {
+      if (!cards.length) {
+        cardFront.textContent = 'No cards';
+        cardBack.textContent = '';
+        cardCount.textContent = '0 / 0';
+        return;
+      }
+      cardIndex = (cardIndex + cards.length) % cards.length;
+      flashcard.classList.remove('flipped');
+      cardFront.textContent = cards[cardIndex][0];
+      cardBack.innerHTML = cards[cardIndex][1];
+      cardCount.textContent = (cardIndex + 1) + ' / ' + cards.length;
+      wordList.innerHTML = cards.map((c, i) => `<button class="chip" data-jump="${i}">${c[0]}</button>`).join('');
+      wordList.querySelectorAll('[data-jump]').forEach(btn => btn.addEventListener('click', () => {
+        cardIndex = Number(btn.dataset.jump);
+        renderCard();
+      }));
+    }
+
+    function speak(text) {
+      if (!('speechSynthesis' in window)) return;
+      speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-GB';
+      utterance.rate = .88;
+      speechSynthesis.speak(utterance);
+    }
+
+    flashcard.addEventListener('click', () => flashcard.classList.toggle('flipped'));
+    flashcard.addEventListener('keydown', e => { if (e.key === 'Enter') flashcard.classList.toggle('flipped'); });
+    document.getElementById('speakCard').addEventListener('click', () => speak(cards[cardIndex][0]));
+    document.getElementById('prevCard').addEventListener('click', () => { cardIndex--; renderCard(); });
+    document.getElementById('nextCard').addEventListener('click', () => { cardIndex++; renderCard(); });
+    document.getElementById('knowCard').addEventListener('click', () => {
+      known++;
+      document.getElementById('knownScore').textContent = 'Known: ' + known;
+      cardIndex++;
+      renderCard();
+    });
+    document.getElementById('deleteCard').addEventListener('click', () => {
+      cards.splice(cardIndex, 1);
+      renderCard();
+    });
+
+    const wouldCards = [
+      ['Would you rather travel with your son or travel alone for one weekend?', 'I would rather travel with my son because I like sharing new places with him.'],
+      ['Would you rather have more free time or more money for travelling?', 'I would rather have more free time because time with family is more important.'],
+      ['Would you rather take up dancing or photography?', 'I would rather take up photography because I could take beautiful pictures of my son.'],
+      ['Would you rather live near the sea or near the mountains?', 'I would rather live near the sea because it feels peaceful and relaxing.'],
+      ['Would you rather cook dinner at home or go to a nice cafe?', 'I would rather go to a nice cafe when I am tired, but I like cooking at home too.'],
+      ['Would you rather learn English for travel or for work?', 'I would rather learn English for travel because I want to feel confident abroad.'],
+      ['Would you rather spend Saturday with family or meet friends?', 'I would rather spend Saturday with family because weekdays are very busy.'],
+      ['Would you rather visit a museum or go for a long walk?', 'I would rather go for a long walk because I can relax and talk with my son.']
+    ];
+    let wouldIndex = 0;
+    const wouldCard = document.getElementById('wouldCard');
+    const wouldFront = document.getElementById('wouldFront');
+    const wouldBack = document.getElementById('wouldBack');
+    const wouldCount = document.getElementById('wouldCount');
+    function renderWould() {
+      wouldIndex = (wouldIndex + wouldCards.length) % wouldCards.length;
+      wouldCard.classList.remove('flipped');
+      wouldFront.textContent = wouldCards[wouldIndex][0];
+      wouldBack.textContent = wouldCards[wouldIndex][1];
+      wouldCount.textContent = (wouldIndex + 1) + ' / ' + wouldCards.length;
+    }
+    wouldCard.addEventListener('click', () => wouldCard.classList.toggle('flipped'));
+    document.getElementById('prevWould').addEventListener('click', () => { wouldIndex--; renderWould(); });
+    document.getElementById('nextWould').addEventListener('click', () => { wouldIndex++; renderWould(); });
+    document.getElementById('speakWould').addEventListener('click', () => speak(wouldCards[wouldIndex][0]));
+
+    function normalize(value) {
+      return String(value || '').toLowerCase().replace(/[?.!,']/g, '').replace(/\s+/g, ' ').trim();
+    }
+
+    function selectQuiz(containerId, rows, options) {
+      const node = document.getElementById(containerId);
+      node.innerHTML = rows.map((row, i) => `
+        <div class="quiz-row">
+          <div>${i + 1}. ${row.prompt}</div>
+          <select data-answer="${row.answer}">
+            <option value="">- choose -</option>
+            ${options.map(opt => `<option>${opt}</option>`).join('')}
+          </select>
+          <div class="mark">...</div>
+        </div>
+      `).join('');
+    }
+
+    function inputQuiz(containerId, rows) {
+      const node = document.getElementById(containerId);
+      node.innerHTML = rows.map((row, i) => `
+        <div class="quiz-row">
+          <div>${i + 1}. ${row.prompt}</div>
+          <input data-answer="${row.answer}" placeholder="${row.hint || ''}">
+          <div class="mark">...</div>
+        </div>
+      `).join('');
+    }
+
+    function checkQuiz(containerId) {
+      const node = document.getElementById(containerId);
+      const fields = [...node.querySelectorAll('select, input')];
+      let ok = 0;
+      fields.forEach(field => {
+        const mark = field.parentElement.querySelector('.mark');
+        const answers = field.dataset.answer.split('|').map(normalize);
+        const correct = answers.includes(normalize(field.value));
+        mark.textContent = correct ? 'OK' : 'Try';
+        mark.className = 'mark ' + (correct ? 'ok' : 'no');
+        if (correct) ok++;
+      });
+      const score = document.getElementById(containerId + 'Score');
+      if (score) score.textContent = ok + ' / ' + fields.length;
+    }
+
+    function resetQuiz(containerId) {
+      const node = document.getElementById(containerId);
+      node.querySelectorAll('select, input').forEach(field => field.value = '');
+      node.querySelectorAll('.mark').forEach(mark => { mark.textContent = '...'; mark.className = 'mark'; });
+      const score = document.getElementById(containerId + 'Score');
+      if (score) score.textContent = '';
+    }
+
+    function revealList(containerId, rows) {
+      const node = document.getElementById(containerId);
+      node.innerHTML = `<div class="oral-list">${rows.map((row, i) => `
+        <div class="oral-card">
+          <div>${i + 1}. ${row.prompt}</div>
+          <button class="reveal" type="button">Show</button>
+          <div class="answer-line">${row.answer}</div>
+        </div>
+      `).join('')}</div>`;
+      node.querySelectorAll('.reveal').forEach(btn => btn.addEventListener('click', () => {
+        const card = btn.closest('.oral-card');
+        card.classList.toggle('open');
+        btn.textContent = card.classList.contains('open') ? 'Hide' : 'Show';
+      }));
+    }
+
+    const collocationOptions = ['spend quality time with family', 'keep in touch with friends', 'plan a short trip', 'try out a new recipe', 'take up a hobby', 'go on a weekend getaway', 'make time for herself', 'dream of travelling abroad'];
+    document.getElementById('collocationBank').innerHTML = collocationOptions.map(x => `<span class="pill">${x}</span>`).join('');
+    revealList('collocationQuiz', [
+      {prompt: 'On Sundays she tries to ________ because weekdays are usually very busy.', answer: 'spend quality time with family'},
+      {prompt: 'Even when she is tired, she tries to ________ and call her mum or close friends.', answer: 'keep in touch with friends'},
+      {prompt: 'Next month she wants to ________ with her son and visit a new city.', answer: 'plan a short trip'},
+      {prompt: 'When she has a quiet evening, she likes to ________ instead of ordering food.', answer: 'try out a new recipe'},
+      {prompt: 'She would like to ________ such as photography or swimming.', answer: 'take up a hobby'},
+      {prompt: 'If she had a free weekend, she would ________ by the sea.', answer: 'go on a weekend getaway'},
+      {prompt: 'It is not always easy for a young mother to ________.', answer: 'make time for herself'},
+      {prompt: 'She has always ________ with her son when he is older.', answer: 'dreamed of travelling abroad'}
+    ]);
+
+    revealList('translationQuiz', [
+      {prompt: 'Я молодая женщина, и у меня есть сын.', answer: 'I am a young woman, and I have a son.'},
+      {prompt: 'Я хочу проводить больше времени с семьей.', answer: 'I want to spend more time with my family.'},
+      {prompt: 'По выходным мы с сыном любим гулять в парке.', answer: 'At weekends my son and I like going for a walk in the park.'},
+      {prompt: 'Я мечтаю поехать с ним к морю.', answer: 'I dream of going to the seaside with him.'},
+      {prompt: 'Я хотела бы найти новое хобби для себя.', answer: 'I would like to find a new hobby for myself.'},
+      {prompt: 'Иногда мне нужно немного времени для себя.', answer: 'Sometimes I need a little time for myself.'},
+      {prompt: 'Когда мы путешествуем, я люблю фотографировать красивые места.', answer: 'When we travel, I like taking photos of beautiful places.'},
+      {prompt: 'В будущем я хочу лучше говорить по-английски.', answer: 'In the future I want to speak English better.'}
+    ]);
+
+    revealList('finishQuiz', [
+      {prompt: 'One hobby I would like to try is ...', answer: 'One hobby I would like to try is photography because I love beautiful moments.'},
+      {prompt: 'A place I dream of visiting is ...', answer: 'A place I dream of visiting is Italy because I want to see Rome and the sea.'},
+      {prompt: 'When I have free time with my son, we usually ...', answer: 'When I have free time with my son, we usually go for a walk or watch a film.'},
+      {prompt: 'If I could have a perfect weekend, I would ...', answer: 'If I could have a perfect weekend, I would travel somewhere quiet with my family.'},
+      {prompt: 'Something I want to learn this year is ...', answer: 'Something I want to learn this year is how to speak English more confidently.'},
+      {prompt: 'My biggest dream at the moment is ...', answer: 'My biggest dream at the moment is to have more time for my family and myself.'}
+    ]);
+
+    const qWords = ['Who', 'When', 'What', 'Where', 'Which', 'How much', 'How many', 'Why', 'How'];
+    selectQuiz('questionWordsQuiz', [
+      {prompt: '________ is your favourite actor?', answer: 'Who'},
+      {prompt: '________ is your next holiday?', answer: 'When'},
+      {prompt: '________ is your favourite book?', answer: 'What'},
+      {prompt: '________ is your favourite season of the year?', answer: 'What|Which'},
+      {prompt: '________ time is there for your hobbies each week?', answer: 'How much'},
+      {prompt: '________ are you from?', answer: 'Where'},
+      {prompt: '________ people are in your family?', answer: 'How many'},
+      {prompt: '________ is the weather outside?', answer: 'How'},
+      {prompt: '________ is your best friend important to you?', answer: 'Why'}
+    ], qWords);
+
+    revealList('miniCorrection', [
+      {prompt: 'Correct: How often she travels?', answer: 'How often does she travel'},
+      {prompt: 'Correct: Where did meet your best friend?', answer: 'Where did you meet your best friend'},
+      {prompt: 'Correct: What kind of films you like?', answer: 'What kind of films do you like'},
+      {prompt: 'Correct: Why he moved to Canada?', answer: 'Why did he move to Canada'},
+      {prompt: 'Correct: When your parents got married?', answer: 'When did your parents get married'},
+      {prompt: 'Correct: How many languages does can she speak?', answer: 'How many languages can she speak'}
+    ]);
+
+    const wordOrderRows = [
+      ['usually / your best friend / what / do / at weekends / does', 'What does your best friend usually do at weekends'],
+      ['did / where / your parents / meet', 'Where did your parents meet'],
+      ['you / how often / do / cook dinner / at home', 'How often do you cook dinner at home'],
+      ['kind of / does / music / your sister / what / like', 'What kind of music does your sister like'],
+      ['you / why / want / do / to learn English better', 'Why do you want to learn English better'],
+      ['last summer / did / where / go / your family', 'Where did your family go last summer'],
+      ['can / your friend / what / do / really well', 'What can your friend do really well'],
+      ['got / has / your town / a good cinema', 'Has your town got a good cinema'],
+      ['when / your English lesson / does / usually / start', 'When does your English lesson usually start'],
+      ['who / you / did / text / yesterday evening', 'Who did you text yesterday evening']
+    ];
+    revealList('wordOrderQuiz', wordOrderRows.map(row => ({prompt: row[0], answer: row[1]})));
+
+    document.getElementById('connectionsQuiz').innerHTML = [1,2,3,4,5,6].map(n => `
+      <div class="quiz-row">
+        <div>${n}. Write the correct letter</div>
+        <select>
+          <option value="">- choose -</option>
+          <option>a from work</option>
+          <option>b from the gym</option>
+          <option>c from school</option>
+          <option>d from a friend's party</option>
+          <option>e from the boy's mother</option>
+          <option>f from the bus stop</option>
+        </select>
+        <div class="mark">listen</div>
+      </div>
+    `).join('');
+    document.getElementById('clearConnections').addEventListener('click', () => {
+      document.getElementById('connectionsQuiz').querySelectorAll('select').forEach(select => select.value = '');
+    });
+
+    const videoVerbRows = [
+      ['be born', 'was / were born', 'been born'],
+      ['grow up', 'grew up', 'grown up'],
+      ['move', 'moved', 'moved'],
+      ['go', 'went', 'gone'],
+      ['finish', 'finished', 'finished'],
+      ['meet', 'met', 'met'],
+      ['get', 'got', 'got'],
+      ['have', 'had', 'had'],
+      ['study', 'studied', 'studied'],
+      ['love', 'loved', 'loved'],
+      ['become', 'became', 'become'],
+      ['marry', 'married', 'married'],
+      ['visit', 'visited', 'visited'],
+      ['join', 'joined', 'joined']
+    ];
+    document.getElementById('videoVerbQuiz').innerHTML = `
+      <div class="oral-list">
+        ${videoVerbRows.map((row, i) => `
+          <div class="oral-card">
+            <div>${i + 1}. ${row[0]}</div>
+            <button class="reveal" type="button">Show</button>
+            <div class="answer-line"><strong>Past Simple:</strong> ${row[1]} &nbsp; <strong>Past Participle:</strong> ${row[2]}</div>
+          </div>
+        `).join('')}
+      </div>`;
+    document.getElementById('videoVerbQuiz').querySelectorAll('.reveal').forEach(btn => btn.addEventListener('click', () => {
+      const card = btn.closest('.oral-card');
+      card.classList.toggle('open');
+      btn.textContent = card.classList.contains('open') ? 'Hide' : 'Show';
+    }));
+
+    const people = ['James', 'Linda', 'Carlos', 'Sophie', 'Emily'];
+    const videoRows = [
+      ['Who owns a business?', 'Linda', 'Linda owns a small bookstore and cafe.'],
+      ['Who works with family?', 'Emily', 'Emily works at the same police station as her dad.'],
+      ['Who moved to a different country?', 'Carlos', 'Carlos moved from Mexico to Canada.'],
+      ['Who wants to have children?', 'Emily', 'Emily and her husband, Mark, hope to be parents soon.'],
+      ['Who likes nature?', 'Carlos', 'Carlos and his partner, Emma, like to explore nature in Canada.'],
+      ['Who has children?', 'James', 'James has two children, Emily and Jack.'],
+      ['Who moved a lot as a child?', 'Sophie', "Sophie moved a lot as a child because of her dad's job."],
+      ['Who loves travelling?', 'Linda', 'Linda and Tom have visited over 30 countries together.']
+    ];
+    const videoQuiz = document.getElementById('videoQuiz');
+    videoQuiz.innerHTML = videoRows.map((row, i) => `
+      <div class="mcq" data-answer="${row[1]}">
+        <strong>${i + 1}. ${row[0]}</strong>
+        <div class="options">${people.map(person => `<button class="option">${person}</button>`).join('')}</div>
+        <div class="explain">${row[2]}</div>
+      </div>
+    `).join('');
+    videoQuiz.querySelectorAll('.mcq').forEach(card => {
+      card.querySelectorAll('.option').forEach(btn => btn.addEventListener('click', () => {
+        card.querySelectorAll('.option').forEach(x => x.classList.remove('correct', 'wrong'));
+        const correct = btn.textContent === card.dataset.answer;
+        btn.classList.add(correct ? 'correct' : 'wrong');
+        if (!correct) [...card.querySelectorAll('.option')].find(x => x.textContent === card.dataset.answer).classList.add('correct');
+        card.querySelector('.explain').classList.add('show');
+        const answered = [...videoQuiz.querySelectorAll('.mcq')].filter(q => q.querySelector('.option.correct')).length;
+        document.getElementById('videoScore').textContent = answered + ' / ' + videoRows.length + ' answered';
+      }));
+    });
+
+    revealList('videoDetailQuiz', [
+      {prompt: 'Why did James move to London when he was five?', answer: 'Because his dad got a new job there.'},
+      {prompt: 'Where did James meet his wife?', answer: 'He met his wife at the University of Oxford.'},
+      {prompt: 'Why did Linda start working after high school?', answer: 'She did not go to university and started working at a bookstore.'},
+      {prompt: 'What does Linda have now?', answer: 'She has a small bookstore and cafe.'},
+      {prompt: 'Why did Carlos move to Toronto?', answer: 'He moved to Toronto to continue his studies.'},
+      {prompt: 'What does Carlos miss about Mexico?', answer: 'He misses his family and the food.'},
+      {prompt: 'Why did Sophie move a lot as a child?', answer: 'Because of her dad’s job.'},
+      {prompt: 'What was difficult for Sophie?', answer: 'Starting at new schools and making new friends was hard.'},
+      {prompt: 'What did Emily want to be when she was little?', answer: 'She wanted to be a police officer like her dad.'},
+      {prompt: 'Where did Emily meet Mark?', answer: 'She met Mark at work.'}
+    ]);
+
+    const allAboutTaskSets = {
+      people: [
+        {prompt: 'Who speaks first?', answer: 'Gaston.'},
+        {prompt: 'Who is speaking outside?', answer: 'Katerina.'},
+        {prompt: 'Who is speaking in a room with books behind her?', answer: 'Ollie.'},
+        {prompt: 'Who is wearing a yellow jacket?', answer: 'Hellen.'},
+        {prompt: 'Who is in front of students’ art pictures?', answer: 'Mert.'},
+        {prompt: 'Put the speakers in order.', answer: 'Gaston, Katerina, Ollie, Hellen, Mert.'}
+      ],
+      numbers: [
+        {prompt: '1', answer: 'Where are you from?'},
+        {prompt: '2', answer: 'Where were you born?'},
+        {prompt: '3', answer: 'What languages do you speak?'},
+        {prompt: '4', answer: 'Where do you live?'},
+        {prompt: '5', answer: 'Do you have any brothers or sisters?'},
+        {prompt: '6', answer: 'Do you have any pets?'},
+        {prompt: '7', answer: 'What do you do?'},
+        {prompt: '8', answer: 'What time do you wake up during the week?'},
+        {prompt: '9', answer: 'Where do you usually have lunch?'},
+        {prompt: '10', answer: 'What do you usually do in the evening?'},
+        {prompt: '11', answer: 'What time do you usually go to bed?'},
+        {prompt: '12', answer: 'Where did you learn English before?'},
+        {prompt: '13', answer: 'What kind of music do you listen to?'},
+        {prompt: '14', answer: 'What TV programmes or series do you watch?'},
+        {prompt: '15', answer: 'Do you do any sport or exercise?'},
+        {prompt: '16', answer: 'What kind of books or magazines do you read?'},
+        {prompt: '17', answer: 'How often do you go to the cinema?'},
+        {prompt: '18', answer: 'What did you do last weekend?'}
+      ],
+      phrases: [
+        {prompt: 'Make a full answer: Where are you from?', answer: 'I’m from ...'},
+        {prompt: 'Make a full answer: What do you do?', answer: 'I’m a ... / I work as a ... / I’m at university.'},
+        {prompt: 'Make a full answer: What time do you wake up?', answer: 'I usually wake up at ...'},
+        {prompt: 'Make a full answer: What kind of music do you listen to?', answer: 'I listen to ... music.'},
+        {prompt: 'Make a full answer: Do you do any sport or exercise?', answer: 'Yes, I do. I ... / No, I don’t, but I ...'},
+        {prompt: 'Return the question after your answer.', answer: 'And you? / What about you? / How about you?'},
+        {prompt: 'After watching: choose one speaker and remember two facts.', answer: 'Example: Gaston is from ... He ...'},
+        {prompt: 'Partner task: ask three questions from the video bank.', answer: 'Ask, answer, then return the question.'}
+      ]
+    };
+
+    function renderAllAboutTab(tab) {
+      document.querySelectorAll('[data-allabout-tab]').forEach(btn => btn.classList.toggle('active', btn.dataset.allaboutTab === tab));
+      revealList('allAboutTaskBox', allAboutTaskSets[tab]);
+    }
+
+    document.querySelectorAll('[data-allabout-tab]').forEach(btn => {
+      btn.addEventListener('click', () => renderAllAboutTab(btn.dataset.allaboutTab));
+    });
+    renderAllAboutTab('people');
+
+    const profiles = {
+      James: 'I was born in Manchester, England in 1985. When I was five years old, we moved to London because my dad got a new job there. I went to King\'s College School. When I finished school, I went to the University of Oxford. I met my wife there. Now, we have two children, Emily and Jack.',
+      Linda: 'I was born in Brooklyn, New York in 1988. I grew up in a lively neighbourhood. I did not go to university because I started working at a bookstore right after high school. I loved being around books and soon became the store manager. I married my high school sweetheart, Tom. We love travelling and have visited over 30 countries together. Now, I have a small bookstore and cafe.',
+      Carlos: 'I was born in Mexico City in 1992. I always loved science, so after finishing high school, I studied biology at the National Autonomous University of Mexico. In 2015, I moved to Toronto, Canada, to continue my studies. After finishing my studies, I got a good job as a biologist. My partner Emma and I like to explore nature in Canada.',
+      Sophie: 'I was born in Birmingham, UK, in 1994. I moved a lot as a child because of my dad\'s job. I lived in four different cities before I was ten years old. It was hard, but I got good at making friends. After secondary school, I decided to study Engineering at the University of Edinburgh. Now, I work as an engineer.',
+      Emily: 'I was born in Atlanta, Georgia. My dad is a police officer, and I remember I wanted to be a police officer like my dad when I was very little. After high school, I joined the police academy. I met Mark at work. We got married in 2015. We do not have children yet, but we hope to be parents soon. I work at the same police station as my dad.'
+    };
+
+    const transcriptBox = document.getElementById('transcriptBox');
+    transcriptBox.innerHTML = Object.entries(profiles).map(([name, text]) => `<p><strong>${name.toUpperCase()}:</strong> ${text}</p>`).join('');
+    document.getElementById('toggleTranscript').addEventListener('click', e => {
+      const show = transcriptBox.style.display === 'none';
+      transcriptBox.style.display = show ? 'block' : 'none';
+      e.target.textContent = show ? 'Hide transcript' : 'Show transcript';
+    });
+
+    const readingTabs = document.getElementById('readingTabs');
+    const readingText = document.getElementById('readingText');
+    function setProfile(name) {
+      readingTabs.querySelectorAll('.tab').forEach(tab => tab.classList.toggle('active', tab.textContent === name));
+      readingText.innerHTML = `<h3>${name}</h3><p>${profiles[name]}</p>`;
+    }
+    readingTabs.innerHTML = Object.keys(profiles).map(name => `<button class="tab">${name}</button>`).join('');
+    readingTabs.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', () => setProfile(tab.textContent)));
+    setProfile('James');
+    selectQuiz('readingQuiz', [
+      {prompt: 'James studied at Oxford.', answer: 'True'},
+      {prompt: 'Linda became a doctor after university.', answer: 'False'},
+      {prompt: 'Carlos studied biology in Mexico.', answer: 'True'},
+      {prompt: 'Sophie found moving easy from the beginning.', answer: 'False'},
+      {prompt: 'Emily met her husband at work.', answer: 'True'},
+      {prompt: 'Linda and Tom have two children.', answer: 'False'}
+    ], ['True', 'False', 'Not stated']);
+
+    revealList('wordFormationQuiz', [
+      {prompt: 'Carlos studied biology and now he is a ________. (BIOLOGY)', answer: 'biologist'},
+      {prompt: 'Linda loves books and became a store ________. (MANAGE)', answer: 'manager'},
+      {prompt: 'Sophie studied engineering and works as an ________. (ENGINEER)', answer: 'engineer'},
+      {prompt: 'Brooklyn was a very lively ________. (NEIGHBOUR)', answer: 'neighbourhood|neighborhood'},
+      {prompt: 'Carlos moved to Canada to continue his ________. (STUDY)', answer: 'studies'},
+      {prompt: 'Linda and Tom love ________. (TRAVEL)', answer: 'travelling|traveling'},
+      {prompt: 'Sophie got good at making ________. (FRIEND)', answer: 'friends'},
+      {prompt: 'Emily joined the police ________. (ACADEMY)', answer: 'academy'}
+    ]);
+    const families = [
+      ['biology', 'biologist', 'biological'],
+      ['manage', 'manager', 'management'],
+      ['engineer', 'engineering', 'engineer'],
+      ['travel', 'traveller', 'travelling'],
+      ['friend', 'friendly', 'friendship'],
+      ['study', 'student', 'studies']
+    ];
+    document.getElementById('familyTable').innerHTML = families.map(row => `<tr>${row.map(cell => `<td style="border-bottom:1px solid rgba(17,24,39,.1); padding:8px">${cell}</td>`).join('')}</tr>`).join('');
+
+    const speakingQuestions = [
+      'What does your mother look like?',
+      'How many brothers and sisters do you have?',
+      'What do you like to do in your free time?',
+      'How often do you go to the cinema?',
+      'What is your town like?',
+      'What do you usually have for breakfast?',
+      'What kind of music do you like?',
+      'How do you come to class?',
+      'What is your house like?',
+      'Where do your parents live?',
+      'How often do you use English?',
+      'What do you do to relax in the evenings?',
+      'What is TV like in your country?',
+      'How many languages can you speak?',
+      'What sport or exercise do you do?',
+      'Where do you work or study?',
+      'Who do you get on with best in your family?',
+      'Who do you look like in your family?',
+      'What apps does your mobile phone have?',
+      'What time does this class finish?'
+    ];
+    document.getElementById('speakingBank').innerHTML = speakingQuestions.map(q => `<button class="chip" data-question="${q}">${q}</button>`).join('');
+    const prompt = document.getElementById('speakingPrompt');
+    function newPrompt() {
+      prompt.textContent = speakingQuestions[Math.floor(Math.random() * speakingQuestions.length)];
+    }
+    document.getElementById('newPrompt').addEventListener('click', newPrompt);
+    document.getElementById('speakingBank').querySelectorAll('.chip').forEach(btn => btn.addEventListener('click', () => { prompt.textContent = btn.dataset.question; }));
+    let timer;
+    document.getElementById('startTimer').addEventListener('click', () => {
+      clearInterval(timer);
+      let left = 40;
+      const bar = document.getElementById('timerBar');
+      const text = document.getElementById('timerText');
+      bar.style.width = '100%';
+      text.textContent = '40 seconds';
+      timer = setInterval(() => {
+        left--;
+        bar.style.width = (left / 40 * 100) + '%';
+        text.textContent = left > 0 ? left + ' seconds' : 'Time';
+        if (left <= 0) clearInterval(timer);
+      }, 1000);
+    });
+
+    document.querySelectorAll('[data-check]').forEach(btn => btn.addEventListener('click', () => checkQuiz(btn.dataset.check)));
+    document.querySelectorAll('[data-reset]').forEach(btn => btn.addEventListener('click', () => resetQuiz(btn.dataset.reset)));
+
+    renderWarmup();
+    renderCard();
+    renderWould();
+  </script>
+</body>
+</html>
