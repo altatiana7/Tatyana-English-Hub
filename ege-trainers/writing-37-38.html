@@ -42,6 +42,10 @@ main{padding:15px 0}
 .lab-layout{display:grid;grid-template-columns:minmax(220px,285px) minmax(0,1fr);gap:12px;align-items:start}
 .route{padding:12px}
 .route h2{font-size:1.3rem;margin-bottom:3px}
+.rules{margin-top:8px;border:1px solid var(--line);border-radius:9px;padding:7px 9px;background:var(--tan)}
+.rules summary{cursor:pointer;font-size:.9rem;font-weight:750;padding:5px 0}
+.rules dt{font-weight:750;margin-top:8px}.rules dd{margin:1px 0 0}.rules a{display:inline-block;margin-top:4px}
+.rules ul{padding-left:19px;margin:4px 0}.rules li+li{margin-top:2px}
 .route-list{display:grid;gap:4px;margin-top:8px}
 .route-item{display:flex;gap:8px;min-width:0;align-items:flex-start;text-align:left;padding:6px 8px;line-height:1.27}
 .route-item .number{font-variant-numeric:tabular-nums;padding-top:2px}
@@ -99,7 +103,7 @@ footer{margin-top:8px}
 <body>
 <header class="top"><div class="wrap">
   <div class="identity"><span class="label tag">Teacher</span><h1 id="title">Writing 37–38</h1></div>
-  <a class="back" id="hub" href="index.html?v=20261130lab">← Тренажёры ЕГЭ</a>
+  <a class="back" id="hub" href="index.html?v=20261130mr38">← Тренажёры ЕГЭ</a>
   <button id="sections" type="button" hidden>← К выбору раздела</button>
 </div></header>
 <main class="wrap">
@@ -108,7 +112,34 @@ footer{margin-top:8px}
     <div class="lab-grid" id="choices"></div>
   </section>
   <section id="lab" class="lab-layout" hidden>
-    <aside class="route panel"><h2 id="route-title" tabindex="-1">Маршрут</h2><p class="muted" id="lab-intro"></p><nav class="route-list" id="route" aria-label="Модули"></nav></aside>
+    <aside class="route panel"><h2 id="route-title" tabindex="-1">Маршрут</h2><p class="muted" id="lab-intro"></p>
+    <details class="rules" id="essay-rules" hidden>
+      <summary>Правила и критерии ФИПИ</summary>
+      <p>Задание 38.1 опирается на таблицу, 38.2 — на круговую диаграмму. На экзамене выбирают одно задание.</p>
+      <dl>
+        <dt>К1 · Решение коммуникативной задачи · 3</dt>
+        <dd><ul>
+          <li>Введение: текущий проект, точная тема, результаты опроса, аудитория, страна, таблица или диаграмма.</li>
+          <li>Данные: 2–3 точных факта, связь с вопросом опроса, проценты цифрами.</li>
+          <li>Сравнение: 1–2 существенных сопоставления с цифрами и содержательным комментарием. Учитывай обе опции и подбирай для сравнения факты, которые дополняют описание.</li>
+          <li>Проблема из пункта плана и конкретное выполнимое решение.</li>
+          <li>Личное мнение по вопросу из последнего пункта и его обоснование.</li>
+          <li>Нейтральный стиль. При нуле по К1 всё задание оценивается в 0 баллов. К1 также равен нулю, если более 30% ответа совпадает с опубликованным источником. Учитываются совпадающие фрагменты от 10 слов.</li>
+        </ul></dd>
+        <dt>К2 · Организация текста · 3</dt>
+        <dd>Соблюдай порядок плана, дели текст на смысловые абзацы и связывай части переходами. В этом тренажёре факты и сравнения об одном опросе пишем в Present Simple. ФИПИ считает смену времён при описании одного и того же действия логической ошибкой. В собственном тексте ссылайся на <i lang="en">the table</i> или <i lang="en">the pie chart</i>.</dd>
+        <dt>К3 · Лексика · 3</dt>
+        <dd>Соотноси формулировки с вопросом опроса. При выборе одной опции подходят <i lang="en">choose the option</i>, <i lang="en">select</i> и <i lang="en">opt for</i>. Для разницы между 2 долями используй <i lang="en">percentage points</i>.</dd>
+        <dt>К4 · Грамматика · 3</dt>
+        <dd>Во вступлении используй <i lang="en">I am working on a project</i> и <i lang="en">I have found the results of a survey</i>. Для данных — <i lang="en">the table shows</i>, <i lang="en">the statistics show</i>, <i lang="en">the respondents choose</i>. Проверь согласование, артикли и формы сравнения.</dd>
+        <dt>К5 · Орфография и пунктуация · 2</dt>
+        <dd>Проверь написание, границы предложений и пунктуацию. Придерживайся одного варианта английского.</dd>
+        <dt>Объём · 200–250 слов</dt>
+        <dd>Допустимы 180–275 слов. При меньшем объёме задание получает 0 баллов. Если слов больше 275, проверяется начало работы объёмом 250 слов.</dd>
+      </dl>
+      <a href="https://doc.fipi.ru/ege/dlya-predmetnyh-komissiy-subektov-rf/2026/angl_yaz_pch_mr_ege_2026.pdf#page=54" target="_blank" rel="noopener">ФИПИ · материалы для экспертов</a><br>
+      <a href="https://doc.fipi.ru/ege/analiticheskie-i-metodicheskie-materialy/2026/aya_mr_2026.pdf#page=40" target="_blank" rel="noopener">ФИПИ · анализ ошибок 2026</a>
+    </details><nav class="route-list" id="route" aria-label="Модули"></nav></aside>
     <div class="stage" id="stage"></div>
   </section>
   <p class="panel" id="unavailable" hidden>Материалы не загрузились. Обнови страницу или вернись в хаб.</p>
@@ -116,7 +147,7 @@ footer{margin-top:8px}
 </main>
 <script src="../ege-teachers-hub/w37.js"></script>
 <script src="../ege-teachers-hub/own38.js"></script>
-<script src="writing-course.js?v=20261130lab"></script>
+<script src="writing-course.js?v=20261130mr38"></script>
 <script>
 "use strict";
 if (typeof WritingCourse === "undefined") {
@@ -156,8 +187,14 @@ function start(course) {
   const heading=(tag,text)=>{
     const el=node(tag,text);el.tabIndex=-1;return el;
   };
-  const itemKey=(m,l,i)=>[labKey,m,l,i].join("-");
-  const status=k=>saved[k] && typeof saved[k]==="object"?saved[k]:{};
+  const finalEssayKey="essay-final-mr2026";
+  const itemKey=(m,l,i)=>labKey==="essay"&&m===8 ? finalEssayKey : [labKey,m,l,i].join("-");
+  function status(key) {
+    const entry=saved[key];
+    if(entry && typeof entry==="object") return entry;
+    const previousDraft=saved["essay-8-0-0"]?.draft;
+    return key===finalEssayKey&&typeof previousDraft==="string" ? {draft:previousDraft} : {};
+  }
   const mod=()=>course[labKey].modules[moduleIndex];
   const items=()=>mod().levels[level];
   const activeKey=()=>itemKey(moduleIndex,level,index);
@@ -182,6 +219,8 @@ function start(course) {
     const lab=course[key];
     get("title").textContent=lab.label+" · "+lab.task;
     get("lab-intro").textContent=lab.summary;
+    get("essay-rules").hidden=key!=="essay";
+    get("essay-rules").open=false;
     get("home").hidden=true;get("lab").hidden=false;
     get("sections").hidden=false;get("hub").hidden=true;
     moduleIndex=0;level=0;index=0;complete=false;render();
@@ -256,7 +295,8 @@ function start(course) {
       const row=node("tr",null), desc=node("td",label);desc.lang="en";
       row.append(desc,node("td",value+"%"));tbody.append(row);
     }
-    const caption=node("caption",context.question);caption.lang="en";
+    const caption=node("caption",null);caption.lang="en";
+    caption.append(node("span",context.question),node("br",null),node("span","Choose one option."));
     table.append(caption,thead,tbody);return table;
   }
   function nav() {
@@ -297,7 +337,10 @@ function start(course) {
     }
     return wrap;
   }
-  function wordCount(value) {return value.trim()?value.trim().split(/\s+/u).length:0;}
+  function wordCount(value) {
+    const text=labKey==="essay"?value.replace(/([\p{L}\p{N}])\s*\/\s*(?=[\p{L}\p{N}])/gu,"$1/").replace(/(\d)\s+%/g,"$1%"):value;
+    return text.trim()?text.trim().split(/\s+/u).length:0;
+  }
   function editor(item,key) {
     const entry=status(key), wrap=node("div",null), id="your-answer";
     const label=node("label","Твой ответ","label");label.htmlFor=id;
@@ -308,7 +351,8 @@ function start(course) {
     function update(){
       const count=wordCount(ta.value);
       show.disabled=count===0;
-      metrics.textContent=count+(item.words?" слов · ориентир "+item.words[0]+"–"+item.words[1]:" слов");
+      const examRange=item.words&&labKey==="essay"&&count>0 ? (count<180?" · меньше минимума 180":count>275?" · на ЕГЭ проверяют начало работы объёмом 250 слов":"") : "";
+      metrics.textContent=count+(item.words?" слов · ориентир "+item.words[0]+"–"+item.words[1]:" слов")+examRange;
     }
     ta.disabled=!!entry.show;
     ta.addEventListener("input",()=>{save(key,{draft:ta.value});update();});
@@ -389,7 +433,8 @@ function start(course) {
       prompt.append(node("p",f.lead+" "+f.q.map(q=>q.t).join(" ")+" … "+f.trig+"."));
       prompt.append(node("p","Write to "+f.name+". Answer the three questions and ask three questions about "+f.about+"."));
     } else {
-      prompt.append(node("p","Imagine that you are doing a project on "+f.subj+". Comment on the survey data and give your opinion."));
+      prompt.append(node("p","38.1 · Table"),node("p","Imagine that you are doing a project on "+f.subj+". You have found the results of a survey among "+f.who+" in Zetland. The table presents the survey data. Comment on the data and give your opinion."));
+      prompt.append(node("p","Use figures for numbers in your answer."));
       prompt.append(dataTable({question:f.q,rows:f.rows}));
       const plan=node("ol",null,"final-plan");
       course.plan.forEach(([_,instruction],i)=>{

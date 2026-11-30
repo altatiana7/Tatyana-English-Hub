@@ -114,37 +114,65 @@ const WritingCourse = (() => {
   ];
   const solutionFeedback = ["Согласованное расписание распределяет обязанности. Инвентарь облегчает работу, а уборка своей комнаты оставляет общие обязанности без распределения.","Месячный бюджет заранее резервирует деньги на важное. Наличные меняют форму оплаты, а чеки только фиксируют состоявшиеся покупки.","Доступные и вкусные блюда устраняют оба препятствия. Более длинный обед и ранняя публикация меню не меняют цену или вкус.","Короткие занятия и планирование находят место для спорта в загруженном расписании. Одежда и советы о питании времени не добавляют.","Реалистичный график помогает начать заранее. Пособия в последний момент и повторение правил не решают проблему позднего старта.","Встречи и визиты показывают, как устроена работа. Рейтинг зарплат и выбор друзей не дают такого опыта.","Разговорный клуб даёт реальных собеседников. Словарь и письменная грамматика помогают другим навыкам.","Инструментальная музыка или тишина убирают слова, которые отвлекают. Более длинный плейлист и чёткое звучание сохраняют причину.","Бесплатные площадки в каждом районе устраняют два препятствия. Расписание и собственная одежда не делают клуб ближе или дешевле.","Репетиция помогает спокойнее говорить и услышать собственный темп. Более длинная речь и новый дизайн слайдов не тренируют темп.","Раннее бронирование и менее известные места учитывают и расходы, и толпу. Чемодан и список популярных мест эти препятствия не устраняют.","Прогноз, одежда и вода помогают подготовиться к погоде. Новый плед и цвет рюкзака не защищают от жары или ливня.","Контейнеры для разных отходов дают возможность сортировать. Большой общий бак не разделяет мусор, а часы работы магазинов к делу не относятся.","Сверка независимых источников помогает проверить новость. Уведомления и пересылка её достоверность не проверяют.","Ограничение экранного времени уменьшает саму нагрузку. Новые приложения и зарядки лишь упрощают дальнейшее использование."];
   const plan = [
-    ["Введение","Introduce the project topic and identify the survey."],
-    ["Факты","Report two or three facts from the data."],
-    ["Сравнение и комментарий","Compare relevant figures and comment on the difference."],
+    ["Введение","Make an opening statement on the subject of the project."],
+    ["Факты","Select and report 2–3 facts."],
+    ["Сравнение и комментарий","Make 1–2 comparisons where relevant and give your comments."],
     ["Проблема и решение","Outline a relevant problem and suggest a realistic solution."],
     ["Мнение и обоснование","Give and explain your opinion on the point in the task."]
   ];
   const order = plan.map(x=>x[0]);
+  const opinionFor = x => (x.id===4
+    ? "appearance matters when people first meet because it is one of the few things people can judge before a conversation begins"
+    : x.o).replace(/, because /g," because ");
   function essayItem(module,n,level) {
     const x = essayById(module===6 ? solutionIDs[n] : essayTopics[n]);
     const y = essayById(essayTopics[(n+4)%essayTopics.length]);
     const source = essaySource(x), fullRows = x.rows;
     const pair = level===0 ? [0,1] : level===1 ? [1,2] : [2,4];
     const [a,b] = (module===4 ? [0,1] : pair).map(i=>fullRows[i]);
-    const rows = level===0 ? fullRows.slice(0,3) : fullRows;
+    const rows = level===0 && module!==8 ? fullRows.slice(0,3) : fullRows;
     const context = {question:x.q,rows};
-    const fact = r => "“"+r[0]+"” was selected by "+r[1]+"% of the respondents.";
+    const fact = r => r[1]+"% of the respondents choose the option “"+r[0]+"”.";
     const comparison = (higher,lower,difference=higher[1]-lower[1]) =>
-      "“"+higher[0]+"” was "+difference+" percentage points ahead of “"+lower[0]+"”.";
-    const subject = "The project investigates "+x.subj+".";
-    if(module===1) return {...answer(source,"Survey in Zetland · "+x.who+"\n"+x.q,[subject,"The project explains why respondents made their choices.","The project predicts how the respondents’ choices will change in future."],"Тема проекта сохраняет предмет опроса, группу участников и страну. Вопрос опроса не устанавливает причины или прогноз.",subject,paragraphChecks),write:"Сформулируй тему проекта и назови участников опроса."};
-    if(module===2) return {...answer(source,"Report a survey fact.",[fact(a),fact([a[0],b[1]]),fact([b[0],a[1]])],"Сверь название категории и её значение: «"+a[0]+"» — "+a[1]+"%.",fact(a)+" "+fact(b),factChecks,context),write:"Запиши два точных факта. Укажи категории и проценты."};
-    if(module===3) return {...answer(source,"Compare “"+a[0]+"” and “"+b[0]+"”.",[comparison(a,b),comparison(b,a,a[1]-b[1]),comparison(a,b,a[1]-b[1]+2)],"Проверь направление сравнения. Разница в процентных пунктах: "+a[1]+" − "+b[1]+" = "+(a[1]-b[1])+".",comparison(a,b),factChecks,context),write:"Сравни указанные категории одним предложением. Передай разницу в процентных пунктах."};
-    if(module===4) return {...answer(source,comparison(a,b),[reasons[n],"The difference is "+(a[1]-b[1])+" percentage points.","This proves that all teenagers prefer the first option."],"Хороший комментарий предлагает возможную причину различия и связывает обе категории. Повтор цифр не объясняет разницу, а выборка не доказывает предпочтения всех подростков.",reasons[n],["Упомянуты обе категории.","Предложена причина разницы.","Причина сформулирована как предположение."],context),write:"Предложи возможную причину, почему первый вариант выбрали чаще второго."};
-    if(module===5) return {...answer(source,"Outline a problem that can arise with "+x.problem+".",[sentence(x.p),"This topic can sometimes be difficult for teenagers.",sentence(y.p)],"Точная формулировка описывает конкретную трудность по заданной теме. Общая оценка ничего не уточняет, а другой вариант меняет тему.",sentence(x.p),["Названа конкретная проблема.","Проблема относится к указанной теме.","Обозначено, кого она затрагивает." ]),write:"Сформулируй одну конкретную проблему по теме."};
-    if(module===6) return {...answer(source,sentence(x.p),[sentence(x.s),...solutionAlternatives[n]],solutionFeedback[n],sentence(x.s),["Понятно, кто может действовать.","Действие конкретное и выполнимое.","Ясно, как оно помогает решить эту проблему." ]),write:"Предложи конкретное решение и объясни, как оно поможет."};
+      "The figure for “"+higher[0]+"” ("+higher[1]+"%) is "+difference+" percentage points higher than the figure for “"+lower[0]+"” ("+lower[1]+"%).";
+    const subject = "I am working on a project on "+x.subj+". I have found a table that presents the results of a survey among "+x.who+" in Zetland.";
+    if(module===1) {
+      const brief = "Project topic: "+x.subj+"\nSource: a table with survey results from "+x.who+" in Zetland.";
+      return {...answer(source,brief,[subject,
+        "I am working on a project on "+x.subj+". I am conducting my own survey to collect the data.",
+        "I am working on a project on "+x.subj+". I have found a table on the subject."],
+        "Во вступлении обозначь текущий проект, его точную тему, таблицу, результаты опроса, участников и страну. Автор находит данные, поэтому не приписывает себе проведение опроса.",
+        subject,["Обозначены текущий проект и его тема.","Названы опрос, его аудитория и Zetland.","Указана таблица как форма представления результатов."]),
+        hint:level===0?"Текущий проект — am working, найденные данные — have found.":null,
+        write:"Напиши короткое вступление. Назови тему, источник данных, аудиторию, страну и форму представления данных."};
+    }
+    if(module===2) return {...answer(source,"Report a fact from the table.",
+      [fact(a),fact([a[0],b[1]]),fact([b[0],a[1]])],
+      "В таблице доля для «"+a[0]+"» — "+a[1]+"%. Для выбора опции используем Present Simple: choose the option. Проценты пишем цифрами.",
+      "According to the table, "+fact(a)+" "+fact(b),
+      ["Есть ссылка на таблицу.","Точно названы две опции и их доли.","Проценты записаны цифрами, описание выдержано в одном времени."],context),
+      hint:level===0?"Проверь, какие проценты соответствуют названиям опций.":null,
+      write:"Запиши два точных факта. Сошлись на таблице, укажи названия опций и проценты."};
+    if(module===3) return {...answer(source,"Compare “"+a[0]+"” and “"+b[0]+"”.",
+      [comparison(a,b),comparison(b,a,a[1]-b[1]),comparison(a,b,a[1]-b[1]+2)],
+      "Разница между "+a[1]+"% и "+b[1]+"% составляет "+(a[1]-b[1])+" процентных пунктов. Обе доли и направление сравнения должны совпадать с таблицей.",
+      comparison(a,b),factChecks,context),write:"Сравни указанные категории одним предложением. Приведи обе доли и разницу в процентных пунктах."};
+    if(module===4) return {...answer(source,comparison(a,b),[reasons[n],"The difference is "+(a[1]-b[1])+" percentage points.","This proves that all teenagers prefer the first option."],"Хороший комментарий предлагает возможную причину различия и связывает обе категории. Повтор цифр не объясняет разницу, а выборка не доказывает предпочтения всех подростков.",reasons[n],["Упомянуты обе категории.","Предложена причина разницы.","Причина сформулирована как предположение."],context),write:"Предложи возможную причину, почему доля первого варианта выше."};
+    if(module===5) return {...answer(source,"Outline a problem that can arise with "+x.problem+".",[sentence(x.p),"This topic can sometimes be difficult for teenagers.",sentence(y.p)],"Точная формулировка описывает конкретную трудность по заданной теме. Общая оценка ничего не уточняет, а другой вариант меняет тему.",sentence(x.p),["Названа конкретная проблема.","Проблема относится к указанной теме.","Ясно, кого она затрагивает и в чём риск или препятствие." ]),write:"Сформулируй одну конкретную проблему по теме."};
+    if(module===6) return {...answer(source,"Problem: "+sentence(x.p),[sentence(x.s),...solutionAlternatives[n]],solutionFeedback[n],sentence(x.s),["Понятно, кто может действовать.","Действие конкретное и выполнимое.","Ясно, как оно помогает решить эту проблему." ]),write:"Предложи конкретное решение и объясни, как оно поможет."};
     if(module===7) {
-      const opinion = x.id===4 ? "appearance matters when people first meet because it is one of the few things people can judge before a conversation begins" : x.o;
+      const opinion = opinionFor(x);
       return {...answer(source,"Give and explain your opinion on "+x.opinion+".",["I believe that "+opinion+".","I believe that "+strip(opinion.split(/,? because /i)[0])+".","In my opinion, "+strip(y.o)+"."],"В заключении нужно высказать мнение именно по заданному вопросу и привести причину. У других вариантов отсутствует объяснение или меняется предмет мнения.","I believe that "+opinion+".",["Видна личная позиция.","Позиция относится к вопросу задания.","Мнение обосновано." ]),write:"Сформулируй своё мнение и поясни его одной конкретной причиной."};
     }
     const orderText = xs=>xs.join(" → ");
-    const parts = [subject,fact(a)+" "+fact(b),comparison(a,b)+" This may reflect differences in the respondents’ priorities.","One problem is that "+strip(x.p)+". To address it, "+strip(x.s)+".","In conclusion, I believe that "+strip(x.o)+"."];
+    const [higher,lower] = fullRows;
+    const parts = [
+      subject,
+      "According to the table, "+fact(fullRows[2])+" "+fact(fullRows[4]),
+      "Turning to the difference between the 2 leading options, "+comparison(higher,lower).replace(/^The/,"the")+" One possible explanation is that "+strip(reasons[n]).replace(/^./,ch=>ch.toLowerCase())+".",
+      "However, one problem is that "+strip(x.p)+". To address it, "+strip(x.s)+".",
+      "In conclusion, I believe that "+strip(opinionFor(x))+"."
+    ];
     if(level===0 && n===0) return {...answer(source,"Put the parts of a project essay in the correct order.",[orderText(order),orderText([order[0],order[2],order[1],order[3],order[4]]),orderText([order[0],order[1],order[2],order[4],order[3]])],"После введения идут факты и сравнение. За проблемой и решением следует заключение с мнением.",orderText(order),paragraphChecks),write:"Запиши пять частей эссе в порядке плана."};
     const part = n % plan.length;
     if(level===0 && n<4) return {...answer(source,parts[part],[order[part],order[(part+1)%5],order[(part+2)%5]],"Этот фрагмент выполняет функцию пункта «"+order[part]+"». Смотри, какие действия выполняет автор.",order[part],paragraphChecks,context),write:"Укажи, какой пункт плана выполняет этот фрагмент."};
@@ -195,6 +223,6 @@ const WritingCourse = (() => {
       final:{...finalEmail,source:emailSource(finalEmail),words:[100,140],checks:["Даны полные ответы на все три вопроса.","Заданы три разных вопроса на указанную тему.","Есть приветствие, благодарность, завершающая фраза и подпись.","Письмо разделено на смысловые абзацы." ]}},
     essay:{label:"Essay Lab",task:"38",summary:"Тема проекта, статистика, сравнение, комментарий, проблема, решение и итоговое эссе.",
       modules:route(essayRoute,essayItem,-1),
-      final:{...finalEssay,model:"I am doing a project on how teenagers in Zetland spend their free time. I have found the results of a survey in which teenagers were asked about their usual leisure activities. I will comment on the figures in the table and give my opinion on how teenagers can best use their leisure time.\n\nAccording to the table, surfing the Internet is the most common activity, at 36%. Sport was chosen by 19% of respondents, while only 9% selected creative hobbies.\n\nMeeting friends was reported by 24% of respondents, twice the figure for reading (12%). One possible explanation is that spending time with friends gives teenagers a chance to talk about their day, whereas reading is often a quieter activity they do alone.\n\nOne problem with organising leisure time is that teenagers may spend several hours online and feel too tired to do anything else. They could set a daily limit on recreational screen time and reserve some of the time they save for a club or another activity that they enjoy.\n\nIn my opinion, active hobbies are the best way for teenagers to spend their free time. A regular activity can help them relax after school while giving them a chance to develop new skills over time.",source:essaySource(finalEssay),words:[200,250],checks:["Во введении указаны тема проекта, участники и источник данных.","Факты и сравнение точно отражают данные.","Сравнение сопровождается объяснением.","Проблема относится к теме, предложено конкретное решение.","В заключении есть мнение и его обоснование." ]}}
+      final:{...finalEssay,model:"I am working on a project on how teenagers in Zetland spend their free time. I have found a table that presents the results of a survey among teenagers in Zetland about their usual leisure activities. The figures provide a starting point for discussing how teenagers can use their free time.\n\nAccording to the table, 36% of the respondents choose the option “Surfing the Internet”. Another 19% select “Doing sport”, and only 9% opt for “Doing creative hobbies”.\n\nTurning to 2 other options, the figure for “Meeting friends” (24%) is twice the figure for “Reading” (12%). One possible explanation is that meeting friends allows teenagers to talk and share experiences, whereas reading is a quieter activity that usually offers less direct social contact.\n\nHowever, one problem with organising leisure time is that teenagers may spend so long online that they have little time for other activities. They can set a daily limit on recreational screen time and use a specific part of the time they save for an activity they enjoy, such as an after-school club.\n\nIn conclusion, I believe that active hobbies are the best way for teenagers to spend their free time. Regular physical activity helps them relax after school, and joining a sports club lets them develop new skills with other people.",source:essaySource(finalEssay),words:[200,250],checks:["Вступление называет текущий проект, точную тему, результаты опроса, таблицу, аудиторию и страну.","Факты передают 2–3 показателя. Названия опций и цифры совпадают с таблицей.","Дано 1–2 существенных сравнения с цифрами. Комментарий объясняет сравнение.","Проблема относится к указанной сфере, решение реально и связано с проблемой.","В заключении явно выражено и обосновано личное мнение по вопросу из плана.","Текст разделён на абзацы. Переходы отражают ход мысли, стиль нейтральный.","Описание результатов опроса выдержано в Present Simple. Проверены согласование, артикли, написание и пунктуация."]}}
   };
 })();
