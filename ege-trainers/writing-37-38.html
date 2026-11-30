@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Writing 37–38 · Teacher</title>
+<style>
+  :root{color-scheme:light;--bg:#f0eee8;--paper:#fffdf8;--ink:#222521;--muted:#515851;--line:#d9d8cb;--accent:#285d51;--tint:#e8f0e9;--good:#215f39;--bad:#8a312b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
+  h1,h2,.module-title,.prompt{font-family:Georgia,serif}
+  h1,h2,p{margin:0}
+  h1{font-size:clamp(1.4rem,3vw,1.9rem)}
+  h2{font-size:clamp(1.3rem,2.5vw,1.6rem);line-height:1.2}
+  a,button{color:inherit}
+  button,a.back{min-height:44px}
+  button{font:inherit;cursor:pointer;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:8px 13px}
+  button:disabled{cursor:default}
+  :focus-visible{outline:3px solid #6e4940;outline-offset:3px}
+  [hidden]{display:none!important}
+  header,main{width:min(1170px,calc(100% - 24px));margin:auto}
+  header{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:60px;border-bottom:1px solid var(--line);padding:6px 0;margin-bottom:16px}
+  .identity,.tools,.controls,.module-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .badge,.eyebrow,.source,.score{font-size:.83rem;font-weight:650;color:var(--muted)}
+  .badge{border:1px solid var(--line);border-radius:99px;padding:3px 8px}
+  .back{display:inline-flex;align-items:center;text-decoration:none;font-size:.89rem;font-weight:700}
+  .primary,.module:where(:hover,:focus-visible){background:var(--accent);color:#fff;border-color:var(--accent)}
+  main{padding-bottom:16px}
+  #overview h2{margin-bottom:10px}
+  .modules{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .module{text-align:left;min-width:0;min-height:125px;padding:16px;border-top:4px solid var(--accent)}
+  .module-title{display:block;font-size:1.3rem;font-weight:bold;margin:5px 0}
+  .module:hover .eyebrow,.module:focus-visible .eyebrow{color:inherit}
+  .module-nav{justify-content:space-between;margin-bottom:10px}
+  .indexes{display:flex;flex-wrap:wrap;gap:5px}
+  .idx{padding:4px 7px;min-width:44px;font-variant-numeric:tabular-nums}
+  .idx.done{background:var(--tint);color:var(--good);border-color:#8ab79d}
+  .idx[aria-current]{box-shadow:inset 0 0 0 2px var(--accent);font-weight:800}
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px;align-items:start}
+  .panel{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(12px,2vw,20px)}
+  .context{border-top:4px solid var(--accent)}
+  .prompt{font-size:clamp(1.15rem,2.2vw,1.55rem);line-height:1.3;margin:9px 0 12px}
+  .task{font-weight:710;margin-bottom:8px}
+  .options{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .option:last-child{grid-column:1/-1}
+  .option{text-align:left;display:flex;align-items:center;gap:9px;line-height:1.25;padding:9px 11px}
+  .option strong{flex:none}
+  .option:not(:disabled):hover{border-color:var(--accent);background:var(--tint)}
+  .option.correct{background:var(--tint);border-color:var(--good);color:var(--good)}
+  .option.wrong{background:#f9ece8;border-color:var(--bad);color:var(--bad)}
+  .feedback{margin-top:8px;border-left:3px solid var(--accent);padding:5px 0 5px 10px;font-size:.93rem}
+  .feedback p+p,.feedback details{margin-top:4px}
+  .feedback summary{cursor:pointer;text-decoration:underline;text-underline-offset:2px;padding:6px 0}
+  .controls{justify-content:space-between;margin-top:8px}
+  .controls button:disabled{opacity:.6}
+  .model{background:var(--tint);border-radius:9px;margin-top:8px;padding:10px}
+  .model ul{margin:6px 0 0;padding-left:22px}
+  @media(max-width:720px){header{align-items:flex-start}.grid,.modules,.options{grid-template-columns:1fr}.module{min-height:100px}.module-nav{gap:6px}.prompt{margin:6px 0}.source{font-size:.8rem}}
+  @media(min-width:721px) and (max-height:620px){
+    header{min-height:52px;margin-bottom:8px}
+    main{padding-bottom:8px}
+    .panel{padding:10px}
+    .module-nav{margin-bottom:6px}
+    .controls{margin-top:4px}
+    .feedback{margin-top:5px;padding-top:3px;padding-bottom:3px;font-size:.88rem;line-height:1.28}
+    .feedback summary{padding:3px 0}
+    .option{padding:7px 9px}
+    .task{margin-bottom:6px}
+  }
+  @media(max-width:390px){header,main{width:calc(100% - 16px)}.indexes{gap:4px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="identity"><span class="badge">Teacher</span><h1>Writing 37–38</h1></div>
+  <div class="tools"><a class="back" href="index.html?v=20261130w">← Тренажёры ЕГЭ</a></div>
+</header>
+<main>
+  <section id="overview">
+    <h2 id="choose" tabindex="-1">Какой навык тренируем?</h2>
+    <div class="modules">
+      <button class="module" data-module="37" type="button">
+        <span class="eyebrow">Задание 37 · Email</span>
+        <span class="module-title">Ответь на все части вопроса</span>
+        <span>10 упражнений</span>
+      </button>
+      <button class="module" data-module="38" type="button">
+        <span class="eyebrow">Задание 38 · Problem and solution</span>
+        <span class="module-title">Предложи решение, которое устраняет причину</span>
+        <span>10 упражнений</span>
+      </button>
+    </div>
+  </section>
+  <section id="practice" hidden>
+    <div class="module-nav">
+      <button type="button" id="modules">← Выбор навыка</button>
+      <div class="indexes" id="indexes" role="group" aria-label="Номер упражнения"></div>
+      <span id="score" class="score" aria-live="polite"></span>
+    </div>
+    <div class="grid">
+      <div class="panel context">
+        <p class="eyebrow" id="kind"></p>
+        <h2 id="skill" tabindex="-1"></h2>
+        <p class="prompt" lang="en" id="prompt"></p>
+        <p class="source" id="source"></p>
+      </div>
+      <div class="panel">
+        <p class="task" id="instruction"></p>
+        <div id="options" class="options" role="group" aria-label="Варианты ответа"></div>
+        <div id="feedback" class="feedback" tabindex="-1" hidden></div>
+        <button id="show-model" type="button" aria-expanded="false" aria-controls="model" hidden>Показать образец</button>
+        <div id="model" class="model" hidden></div>
+        <div class="controls">
+          <button id="prev" type="button">← Назад</button>
+          <button id="next" type="button" class="primary">Дальше →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="summary" class="panel" hidden>
+    <h2 id="result-heading" tabindex="-1">Итог тренировки</h2>
+    <p id="result"></p>
+    <div class="controls">
+      <button id="review" type="button">К упражнениям</button>
+      <button id="retry" type="button">Начать заново</button>
+      <button id="choose-again" type="button" class="primary">Выбор навыка</button>
+    </div>
+  </section>
+</main>
+<script>
+"use strict";
+const modules = {"37":{"title":"Ответь на все части вопроса","intro":"Выбери ответ, который охватывает обе части вопроса.","write":"Напиши в тетради короткий ответ на обе части вопроса.","items":[{"topic":"Hobby","source":"Сборник заданий 37 · вариант 10","prompt":"What new hobby would you like to try in the future, and why this one?","options":[{"text":"I would like to try rock climbing.","why":"Названо новое увлечение, но не объяснено, почему выбрано именно оно."},{"text":"I would like to try rock climbing because it looks exciting and develops courage.","why":"Названы и новое увлечение, и причина выбора: скалолазание кажется увлекательным и развивает смелость."},{"text":"Many Russian teenagers enjoy dancing, gaming, blogging, drawing and doing sport.","why":"Этот вариант перечисляет популярные увлечения подростков, а вопрос о вашем личном выборе."}],"key":1},{"topic":"Online shopping","source":"Сборник заданий 37 · вариант 15","prompt":"Do you like to go shopping on your own or with friends and why?","options":[{"text":"I like shopping with friends because they can give honest advice.","why":"Есть выбор в пользу покупок с друзьями и объяснение: они могут дать честный совет."},{"text":"I like shopping with friends.","why":"Сказано, с кем вы любите ходить за покупками. Причины нет."},{"text":"Many people spend weekends in shopping malls because they can shop, eat out and watch films in one place.","why":"Ответ сравнивает онлайн-покупки и обычные магазины. Вопрос касается компании."}],"key":0},{"topic":"Weather","source":"Сборник заданий 37 · вариант 13","prompt":"What is your favourite season, why?","options":[{"text":"My favourite season is spring.","why":"Названо любимое время года. Вопрос также просит объяснить выбор."},{"text":"This winter in my region was rather cold and snowy, especially in January.","why":"Это описание прошедшей зимы, а вопрос о любимом времени года."},{"text":"My favourite season is spring because the weather becomes warmer and nature looks fresh again.","why":"Названа весна и объяснено, чем она нравится: становится теплее и природа оживает."}],"key":2},{"topic":"Hobby","source":"Сборник заданий 37 · вариант 8","prompt":"Do you think it is important for friends or relatives to share one’s hobby, and why or why not?","options":[{"text":"I think friends and relatives do not have to share one hobby.","why":"Позиция понятна. Осталось объяснить, почему общие увлечения важны или необязательны."},{"text":"I think friends and relatives do not have to share one hobby, but common interests can make relationships warmer.","why":"Понятна позиция: разделять хобби необязательно. Есть и пояснение: общие интересы могут сближать."},{"text":"My hobby is reading and learning English because it helps me relax and improve my skills.","why":"Ответ называет ваше увлечение. Вопрос о том, важно ли разделять его с близкими."}],"key":1},{"topic":"Zoos / animals","source":"Сборник заданий 37 · вариант 4","prompt":"Do you think there should be a zoo in every city and why?","options":[{"text":"I do not think every city needs a zoo.","why":"Есть мнение о зоопарках в каждом городе. Его нужно обосновать."},{"text":"In my opinion, zoos can protect rare animals and teach people more about wildlife.","why":"Перечислены преимущества зоопарков. Неясно, нужен ли зоопарк в каждом городе."},{"text":"I do not think every city needs a zoo because animals need enough space and good care.","why":"Есть позиция и причина: животным нужны пространство и хороший уход."}],"key":2},{"topic":"Zoos / animals","source":"Сборник заданий 37 · вариант 5","prompt":"Do you consider helping animals important, why or why not?","options":[{"text":"I consider helping animals important because people are responsible for many environmental problems.","why":"Есть мнение и причина: люди несут ответственность за многие экологические проблемы."},{"text":"I consider helping animals important.","why":"Вы сказали, что помогать важно. В вопросе также просят объяснить почему."},{"text":"People can donate money, support nature reserves and avoid buying products that harm wildlife.","why":"Перечислены способы помощи. Вопрос просит высказать и обосновать своё мнение."}],"key":0},{"topic":"Ecotourism","source":"Сборник заданий 37 · вариант 11","prompt":"Is it popular in your country, why or why not?","options":[{"text":"It is becoming more popular in Russia.","why":"Есть ответ о популярности. Не объяснено, почему она растёт."},{"text":"I have a positive attitude to ecotourism because it allows people to travel and respect nature at the same time.","why":"Есть личное отношение к экотуризму. Вопрос о его популярности в стране и её причине."},{"text":"It is becoming more popular in Russia because many people want quiet holidays away from big cities.","why":"Ответ говорит о росте популярности и объясняет его стремлением людей к спокойному отдыху."}],"key":2},{"topic":"Online shopping","source":"Сборник заданий 37 · вариант 14","prompt":"Is online shopping popular in your country, and why or why not?","options":[{"text":"Online shopping is popular in Russia.","why":"Сказано, что онлайн-покупки популярны. Не хватает причины."},{"text":"Online shopping is popular in Russia because people can compare prices and order things from home.","why":"Указаны и популярность, и причины: покупатели могут сравнивать цены и заказывать из дома."},{"text":"The main risks are late delivery, poor quality and unsafe payment websites.","why":"Названы риски онлайн-покупок. Вопрос о популярности и её причине."}],"key":1},{"topic":"Internet","source":"Сборник заданий 37 · вариант 6","prompt":"Is it popular with Russian teenagers to have their own blogs or websites, why or why not?","options":[{"text":"Having blogs is quite popular with Russian teenagers because they like sharing their opinions, hobbies and photos.","why":"Есть ответ о популярности блогов и причина: подростки хотят делиться мнениями, увлечениями и фотографиями."},{"text":"Having blogs is quite popular with Russian teenagers.","why":"Есть ответ о популярности блогов. Не сказано, почему подростки их ведут."},{"text":"I usually download films, music and study materials when I need them for school.","why":"Речь о том, что вы скачиваете из интернета. Вопрос о блогах российских подростков."}],"key":0},{"topic":"Zoos / animals","source":"Сборник заданий 37 · вариант 5","prompt":"Are there any endangered animals in Russia and what are these?","model":"Yes, there are endangered animals in Russia, such as Amur tigers and snow leopards.","checks":["Указано, есть ли в России такие животные.","Названы конкретные примеры."]}]},"38":{"title":"Предложи решение, которое устраняет причину","intro":"Выбери действие, которое устраняет причину проблемы.","write":"Предложи в тетради одно конкретное решение. Объясни, как оно поможет.","items":[{"topic":"Household Chores","source":"Банк заданий 38 вашего хаба","prompt":"Family members often argue about who should do what.","options":[{"text":"Families could buy better cleaning equipment.","why":"Инвентарь облегчает уборку. Он не распределяет обязанности."},{"text":"Family members could tidy their own rooms more often.","why":"Уборка своих комнат не помогает договориться об общих делах."},{"text":"A simple timetable of duties, agreed on by everyone, could prevent such arguments.","why":"В согласованном расписании видно, кто за что отвечает."}],"key":2},{"topic":"Shopping and Money","source":"Банк заданий 38 вашего хаба","prompt":"Many teenagers spend everything at once and have nothing left for really important things.","options":[{"text":"Parents could give teenagers their pocket money in cash.","why":"Наличные меняют способ оплаты. Тратить всё сразу всё ещё возможно."},{"text":"Parents could help by teaching their children to plan a monthly budget.","why":"Бюджет заранее распределяет деньги между текущими покупками и важными тратами."},{"text":"Teenagers could keep receipts for everything they buy.","why":"Чеки показывают уже сделанные покупки. В задании нужен способ заранее оставить деньги на важное."}],"key":1},{"topic":"Balanced Diet","source":"Банк заданий 38 вашего хаба","prompt":"Healthy dishes in school canteens are often less tasty or more expensive than fast food.","options":[{"text":"Schools could offer a wider choice of tasty healthy meals at reasonable prices.","why":"Шире выбор вкусных полезных блюд по доступной цене. Решение учитывает обе причины."},{"text":"Schools could give students more time to eat lunch.","why":"Более длинный обед не делает полезные блюда доступнее или вкуснее."},{"text":"Schools could publish the school menu a week in advance.","why":"Меню помогает узнать, что подают. Цена и качество блюд от этого не меняются."}],"key":0},{"topic":"Healthy Lifestyle","source":"Банк заданий 38 вашего хаба","prompt":"Teenagers often lack time for sport because of homework and extra classes.","options":[{"text":"Teenagers could buy more comfortable sports clothes.","why":"Одежда делает занятия удобнее. В расписании от этого не появляется время."},{"text":"Schools could give students advice on healthy eating.","why":"Советы по питанию полезны для здоровья. Они не освобождают время для спорта."},{"text":"It would help to plan the week in advance and to choose short but regular workouts.","why":"Планирование и короткие занятия помогают вместить спорт в загруженную неделю."}],"key":2},{"topic":"Exams","source":"Банк заданий 38 вашего хаба","prompt":"Many students start revising too late and then feel exhausted and nervous.","options":[{"text":"Making a realistic study plan several months before the exams could solve this.","why":"План на несколько месяцев позволяет начать заранее и распределить нагрузку."},{"text":"Students could buy more revision guides just before the exams.","why":"Дополнительные пособия перед экзаменом не помогают начать подготовку раньше."},{"text":"Schools could explain the exam rules again before exam day.","why":"Знание правил полезно, но не решает проблему позднего старта."}],"key":0},{"topic":"Choosing a Profession","source":"Банк заданий 38 вашего хаба","prompt":"Teenagers often know too little about real jobs and choose a career at random.","options":[{"text":"Schools could ask students to rank careers by salary.","why":"Рейтинг по зарплате даёт один показатель, но не показывает, чем занимаются люди в этих профессиях."},{"text":"Schools could organise meetings with professionals and visits to companies.","why":"Встречи и визиты показывают, что люди делают на работе. У подростков будет больше оснований для выбора."},{"text":"Teenagers could choose the same careers as their friends.","why":"Следование выбору друга не даёт информации о самой работе."}],"key":1},{"topic":"Foreign Languages","source":"Банк заданий 38 вашего хаба","prompt":"Students rarely have a chance to speak the language outside the classroom.","options":[{"text":"Online speaking clubs and conversations with native speakers could give them regular practice.","why":"Разговорные клубы дают возможность регулярно говорить вне класса."},{"text":"Students could buy a bilingual dictionary.","why":"Словарь помогает понять слова. Он не даёт собеседника."},{"text":"Teachers could assign extra written grammar exercises.","why":"Письменные упражнения тренируют грамматику. Здесь ученикам нужна практика разговора."}],"key":0},{"topic":"Art and Music","source":"Банк заданий 38 вашего хаба","prompt":"Music with words can distract students and make their homework take longer.","options":[{"text":"Students could make longer playlists of their favourite songs.","why":"Длинный плейлист сохраняет причину отвлечения: слова в песнях."},{"text":"Students could listen to the same songs at a lower volume.","why":"Меньшая громкость может помочь. Слова песен всё равно остаются."},{"text":"Choosing quiet instrumental music or studying in silence could help them to concentrate.","why":"Инструментальная музыка или тишина убирают именно то, что отвлекает: слова."}],"key":2},{"topic":"Sport","source":"Банк заданий 38 вашего хаба","prompt":"Sports clubs can be expensive or situated too far from home.","options":[{"text":"Sports clubs could post their timetables online.","why":"Расписание легче найти, но от этого клубы не становятся ближе или дешевле."},{"text":"Local authorities could build free outdoor sports grounds in every district.","why":"Бесплатные площадки в каждом районе учитывают оба препятствия: стоимость и расстояние."},{"text":"Teenagers could buy their own sports clothes.","why":"Одежда может пригодиться. Она не меняет цену или расстояние до места занятий."}],"key":1},{"topic":"Mass Media","source":"Банк заданий 38 вашего хаба","prompt":"Social networks are full of fake news that spreads very quickly.","model":"Users should compare information from several sources before trusting it.","checks":["Названо конкретное действие, которое читатель может выполнить.","Понятно, как это действие помогает проверить достоверность новости."]}]}};
+const get = id => document.getElementById(id);
+const attempts = {37:{answers:new Map(),reviewed:false},38:{answers:new Map(),reviewed:false}};
+let moduleId, index = 0, modelVisible = false;
+
+function element(tag, value) {
+  const node = document.createElement(tag);
+  node.textContent = value;
+  return node;
+}
+
+function screen(id) {
+  for (const panel of ["overview","practice","summary"]) get(panel).hidden = panel !== id;
+}
+
+function overview() {
+  screen("overview");
+  get("choose").focus();
+}
+
+function render(nextIndex, focusTarget = "skill") {
+  index = nextIndex;
+  if (focusTarget !== "show-model") modelVisible = false;
+  const module = modules[moduleId];
+  const attempt = attempts[moduleId];
+  const question = module.items[index];
+  const choice = attempt.answers.get(index);
+  const writing = !question.options;
+  const score = get("score");
+  get("kind").textContent = "Задание " + moduleId + " · " + question.topic;
+  get("skill").textContent = module.title;
+  get("prompt").textContent = question.prompt;
+  get("source").textContent = question.source;
+  get("instruction").textContent = writing ? module.write : module.intro;
+  score.textContent = "Разобрано " + (attempt.answers.size + Number(attempt.reviewed)) + " из " + module.items.length;
+  get("indexes").replaceChildren(...module.items.map((item, i) => {
+    const button = element("button", i + 1);
+    const done = item.options ? attempt.answers.has(i) : attempt.reviewed;
+    button.type = "button";
+    button.className = "idx" + (done ? " done" : "");
+    button.setAttribute("aria-label", "Упражнение " + (i + 1) + (done ? ", разобрано" : ""));
+    if (i === index) button.setAttribute("aria-current", "step");
+    button.addEventListener("click", () => render(i));
+    return button;
+  }));
+  const options = get("options");
+  options.replaceChildren();
+  options.hidden = writing;
+  if (!writing) {
+    question.options.forEach((option, i) => {
+      const button = element("button", "");
+      const answer = element("span", option.text);
+      answer.lang = "en";
+      button.append(element("strong", "ABC"[i] + "."), answer);
+      button.className = "option";
+      button.type = "button";
+      if (choice !== undefined) {
+        button.disabled = true;
+        if (i === question.key) {
+          button.classList.add("correct");
+          button.setAttribute("aria-label", option.text + ". Верный ответ.");
+        } else if (i === choice) {
+          button.classList.add("wrong");
+          button.setAttribute("aria-label", option.text + ". Выбранный ответ, неверно.");
+        }
+      }
+      button.addEventListener("click", () => {
+        if (attempt.answers.has(index)) return;
+        attempt.answers.set(index, i);
+        render(index, "feedback");
+      });
+      options.append(button);
+    });
+  }
+  const feedback = get("feedback");
+  feedback.replaceChildren();
+  feedback.hidden = choice === undefined;
+  if (choice !== undefined) {
+    const correct = choice === question.key;
+    feedback.append(element("p", (correct ? "Верно. " : "Более точный вариант — " + "ABC"[question.key] + ". ") +
+      question.options[question.key].why));
+    if (!correct) feedback.append(element("p", "Твой вариант · " + question.options[choice].why));
+    const extra = element("details", "");
+    extra.append(element("summary", correct ? "Разбор остальных вариантов" : "Разбор третьего варианта"));
+    question.options.forEach((option, i) => {
+      if (i !== question.key && i !== choice) extra.append(element("p", "ABC"[i] + ". " + option.why));
+    });
+    feedback.append(extra);
+  }
+  const toggle = get("show-model");
+  const model = get("model");
+  model.replaceChildren();
+  model.hidden = !writing || !modelVisible;
+  toggle.hidden = !writing;
+  if (writing) {
+    const answer = element("p", question.model);
+    answer.lang = "en";
+    const checks = element("ul","");
+    checks.append(...question.checks.map(check => element("li",check)));
+    model.append(answer, checks);
+  }
+  toggle.textContent = model.hidden ? "Показать образец" : "Скрыть образец";
+  toggle.setAttribute("aria-expanded", String(!model.hidden));
+  get("prev").disabled = index === 0;
+  get("next").textContent = index === module.items.length - 1 ? "Итог" : "Дальше →";
+  screen("practice");
+  get(focusTarget).focus();
+}
+
+for (const button of document.querySelectorAll("[data-module]")) {
+  button.addEventListener("click", () => {
+    moduleId = button.dataset.module;
+    render(0);
+  });
+}
+get("modules").addEventListener("click", overview);
+get("choose-again").addEventListener("click", overview);
+get("prev").addEventListener("click", () => render(index - 1));
+get("next").addEventListener("click", () => {
+  const items = modules[moduleId].items;
+  if (index < items.length - 1) {
+    render(index + 1);
+    return;
+  }
+  const {answers,reviewed} = attempts[moduleId];
+  const correct = [...answers].filter(([i,choice]) => items[i].key === choice).length;
+  get("result").textContent = "Верно " + correct + " из " + answers.size + " отвеченных. " +
+    "Вопросов без ответа: " + (items.length - 1 - answers.size) + ". " +
+    (reviewed ? "Образец для самопроверки открыт." : "Образец для самопроверки ещё не открыт.");
+  screen("summary");
+  get("result-heading").focus();
+});
+get("show-model").addEventListener("click", () => {
+  modelVisible = !modelVisible;
+  if (modelVisible) attempts[moduleId].reviewed = true;
+  render(index, "show-model");
+});
+get("review").addEventListener("click", () => {
+  const answers = attempts[moduleId].answers;
+  const firstUnanswered = modules[moduleId].items.findIndex((item,i) => item.options && !answers.has(i));
+  render(firstUnanswered < 0 ? 0 : firstUnanswered);
+});
+get("retry").addEventListener("click", () => {
+  attempts[moduleId].answers.clear();
+  attempts[moduleId].reviewed = false;
+  render(0);
+});
+</script>
+</body>
+</html>
