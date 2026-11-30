@@ -94,13 +94,14 @@ h1{font-size:clamp(54px,6.5vw,105px);line-height:.93;letter-spacing:-5px;margin:
 .pick{border:0;border-bottom:.12em solid var(--teal);background:#eef4ef;border-radius:.2em .2em 0 0;font-size:1em;font-weight:800;padding:0 .1em;max-width:9em}
 .pick.correct{background:#dff3e5;border-color:var(--good);color:var(--good)}.pick.wrong{background:#fde6e2;border-color:var(--bad);color:var(--bad)}
 .subhead{display:block;font-weight:900;color:var(--teal);margin:.35em 0 .1em}
+.cards .arena-link{background:#dcece8;text-decoration:none;display:block}.cards .arena-link:hover{background:var(--ink);color:#fff}@media(min-width:751px){.cards{grid-template-columns:repeat(5,minmax(0,1fr))}}@media(max-width:750px){.cards .arena-link{grid-column:1/-1}}
 </style>
 </head>
 <body>
 <header><div class="brand">SPOTLIGHT <span>10–11</span></div><div class="seg gradeSeg" title="Grade"></div><div class="tools"><a class="pill" href="../spotlight-brief-check/">← Home</a><button class="pill fsBtn">Full screen</button></div></header>
 
 <main id="home" class="home">
-<section class="hero"><div class="copy"><div class="eyebrow">YOUR VOICE. YOUR NEXT LEVEL.</div><h1>Brief<br><em>check-in.</em></h1><p class="lead">Tune in. Find your words. Make it click.<br>Four ways to get your English moving.</p></div></section>
+<section class="hero"><div class="copy"><div class="eyebrow">YOUR VOICE. YOUR NEXT LEVEL.</div><h1>Brief<br><em>check-in.</em></h1><p class="lead">Tune in. Find your words. Make it click.<br>Choose a practice mode or a team game.</p></div></section>
 <nav class="navwrap" aria-label="Lesson sections"><div class="navlabel"><span>CHOOSE YOUR FOCUS</span><span id="gradeNote"></span></div><div class="cards" id="cards"></div><div class="foot"><span>GRADES 10–11 · ENGLISH</span><span>Independent companion for Spotlight 10 and 11</span></div></nav>
 </main>
 
@@ -132,7 +133,8 @@ const norm=s=>String(s||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/[.!
 
 /* ---------- cover / navigation ---------- */
 $('cards').innerHTML=sections.map((s,i)=>`<button class="card" data-index="${i}"><span class="number">0${i+1} / ${s[1]}</span><span class="arrow">↗</span><strong>${s[0]}</strong></button>`).join('');
-$$('[data-index]').forEach(b=>b.onclick=()=>{current=+b.dataset.index;currentVariant=GRADES[grade][0];answers={};checkedSig='';$('sectionTitle').textContent=sections[current][0];$('home').style.display='none';document.body.classList.add('inStage');$('stage').classList.add('active');renderSection()});
+$('cards').insertAdjacentHTML('beforeend','<a class="card arena-link" href="spotlight11-module3-arena.html"><span class="number">05 / GRADE 11 · MODULE 3</span><span class="arrow">↗</span><strong>Game Arena</strong><span style="display:block;font-size:12px;margin-top:8px">Crime &amp; Grammar · 2 teams</span></a>');
+$('[data-index]').forEach(b=>b.onclick=()=>{current=+b.dataset.index;currentVariant=GRADES[grade][0];answers={};checkedSig='';$('sectionTitle').textContent=sections[current][0];$('home').style.display='none';document.body.classList.add('inStage');$('stage').classList.add('active');renderSection()});
 $('back').onclick=home;
 function home(){cancelAutoReset();closeTasks();$('stageBody').innerHTML='';$('subBar').innerHTML='';document.body.classList.remove('inStage');$('stage').classList.remove('active');$('home').style.display='flex'}
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('overlay').classList.contains('open'))closeTasks();else if($('stage').classList.contains('active'))home()});
