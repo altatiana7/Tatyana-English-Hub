@@ -2,281 +2,416 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Writing 37–38 · Teacher</title>
 <style>
-  :root{color-scheme:light;--bg:#f0eee8;--paper:#fffdf8;--ink:#222521;--muted:#515851;--line:#d9d8cb;--accent:#285d51;--tint:#e8f0e9;--good:#215f39;--bad:#8a312b}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
-  h1,h2,.module-title,.prompt{font-family:Georgia,serif}
-  h1,h2,p{margin:0}
-  h1{font-size:clamp(1.4rem,3vw,1.9rem)}
-  h2{font-size:clamp(1.3rem,2.5vw,1.6rem);line-height:1.2}
-  a,button{color:inherit}
-  button,a.back{min-height:44px}
-  button{font:inherit;cursor:pointer;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:8px 13px}
-  button:disabled{cursor:default}
-  :focus-visible{outline:3px solid #6e4940;outline-offset:3px}
-  [hidden]{display:none!important}
-  header,main{width:min(1170px,calc(100% - 24px));margin:auto}
-  header{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:60px;border-bottom:1px solid var(--line);padding:6px 0;margin-bottom:16px}
-  .identity,.tools,.controls,.module-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  .badge,.eyebrow,.source,.score{font-size:.83rem;font-weight:650;color:var(--muted)}
-  .badge{border:1px solid var(--line);border-radius:99px;padding:3px 8px}
-  .back{display:inline-flex;align-items:center;text-decoration:none;font-size:.89rem;font-weight:700}
-  .primary,.module:where(:hover,:focus-visible){background:var(--accent);color:#fff;border-color:var(--accent)}
-  main{padding-bottom:16px}
-  #overview h2{margin-bottom:10px}
-  .modules{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .module{text-align:left;min-width:0;min-height:125px;padding:16px;border-top:4px solid var(--accent)}
-  .module-title{display:block;font-size:1.3rem;font-weight:bold;margin:5px 0}
-  .module:hover .eyebrow,.module:focus-visible .eyebrow{color:inherit}
-  .module-nav{justify-content:space-between;margin-bottom:10px}
-  .indexes{display:flex;flex-wrap:wrap;gap:5px}
-  .idx{padding:4px 7px;min-width:44px;font-variant-numeric:tabular-nums}
-  .idx.done{background:var(--tint);color:var(--good);border-color:#8ab79d}
-  .idx[aria-current]{box-shadow:inset 0 0 0 2px var(--accent);font-weight:800}
-  .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px;align-items:start}
-  .panel{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(12px,2vw,20px)}
-  .context{border-top:4px solid var(--accent)}
-  .prompt{font-size:clamp(1.15rem,2.2vw,1.55rem);line-height:1.3;margin:9px 0 12px}
-  .task{font-weight:710;margin-bottom:8px}
-  .options{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .option:last-child{grid-column:1/-1}
-  .option{text-align:left;display:flex;align-items:center;gap:9px;line-height:1.25;padding:9px 11px}
-  .option strong{flex:none}
-  .option:not(:disabled):hover{border-color:var(--accent);background:var(--tint)}
-  .option.correct{background:var(--tint);border-color:var(--good);color:var(--good)}
-  .option.wrong{background:#f9ece8;border-color:var(--bad);color:var(--bad)}
-  .feedback{margin-top:8px;border-left:3px solid var(--accent);padding:5px 0 5px 10px;font-size:.93rem}
-  .feedback p+p,.feedback details{margin-top:4px}
-  .feedback summary{cursor:pointer;text-decoration:underline;text-underline-offset:2px;padding:6px 0}
-  .controls{justify-content:space-between;margin-top:8px}
-  .controls button:disabled{opacity:.6}
-  .model{background:var(--tint);border-radius:9px;margin-top:8px;padding:10px}
-  .model ul{margin:6px 0 0;padding-left:22px}
-  @media(max-width:720px){header{align-items:flex-start}.grid,.modules,.options{grid-template-columns:1fr}.module{min-height:100px}.module-nav{gap:6px}.prompt{margin:6px 0}.source{font-size:.8rem}}
-  @media(min-width:721px) and (max-height:620px){
-    header{min-height:52px;margin-bottom:8px}
-    main{padding-bottom:8px}
-    .panel{padding:10px}
-    .module-nav{margin-bottom:6px}
-    .controls{margin-top:4px}
-    .feedback{margin-top:5px;padding-top:3px;padding-bottom:3px;font-size:.88rem;line-height:1.28}
-    .feedback summary{padding:3px 0}
-    .option{padding:7px 9px}
-    .task{margin-bottom:6px}
-  }
-  @media(max-width:390px){header,main{width:calc(100% - 16px)}.indexes{gap:4px}}
+:root{color-scheme:light;--ink:#22342f;--sub:#52635c;--paper:#fffdf8;--bg:#f2efe7;--line:#d6d8cb;--brand:#235f50;--brand-dark:#184638;--tint:#e6efe6;--tan:#f5ede0;--good:#245f39;--bad:#882c28;--bad-bg:#faece8}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.45 system-ui,sans-serif}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.17}
+h1{font-size:clamp(1.35rem,3vw,1.8rem)}
+h2{font-size:clamp(1.5rem,4vw,2rem)}
+h3{font-size:clamp(1.2rem,3.3vw,1.45rem)}
+button,a{color:inherit}
+button,.back{min-height:44px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:8px 13px}
+button:not(:disabled):hover{background:var(--tint);border-color:var(--brand)}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid #735140;outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{max-width:1200px;width:calc(100% - 28px);margin:auto}
+.top{position:sticky;top:0;z-index:2;background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap,.row,.nav,.levels,.numbers{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top .wrap{justify-content:space-between;padding:6px 0}
+.identity{display:flex;gap:8px;align-items:center;min-width:0}
+.back{display:inline-flex;align-items:center;text-decoration:none;font-weight:700;font-size:.86rem}
+.label,.muted,.number,.source{font-size:.86rem;color:var(--sub)}
+.label{font-weight:750}
+.tag{padding:3px 7px;border:1px solid var(--line);border-radius:7px}
+main{padding:15px 0}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(13px,2.1vw,23px);min-width:0}
+.intro{border-left:5px solid var(--brand);margin-bottom:12px}
+.intro p,.lab-choice p,.module-head p{margin-top:7px}
+.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.lab-choice{text-align:left;min-width:0;padding:clamp(15px,2.4vw,24px);border-top:5px solid var(--brand)}
+.lab-choice h3{margin-top:6px}
+.lab-choice .tally{display:block;margin-top:10px;font-size:.88rem;font-weight:750;color:var(--brand-dark)}
+.lab-choice:nth-child(2){border-top-color:#8b693c}
+.lab-layout{display:grid;grid-template-columns:minmax(220px,285px) minmax(0,1fr);gap:12px;align-items:start}
+.route{padding:12px}
+.route h2{font-size:1.3rem;margin-bottom:3px}
+.route-list{display:grid;gap:4px;margin-top:8px}
+.route-item{display:flex;gap:8px;min-width:0;align-items:flex-start;text-align:left;padding:6px 8px;line-height:1.27}
+.route-item .number{font-variant-numeric:tabular-nums;padding-top:2px}
+.route-item .name{font-weight:720}
+.route-item small{display:block;color:var(--sub);margin-top:2px}
+.route-item[aria-current],.idx[aria-current]{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand);background:var(--tint)}
+.stage{min-width:0;scroll-margin-top:72px}
+#exercise-heading,#feedback,#review,#module-heading,#your-answer{scroll-margin-top:84px}
+.module-head{padding:12px 16px;margin-bottom:8px;border-top:4px solid var(--brand)}
+.module-head h2{margin-top:3px}
+.levels,.numbers{margin-top:8px}
+.levels button,.idx{font-size:.9rem;font-weight:720}
+.idx{min-width:44px;padding:5px 7px;font-variant-numeric:tabular-nums}
+.idx.done{background:var(--tint);color:var(--good);border-color:#87a990}
+button.primary,button.active,button.primary:hover,button.active:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
+.progress-line{display:flex;gap:10px;align-items:center;margin-top:8px}
+progress{flex:1;min-width:60px;accent-color:var(--brand)}
+.activity{padding:12px 16px}
+.exercise{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:12px;align-items:start;margin-top:7px}
+.prompt{padding:12px;border-radius:9px;background:var(--tan);border-left:4px solid #8b693c;overflow-wrap:anywhere}
+.prompt h3,.option span,.model-answer{white-space:pre-wrap}
+.hint,.source{display:block;margin-top:6px}
+.hint summary{cursor:pointer;width:fit-content;font-size:.88rem;font-weight:700}.hint p{margin-top:4px;font-size:.92rem}
+.source{overflow-wrap:anywhere}
+.instruction{font-weight:720;margin-bottom:6px}
+.options{display:grid;gap:5px}
+.option{text-align:left;display:flex;gap:8px;align-items:start;line-height:1.28;overflow-wrap:anywhere}
+.option.ok{background:var(--tint);border-color:var(--good);color:var(--good)}
+.option.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.feedback,.review{border-radius:8px;background:var(--tint);padding:10px 12px;margin-top:8px}
+.feedback.bad{background:var(--bad-bg)}
+.feedback p+p,.review p+p,.feedback button,.review .row{margin-top:6px}
+.nav{justify-content:space-between;margin-top:8px}
+.nav button:disabled{opacity:.5}
+textarea{display:block;width:100%;min-height:100px;resize:vertical;border:1px solid #9aa99f;border-radius:8px;background:#fff;color:var(--ink);padding:9px;font:inherit}
+.final textarea{min-height:185px}
+.writing-tools{justify-content:space-between;margin-top:6px}
+.metrics{font-size:.83rem;color:var(--sub)}
+.review ul,.final-plan{padding-left:21px;margin:6px 0}
+.check{display:flex;min-height:36px;align-items:center;gap:6px;cursor:pointer}
+.check input{height:17px;width:17px;flex:none;accent-color:var(--brand)}
+.model-answer{font:1rem/1.45 Georgia,serif;margin:6px 0;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:.88rem;margin-top:6px}
+td,th{padding:4px 5px;border-bottom:1px solid var(--line);text-align:left}
+td:last-child,th:last-child{text-align:right}
+caption{text-align:left;font-size:.84rem;font-weight:700}
+.final .prompt h3{margin-bottom:6px}
+.final .prompt p+p{margin-top:6px}
+footer{margin-top:8px}
+@media(min-width:781px) and (max-height:650px){main{padding-top:8px}.top .wrap{padding:2px 0}.route-item{padding:4px 7px}.module-head,.activity{padding:8px 11px}.stage{scroll-margin-top:52px}.exercise{gap:8px}.option{padding:6px 9px}}
+@media(max-width:780px){.lab-layout,.exercise,.lab-grid{grid-template-columns:1fr}.route-item{padding:8px}.wrap{width:calc(100% - 20px)}.top .wrap{gap:2px 8px}.stage{scroll-margin-top:108px}.route{padding:10px}.exercise{gap:8px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header>
-  <div class="identity"><span class="badge">Teacher</span><h1>Writing 37–38</h1></div>
-  <div class="tools"><a class="back" href="index.html?v=20261130w">← Тренажёры ЕГЭ</a></div>
-</header>
-<main>
-  <section id="overview">
-    <h2 id="choose" tabindex="-1">Какой навык тренируем?</h2>
-    <div class="modules">
-      <button class="module" data-module="37" type="button">
-        <span class="eyebrow">Задание 37 · Email</span>
-        <span class="module-title">Ответь на все части вопроса</span>
-        <span>10 упражнений</span>
-      </button>
-      <button class="module" data-module="38" type="button">
-        <span class="eyebrow">Задание 38 · Problem and solution</span>
-        <span class="module-title">Предложи решение, которое устраняет причину</span>
-        <span>10 упражнений</span>
-      </button>
-    </div>
+<header class="top"><div class="wrap">
+  <div class="identity"><span class="label tag">Teacher</span><h1 id="title">Writing 37–38</h1></div>
+  <a class="back" id="hub" href="index.html?v=20261130lab">← Тренажёры ЕГЭ</a>
+  <button id="sections" type="button" hidden>← К выбору раздела</button>
+</div></header>
+<main class="wrap">
+  <section id="home">
+    <div class="panel intro"><h2 tabindex="-1" id="home-title">Письменная часть ЕГЭ</h2><p>В каждом разделе восемь модулей тренировки и итоговая работа. Выбирай навык и уровень от A2 до B2.</p></div>
+    <div class="lab-grid" id="choices"></div>
   </section>
-  <section id="practice" hidden>
-    <div class="module-nav">
-      <button type="button" id="modules">← Выбор навыка</button>
-      <div class="indexes" id="indexes" role="group" aria-label="Номер упражнения"></div>
-      <span id="score" class="score" aria-live="polite"></span>
-    </div>
-    <div class="grid">
-      <div class="panel context">
-        <p class="eyebrow" id="kind"></p>
-        <h2 id="skill" tabindex="-1"></h2>
-        <p class="prompt" lang="en" id="prompt"></p>
-        <p class="source" id="source"></p>
-      </div>
-      <div class="panel">
-        <p class="task" id="instruction"></p>
-        <div id="options" class="options" role="group" aria-label="Варианты ответа"></div>
-        <div id="feedback" class="feedback" tabindex="-1" hidden></div>
-        <button id="show-model" type="button" aria-expanded="false" aria-controls="model" hidden>Показать образец</button>
-        <div id="model" class="model" hidden></div>
-        <div class="controls">
-          <button id="prev" type="button">← Назад</button>
-          <button id="next" type="button" class="primary">Дальше →</button>
-        </div>
-      </div>
-    </div>
+  <section id="lab" class="lab-layout" hidden>
+    <aside class="route panel"><h2 id="route-title" tabindex="-1">Маршрут</h2><p class="muted" id="lab-intro"></p><nav class="route-list" id="route" aria-label="Модули"></nav></aside>
+    <div class="stage" id="stage"></div>
   </section>
-  <section id="summary" class="panel" hidden>
-    <h2 id="result-heading" tabindex="-1">Итог тренировки</h2>
-    <p id="result"></p>
-    <div class="controls">
-      <button id="review" type="button">К упражнениям</button>
-      <button id="retry" type="button">Начать заново</button>
-      <button id="choose-again" type="button" class="primary">Выбор навыка</button>
-    </div>
-  </section>
+  <p class="panel" id="unavailable" hidden>Материалы не загрузились. Обнови страницу или вернись в хаб.</p>
+  <footer class="muted" id="storage-note">Прогресс и черновики сохраняются в этом браузере.</footer>
 </main>
+<script src="../ege-teachers-hub/w37.js"></script>
+<script src="../ege-teachers-hub/own38.js"></script>
+<script src="writing-course.js?v=20261130lab"></script>
 <script>
 "use strict";
-const modules = {"37":{"title":"Ответь на все части вопроса","intro":"Выбери ответ, который охватывает обе части вопроса.","write":"Напиши в тетради короткий ответ на обе части вопроса.","items":[{"topic":"Hobby","source":"Сборник заданий 37 · вариант 10","prompt":"What new hobby would you like to try in the future, and why this one?","options":[{"text":"I would like to try rock climbing.","why":"Названо новое увлечение, но не объяснено, почему выбрано именно оно."},{"text":"I would like to try rock climbing because it looks exciting and develops courage.","why":"Названы и новое увлечение, и причина выбора: скалолазание кажется увлекательным и развивает смелость."},{"text":"Many Russian teenagers enjoy dancing, gaming, blogging, drawing and doing sport.","why":"Этот вариант перечисляет популярные увлечения подростков, а вопрос о вашем личном выборе."}],"key":1},{"topic":"Online shopping","source":"Сборник заданий 37 · вариант 15","prompt":"Do you like to go shopping on your own or with friends and why?","options":[{"text":"I like shopping with friends because they can give honest advice.","why":"Есть выбор в пользу покупок с друзьями и объяснение: они могут дать честный совет."},{"text":"I like shopping with friends.","why":"Сказано, с кем вы любите ходить за покупками. Причины нет."},{"text":"Many people spend weekends in shopping malls because they can shop, eat out and watch films in one place.","why":"Ответ сравнивает онлайн-покупки и обычные магазины. Вопрос касается компании."}],"key":0},{"topic":"Weather","source":"Сборник заданий 37 · вариант 13","prompt":"What is your favourite season, why?","options":[{"text":"My favourite season is spring.","why":"Названо любимое время года. Вопрос также просит объяснить выбор."},{"text":"This winter in my region was rather cold and snowy, especially in January.","why":"Это описание прошедшей зимы, а вопрос о любимом времени года."},{"text":"My favourite season is spring because the weather becomes warmer and nature looks fresh again.","why":"Названа весна и объяснено, чем она нравится: становится теплее и природа оживает."}],"key":2},{"topic":"Hobby","source":"Сборник заданий 37 · вариант 8","prompt":"Do you think it is important for friends or relatives to share one’s hobby, and why or why not?","options":[{"text":"I think friends and relatives do not have to share one hobby.","why":"Позиция понятна. Осталось объяснить, почему общие увлечения важны или необязательны."},{"text":"I think friends and relatives do not have to share one hobby, but common interests can make relationships warmer.","why":"Понятна позиция: разделять хобби необязательно. Есть и пояснение: общие интересы могут сближать."},{"text":"My hobby is reading and learning English because it helps me relax and improve my skills.","why":"Ответ называет ваше увлечение. Вопрос о том, важно ли разделять его с близкими."}],"key":1},{"topic":"Zoos / animals","source":"Сборник заданий 37 · вариант 4","prompt":"Do you think there should be a zoo in every city and why?","options":[{"text":"I do not think every city needs a zoo.","why":"Есть мнение о зоопарках в каждом городе. Его нужно обосновать."},{"text":"In my opinion, zoos can protect rare animals and teach people more about wildlife.","why":"Перечислены преимущества зоопарков. Неясно, нужен ли зоопарк в каждом городе."},{"text":"I do not think every city needs a zoo because animals need enough space and good care.","why":"Есть позиция и причина: животным нужны пространство и хороший уход."}],"key":2},{"topic":"Zoos / animals","source":"Сборник заданий 37 · вариант 5","prompt":"Do you consider helping animals important, why or why not?","options":[{"text":"I consider helping animals important because people are responsible for many environmental problems.","why":"Есть мнение и причина: люди несут ответственность за многие экологические проблемы."},{"text":"I consider helping animals important.","why":"Вы сказали, что помогать важно. В вопросе также просят объяснить почему."},{"text":"People can donate money, support nature reserves and avoid buying products that harm wildlife.","why":"Перечислены способы помощи. Вопрос просит высказать и обосновать своё мнение."}],"key":0},{"topic":"Ecotourism","source":"Сборник заданий 37 · вариант 11","prompt":"Is it popular in your country, why or why not?","options":[{"text":"It is becoming more popular in Russia.","why":"Есть ответ о популярности. Не объяснено, почему она растёт."},{"text":"I have a positive attitude to ecotourism because it allows people to travel and respect nature at the same time.","why":"Есть личное отношение к экотуризму. Вопрос о его популярности в стране и её причине."},{"text":"It is becoming more popular in Russia because many people want quiet holidays away from big cities.","why":"Ответ говорит о росте популярности и объясняет его стремлением людей к спокойному отдыху."}],"key":2},{"topic":"Online shopping","source":"Сборник заданий 37 · вариант 14","prompt":"Is online shopping popular in your country, and why or why not?","options":[{"text":"Online shopping is popular in Russia.","why":"Сказано, что онлайн-покупки популярны. Не хватает причины."},{"text":"Online shopping is popular in Russia because people can compare prices and order things from home.","why":"Указаны и популярность, и причины: покупатели могут сравнивать цены и заказывать из дома."},{"text":"The main risks are late delivery, poor quality and unsafe payment websites.","why":"Названы риски онлайн-покупок. Вопрос о популярности и её причине."}],"key":1},{"topic":"Internet","source":"Сборник заданий 37 · вариант 6","prompt":"Is it popular with Russian teenagers to have their own blogs or websites, why or why not?","options":[{"text":"Having blogs is quite popular with Russian teenagers because they like sharing their opinions, hobbies and photos.","why":"Есть ответ о популярности блогов и причина: подростки хотят делиться мнениями, увлечениями и фотографиями."},{"text":"Having blogs is quite popular with Russian teenagers.","why":"Есть ответ о популярности блогов. Не сказано, почему подростки их ведут."},{"text":"I usually download films, music and study materials when I need them for school.","why":"Речь о том, что вы скачиваете из интернета. Вопрос о блогах российских подростков."}],"key":0},{"topic":"Zoos / animals","source":"Сборник заданий 37 · вариант 5","prompt":"Are there any endangered animals in Russia and what are these?","model":"Yes, there are endangered animals in Russia, such as Amur tigers and snow leopards.","checks":["Указано, есть ли в России такие животные.","Названы конкретные примеры."]}]},"38":{"title":"Предложи решение, которое устраняет причину","intro":"Выбери действие, которое устраняет причину проблемы.","write":"Предложи в тетради одно конкретное решение. Объясни, как оно поможет.","items":[{"topic":"Household Chores","source":"Банк заданий 38 вашего хаба","prompt":"Family members often argue about who should do what.","options":[{"text":"Families could buy better cleaning equipment.","why":"Инвентарь облегчает уборку. Он не распределяет обязанности."},{"text":"Family members could tidy their own rooms more often.","why":"Уборка своих комнат не помогает договориться об общих делах."},{"text":"A simple timetable of duties, agreed on by everyone, could prevent such arguments.","why":"В согласованном расписании видно, кто за что отвечает."}],"key":2},{"topic":"Shopping and Money","source":"Банк заданий 38 вашего хаба","prompt":"Many teenagers spend everything at once and have nothing left for really important things.","options":[{"text":"Parents could give teenagers their pocket money in cash.","why":"Наличные меняют способ оплаты. Тратить всё сразу всё ещё возможно."},{"text":"Parents could help by teaching their children to plan a monthly budget.","why":"Бюджет заранее распределяет деньги между текущими покупками и важными тратами."},{"text":"Teenagers could keep receipts for everything they buy.","why":"Чеки показывают уже сделанные покупки. В задании нужен способ заранее оставить деньги на важное."}],"key":1},{"topic":"Balanced Diet","source":"Банк заданий 38 вашего хаба","prompt":"Healthy dishes in school canteens are often less tasty or more expensive than fast food.","options":[{"text":"Schools could offer a wider choice of tasty healthy meals at reasonable prices.","why":"Шире выбор вкусных полезных блюд по доступной цене. Решение учитывает обе причины."},{"text":"Schools could give students more time to eat lunch.","why":"Более длинный обед не делает полезные блюда доступнее или вкуснее."},{"text":"Schools could publish the school menu a week in advance.","why":"Меню помогает узнать, что подают. Цена и качество блюд от этого не меняются."}],"key":0},{"topic":"Healthy Lifestyle","source":"Банк заданий 38 вашего хаба","prompt":"Teenagers often lack time for sport because of homework and extra classes.","options":[{"text":"Teenagers could buy more comfortable sports clothes.","why":"Одежда делает занятия удобнее. В расписании от этого не появляется время."},{"text":"Schools could give students advice on healthy eating.","why":"Советы по питанию полезны для здоровья. Они не освобождают время для спорта."},{"text":"It would help to plan the week in advance and to choose short but regular workouts.","why":"Планирование и короткие занятия помогают вместить спорт в загруженную неделю."}],"key":2},{"topic":"Exams","source":"Банк заданий 38 вашего хаба","prompt":"Many students start revising too late and then feel exhausted and nervous.","options":[{"text":"Making a realistic study plan several months before the exams could solve this.","why":"План на несколько месяцев позволяет начать заранее и распределить нагрузку."},{"text":"Students could buy more revision guides just before the exams.","why":"Дополнительные пособия перед экзаменом не помогают начать подготовку раньше."},{"text":"Schools could explain the exam rules again before exam day.","why":"Знание правил полезно, но не решает проблему позднего старта."}],"key":0},{"topic":"Choosing a Profession","source":"Банк заданий 38 вашего хаба","prompt":"Teenagers often know too little about real jobs and choose a career at random.","options":[{"text":"Schools could ask students to rank careers by salary.","why":"Рейтинг по зарплате даёт один показатель, но не показывает, чем занимаются люди в этих профессиях."},{"text":"Schools could organise meetings with professionals and visits to companies.","why":"Встречи и визиты показывают, что люди делают на работе. У подростков будет больше оснований для выбора."},{"text":"Teenagers could choose the same careers as their friends.","why":"Следование выбору друга не даёт информации о самой работе."}],"key":1},{"topic":"Foreign Languages","source":"Банк заданий 38 вашего хаба","prompt":"Students rarely have a chance to speak the language outside the classroom.","options":[{"text":"Online speaking clubs and conversations with native speakers could give them regular practice.","why":"Разговорные клубы дают возможность регулярно говорить вне класса."},{"text":"Students could buy a bilingual dictionary.","why":"Словарь помогает понять слова. Он не даёт собеседника."},{"text":"Teachers could assign extra written grammar exercises.","why":"Письменные упражнения тренируют грамматику. Здесь ученикам нужна практика разговора."}],"key":0},{"topic":"Art and Music","source":"Банк заданий 38 вашего хаба","prompt":"Music with words can distract students and make their homework take longer.","options":[{"text":"Students could make longer playlists of their favourite songs.","why":"Длинный плейлист сохраняет причину отвлечения: слова в песнях."},{"text":"Students could listen to the same songs at a lower volume.","why":"Меньшая громкость может помочь. Слова песен всё равно остаются."},{"text":"Choosing quiet instrumental music or studying in silence could help them to concentrate.","why":"Инструментальная музыка или тишина убирают именно то, что отвлекает: слова."}],"key":2},{"topic":"Sport","source":"Банк заданий 38 вашего хаба","prompt":"Sports clubs can be expensive or situated too far from home.","options":[{"text":"Sports clubs could post their timetables online.","why":"Расписание легче найти, но от этого клубы не становятся ближе или дешевле."},{"text":"Local authorities could build free outdoor sports grounds in every district.","why":"Бесплатные площадки в каждом районе учитывают оба препятствия: стоимость и расстояние."},{"text":"Teenagers could buy their own sports clothes.","why":"Одежда может пригодиться. Она не меняет цену или расстояние до места занятий."}],"key":1},{"topic":"Mass Media","source":"Банк заданий 38 вашего хаба","prompt":"Social networks are full of fake news that spreads very quickly.","model":"Users should compare information from several sources before trusting it.","checks":["Названо конкретное действие, которое читатель может выполнить.","Понятно, как это действие помогает проверить достоверность новости."]}]}};
-const get = id => document.getElementById(id);
-const attempts = {37:{answers:new Map(),reviewed:false},38:{answers:new Map(),reviewed:false}};
-let moduleId, index = 0, modelVisible = false;
-
-function element(tag, value) {
-  const node = document.createElement(tag);
-  node.textContent = value;
-  return node;
+if (typeof WritingCourse === "undefined") {
+  document.getElementById("unavailable").hidden = false;
+  document.getElementById("home").hidden = true;
+} else {
+  start(WritingCourse);
 }
-
-function screen(id) {
-  for (const panel of ["overview","practice","summary"]) get(panel).hidden = panel !== id;
-}
-
-function overview() {
-  screen("overview");
-  get("choose").focus();
-}
-
-function render(nextIndex, focusTarget = "skill") {
-  index = nextIndex;
-  if (focusTarget !== "show-model") modelVisible = false;
-  const module = modules[moduleId];
-  const attempt = attempts[moduleId];
-  const question = module.items[index];
-  const choice = attempt.answers.get(index);
-  const writing = !question.options;
-  const score = get("score");
-  get("kind").textContent = "Задание " + moduleId + " · " + question.topic;
-  get("skill").textContent = module.title;
-  get("prompt").textContent = question.prompt;
-  get("source").textContent = question.source;
-  get("instruction").textContent = writing ? module.write : module.intro;
-  score.textContent = "Разобрано " + (attempt.answers.size + Number(attempt.reviewed)) + " из " + module.items.length;
-  get("indexes").replaceChildren(...module.items.map((item, i) => {
-    const button = element("button", i + 1);
-    const done = item.options ? attempt.answers.has(i) : attempt.reviewed;
-    button.type = "button";
-    button.className = "idx" + (done ? " done" : "");
-    button.setAttribute("aria-label", "Упражнение " + (i + 1) + (done ? ", разобрано" : ""));
-    if (i === index) button.setAttribute("aria-current", "step");
-    button.addEventListener("click", () => render(i));
-    return button;
-  }));
-  const options = get("options");
-  options.replaceChildren();
-  options.hidden = writing;
-  if (!writing) {
-    question.options.forEach((option, i) => {
-      const button = element("button", "");
-      const answer = element("span", option.text);
-      answer.lang = "en";
-      button.append(element("strong", "ABC"[i] + "."), answer);
-      button.className = "option";
-      button.type = "button";
-      if (choice !== undefined) {
-        button.disabled = true;
-        if (i === question.key) {
-          button.classList.add("correct");
-          button.setAttribute("aria-label", option.text + ". Верный ответ.");
-        } else if (i === choice) {
-          button.classList.add("wrong");
-          button.setAttribute("aria-label", option.text + ". Выбранный ответ, неверно.");
-        }
+function start(course) {
+  const get = id=>document.getElementById(id);
+  const storeKey = "ege-writing-labs-v1";
+  let storageAvailable=true, saved={};
+  try {
+    const raw=JSON.parse(localStorage.getItem(storeKey) || "{}");
+    if(raw && typeof raw==="object" && !Array.isArray(raw)) saved=raw;
+  } catch { storageAvailable=false; }
+  if(!storageAvailable) get("storage-note").textContent="В этом браузере сохранение недоступно.";
+  function save(key,value) {
+    if(value) saved[key]=value; else delete saved[key];
+    if(storageAvailable) {
+      try { localStorage.setItem(storeKey, JSON.stringify(saved)); }
+      catch {storageAvailable=false;}
+    }
+    if(!storageAvailable) get("storage-note").textContent="В этом браузере сохранение недоступно. Прогресс доступен до закрытия страницы.";
+  }
+  let labKey, moduleIndex=0, level=0, index=0, complete=false;
+  const stage=get("stage");
+  const node=(tag,text,cls)=>{
+    const el=document.createElement(tag);
+    if(text!==null)el.textContent=text;
+    if(cls)el.className=cls;
+    return el;
+  };
+  const button=(text,action,cls)=>{
+    const el=node("button",text,cls);el.type="button";el.addEventListener("click",action);return el;
+  };
+  const heading=(tag,text)=>{
+    const el=node(tag,text);el.tabIndex=-1;return el;
+  };
+  const itemKey=(m,l,i)=>[labKey,m,l,i].join("-");
+  const status=k=>saved[k] && typeof saved[k]==="object"?saved[k]:{};
+  const mod=()=>course[labKey].modules[moduleIndex];
+  const items=()=>mod().levels[level];
+  const activeKey=()=>itemKey(moduleIndex,level,index);
+  const total=m=>m.levels.flat().length;
+  const finished=k=>!!status(k).done;
+  const moduleDone=(m,ix)=>m.levels
+    ?m.levels.reduce((n,list,li)=>n+list.filter((_,i)=>finished(itemKey(ix,li,i))).length,0)
+    :Number(finished(itemKey(ix,0,0)));
+  const lessonTotal=v=>v.modules.slice(0,8).reduce((n,m)=>n+total(m),0);
+  function focus(el,scroll=false) {
+    el.focus({preventScroll:true});
+    if(scroll)el.scrollIntoView({block:"start"});
+  }
+  function home() {
+    get("title").textContent="Writing 37–38";
+    get("home").hidden=false;get("lab").hidden=true;
+    get("sections").hidden=true;get("hub").hidden=false;
+    window.scrollTo(0,0);focus(get("home-title"));
+  }
+  function openLab(key) {
+    labKey=key;
+    const lab=course[key];
+    get("title").textContent=lab.label+" · "+lab.task;
+    get("lab-intro").textContent=lab.summary;
+    get("home").hidden=true;get("lab").hidden=false;
+    get("sections").hidden=false;get("hub").hidden=true;
+    moduleIndex=0;level=0;index=0;complete=false;render();
+    window.scrollTo(0,0);focus(get("route-title"));
+  }
+  get("sections").addEventListener("click",home);
+  for(const key of ["email","essay"]) {
+    const lab=course[key];
+    const card=button("",()=>openLab(key),"lab-choice panel");
+    card.append(node("span","Задание "+lab.task,"label"),node("h3",lab.label),node("p",lab.summary),node("span","9 модулей · "+lessonTotal(lab)+" упражнений","tally"));
+    get("choices").append(card);
+  }
+  function chooseModule(i) {
+    moduleIndex=i;level=0;index=0;complete=false;render("module");
+  }
+  function chooseLevel(l) {
+    level=l;index=0;complete=false;render("exercise");
+  }
+  function chooseItem(i) {
+    index=i;complete=false;render("exercise");
+  }
+  function next() {
+    if(index+1<items().length)chooseItem(index+1);
+    else {complete=true;render("exercise");}
+  }
+  function route() {
+    const lab=course[labKey];
+    get("route").replaceChildren(...lab.modules.map((m,i)=>{
+      const el=button("",()=>chooseModule(i),"route-item");
+      if(i===moduleIndex)el.setAttribute("aria-current","true");
+      const desc=m.levels?moduleDone(m,i)+" из "+total(m)+" · A2–B2":moduleDone(m,i)?"Самопроверка завершена":"Итоговая работа";
+      const text=node("span",null);
+      text.append(node("span",m.title,"name"),node("small",desc));
+      el.append(node("span",String(i+1).padStart(2,"0"),"number"),text);
+      return el;
+    }));
+  }
+  function moduleHead() {
+    const m=mod(), head=node("section",null,"panel module-head"), h=heading("h2",m.title);
+    h.id="module-heading";
+    head.append(h,node("p",m.description,"muted"));
+    if(!m.levels)return head;
+    const tabs=node("div",null,"levels");
+    tabs.setAttribute("role","group");tabs.setAttribute("aria-label","Уровень");
+    course.levels.forEach((name,l)=>{
+      const el=button(name,()=>chooseLevel(l),l===level?"active":"");
+      el.setAttribute("aria-pressed",String(l===level));tabs.append(el);
+    });
+    const counts=node("div",null,"progress-line"), meter=node("progress",null);
+    meter.max=total(m);meter.value=moduleDone(m,moduleIndex);meter.setAttribute("aria-label","Прогресс модуля");
+    counts.append(meter,node("span","Выполнено "+meter.value+" из "+meter.max,"muted"));
+    const nums=node("div",null,"numbers");nums.setAttribute("role","group");nums.setAttribute("aria-label","Номер упражнения");
+    items().forEach((_,i)=>{
+      const done=finished(itemKey(moduleIndex,level,i));
+      const el=button(i+1,()=>chooseItem(i),"idx"+(done?" done":""));
+      el.setAttribute("aria-label","Упражнение "+(i+1)+(done?", выполнено":""));
+      if(i===index&&!complete)el.setAttribute("aria-current","step");
+      nums.append(el);
+    });
+    head.append(tabs,counts,nums);
+    return head;
+  }
+  function dataTable(context) {
+    const table=node("table",null);
+    const header=node("tr",null);
+    for(const label of ["Вариант ответа","%"]) {
+      const th=node("th",label);th.scope="col";header.append(th);
+    }
+    const thead=node("thead",null),tbody=node("tbody",null);
+    thead.append(header);
+    for(const [label,value] of context.rows) {
+      const row=node("tr",null), desc=node("td",label);desc.lang="en";
+      row.append(desc,node("td",value+"%"));tbody.append(row);
+    }
+    const caption=node("caption",context.question);caption.lang="en";
+    table.append(caption,thead,tbody);return table;
+  }
+  function nav() {
+    const bar=node("div",null,"nav");
+    const previous=button("← Назад",()=>chooseItem(index-1));
+    previous.disabled=index===0;
+    const ahead=button(index===items().length-1?"Итог уровня →":"Следующее →",next,"primary");
+    bar.append(previous,ahead);return bar;
+  }
+  function choices(item,key) {
+    const entry=status(key);
+    const picked=Number.isInteger(entry.pick)&&entry.pick>=0&&entry.pick<item.options.length?entry.pick:null;
+    const wrap=node("div",null), answers=node("div",null,"options");
+    answers.setAttribute("role","group");answers.setAttribute("aria-label","Варианты ответа");
+    item.options.forEach((option,i)=>{
+      const el=button("",()=>{
+        save(key,{pick:i,done:true});render("feedback");
+      },"option");
+      const text=node("span",option);
+      el.append(node("strong","ABC"[i]+"."),text);
+      if(picked!==null) {
+        el.disabled=true;
+        if(i===item.key)el.classList.add("ok");
+        if(i===picked&&i!==item.key)el.classList.add("bad");
       }
-      button.addEventListener("click", () => {
-        if (attempt.answers.has(index)) return;
-        attempt.answers.set(index, i);
-        render(index, "feedback");
+      answers.append(el);
+    });
+    wrap.append(answers);
+    if(picked!==null) {
+      const good=picked===item.key;
+      const feedback=node("div",null,"feedback"+(good?"":" bad"));
+      feedback.id="feedback";feedback.tabIndex=-1;
+      const keyLine=node("p",null);
+      keyLine.append(node("strong","Точный вариант · "),"ABC"[item.key]+". "+item.options[item.key]);
+      feedback.append(node("strong",good?"Верно":"Обрати внимание"),node("p",item.why),keyLine,
+        button("Попробовать ещё раз",()=>{save(key,null);render("exercise");}));
+      wrap.append(feedback);
+    }
+    return wrap;
+  }
+  function wordCount(value) {return value.trim()?value.trim().split(/\s+/u).length:0;}
+  function editor(item,key) {
+    const entry=status(key), wrap=node("div",null), id="your-answer";
+    const label=node("label","Твой ответ","label");label.htmlFor=id;
+    const ta=node("textarea",null);ta.id=id;ta.lang="en";ta.value=entry.draft||"";ta.maxLength=12000;
+    ta.placeholder=item.words?"Напиши здесь свой текст…":"Напиши свой ответ…";
+    const tools=node("div",null,"row writing-tools"), metrics=node("span",null,"metrics");
+    const show=button("Показать образец",()=>{save(key,{draft:ta.value,show:true});render("review");},"primary");
+    function update(){
+      const count=wordCount(ta.value);
+      show.disabled=count===0;
+      metrics.textContent=count+(item.words?" слов · ориентир "+item.words[0]+"–"+item.words[1]:" слов");
+    }
+    ta.disabled=!!entry.show;
+    ta.addEventListener("input",()=>{save(key,{draft:ta.value});update();});
+    update();
+    if(!entry.show)tools.append(show);
+    tools.append(metrics);wrap.append(label,ta,tools);
+    if(entry.show) {
+      const review=node("div",null,"review");review.id="review";review.tabIndex=-1;
+      const sample=node("p",item.model,"model-answer");sample.lang="en";
+      review.append(node("strong","Сравни со своим ответом"),sample,node("p","Отметь, что выполнено."));
+      const selected=new Set(Array.isArray(entry.checked)?entry.checked:[]);
+      const actions=node("div",null,"row");
+      const done=button(entry.done?"Самопроверка завершена":"Отметить выполненным",()=>{
+        save(key,{...status(key),done:true});render("review");
+      },"primary");
+      const checks=node("div",null);
+      item.checks.forEach((text,i)=>{
+        const mark=node("input",null);mark.type="checkbox";mark.checked=selected.has(i);mark.disabled=!!entry.done;
+        const label=node("label",null,"check");label.append(mark,node("span",text));
+        mark.addEventListener("change",()=>{
+          if(mark.checked)selected.add(i);else selected.delete(i);
+          save(key,{...status(key),checked:[...selected]});done.disabled=selected.size!==item.checks.length;
+        });
+        checks.append(label);
       });
-      options.append(button);
-    });
+      done.disabled=!!entry.done||selected.size!==item.checks.length;
+      actions.append(button("Переписать свой ответ",()=>{
+        save(key,{draft:ta.value});render("draft");
+      }),done);
+      review.append(checks,actions);wrap.append(review);
+    }
+    return wrap;
   }
-  const feedback = get("feedback");
-  feedback.replaceChildren();
-  feedback.hidden = choice === undefined;
-  if (choice !== undefined) {
-    const correct = choice === question.key;
-    feedback.append(element("p", (correct ? "Верно. " : "Более точный вариант — " + "ABC"[question.key] + ". ") +
-      question.options[question.key].why));
-    if (!correct) feedback.append(element("p", "Твой вариант · " + question.options[choice].why));
-    const extra = element("details", "");
-    extra.append(element("summary", correct ? "Разбор остальных вариантов" : "Разбор третьего варианта"));
-    question.options.forEach((option, i) => {
-      if (i !== question.key && i !== choice) extra.append(element("p", "ABC"[i] + ". " + option.why));
-    });
-    feedback.append(extra);
+  function exercise(){
+    const q=items()[index], key=activeKey(), box=node("section",null,"panel activity");
+    const activityTitle=q.options ? (mod().title==="Russia Without Panic"?"Точный факт или пример":"Выбор ответа") : "Свободный ответ";
+    const head=heading("h3",activityTitle);
+    head.id="exercise-heading";
+    box.append(node("p",course.levels[level]+" · Упражнение "+(index+1)+" из "+items().length,"label"));
+    const grid=node("div",null,"exercise"), prompt=node("div",null,"prompt"), work=node("div",null);
+    const question=node("h3",q.prompt);question.lang="en";
+    if(q.options)work.append(node("p",q.instruction,"instruction"));
+    prompt.append(question);
+    if(q.reference) {
+      const context=node("details",null,"hint");
+      const text=node("p",q.reference);text.lang="en";
+      context.open=/\bthere\b/i.test(q.prompt) && /^(What|How|When|Where|Why|Who)\b/i.test(q.prompt);
+      context.append(node("summary","Контекст письма"),text);prompt.append(context);
+    }
+    if(q.hint)prompt.append(node("p",q.hint,"hint muted"));
+    if(q.context)prompt.append(dataTable(q.context));
+    prompt.append(node("span",q.source,"source"));
+    if(!q.options)work.append(node("p",q.instruction,"instruction"));
+    work.append(q.options?choices(q,key):editor(q,key));
+    grid.append(prompt,work);box.append(head,grid,nav());return box;
   }
-  const toggle = get("show-model");
-  const model = get("model");
-  model.replaceChildren();
-  model.hidden = !writing || !modelVisible;
-  toggle.hidden = !writing;
-  if (writing) {
-    const answer = element("p", question.model);
-    answer.lang = "en";
-    const checks = element("ul","");
-    checks.append(...question.checks.map(check => element("li",check)));
-    model.append(answer, checks);
+  function finishLevel() {
+    const list=items();
+    const done=list.filter((_,i)=>finished(itemKey(moduleIndex,level,i))).length;
+    const box=node("section",null,"panel activity");
+    const title=heading("h3","Итог уровня");title.id="exercise-heading";
+    const bar=node("div",null,"nav");
+    bar.append(button("К упражнениям",()=>{
+      const first=list.findIndex((_,i)=>!finished(itemKey(moduleIndex,level,i)));
+      chooseItem(first<0?0:first);
+    }));
+    if(level+1<course.levels.length)bar.append(button(course.levels[level+1]+" →",()=>chooseLevel(level+1),"primary"));
+    else if(moduleIndex+1<course[labKey].modules.length)bar.append(button("Следующий модуль →",()=>chooseModule(moduleIndex+1),"primary"));
+    box.append(title,node("p","Выполнено "+done+" из "+list.length+" упражнений на этом уровне."),bar);return box;
   }
-  toggle.textContent = model.hidden ? "Показать образец" : "Скрыть образец";
-  toggle.setAttribute("aria-expanded", String(!model.hidden));
-  get("prev").disabled = index === 0;
-  get("next").textContent = index === module.items.length - 1 ? "Итог" : "Дальше →";
-  screen("practice");
-  get(focusTarget).focus();
+  function finalExercise() {
+    const f=course[labKey].final, box=node("section",null,"panel activity final");
+    const grid=node("div",null,"exercise"), prompt=node("div",null,"prompt");
+    prompt.lang="en";
+    prompt.append(node("h3",f.topic));
+    if(labKey==="email") {
+      prompt.append(node("p","From: "+f.name+"\nSubject: "+f.subject));
+      prompt.append(node("p",f.lead+" "+f.q.map(q=>q.t).join(" ")+" … "+f.trig+"."));
+      prompt.append(node("p","Write to "+f.name+". Answer the three questions and ask three questions about "+f.about+"."));
+    } else {
+      prompt.append(node("p","Imagine that you are doing a project on "+f.subj+". Comment on the survey data and give your opinion."));
+      prompt.append(dataTable({question:f.q,rows:f.rows}));
+      const plan=node("ol",null,"final-plan");
+      course.plan.forEach(([_,instruction],i)=>{
+        const text=i===3?"Outline a problem that can arise with "+f.problem+" and suggest a way of solving it."
+          :i===4?"Give and explain your opinion on "+f.opinion+".":instruction;
+        plan.append(node("li",text));
+      });
+      prompt.append(plan);
+    }
+    prompt.append(node("p","Write "+f.words[0]+"–"+f.words[1]+" words."),node("span",f.source,"source"));
+    grid.append(prompt,editor(f,itemKey(moduleIndex,0,0)));box.append(grid);return box;
+  }
+  function render(target) {
+    const top=window.scrollY;
+    route();stage.replaceChildren(moduleHead(),mod().levels?(complete?finishLevel():exercise()):finalExercise());
+    if(!target)return;
+    const el=target==="module"?get("module-heading"):target==="draft"?get("your-answer")
+      :target==="exercise"?get("exercise-heading")||get("module-heading"):get(target);
+    window.scrollTo(0,top);
+    if(el)focus(el,["module","exercise","feedback","review","draft"].includes(target));
+  }
 }
-
-for (const button of document.querySelectorAll("[data-module]")) {
-  button.addEventListener("click", () => {
-    moduleId = button.dataset.module;
-    render(0);
-  });
-}
-get("modules").addEventListener("click", overview);
-get("choose-again").addEventListener("click", overview);
-get("prev").addEventListener("click", () => render(index - 1));
-get("next").addEventListener("click", () => {
-  const items = modules[moduleId].items;
-  if (index < items.length - 1) {
-    render(index + 1);
-    return;
-  }
-  const {answers,reviewed} = attempts[moduleId];
-  const correct = [...answers].filter(([i,choice]) => items[i].key === choice).length;
-  get("result").textContent = "Верно " + correct + " из " + answers.size + " отвеченных. " +
-    "Вопросов без ответа: " + (items.length - 1 - answers.size) + ". " +
-    (reviewed ? "Образец для самопроверки открыт." : "Образец для самопроверки ещё не открыт.");
-  screen("summary");
-  get("result-heading").focus();
-});
-get("show-model").addEventListener("click", () => {
-  modelVisible = !modelVisible;
-  if (modelVisible) attempts[moduleId].reviewed = true;
-  render(index, "show-model");
-});
-get("review").addEventListener("click", () => {
-  const answers = attempts[moduleId].answers;
-  const firstUnanswered = modules[moduleId].items.findIndex((item,i) => item.options && !answers.has(i));
-  render(firstUnanswered < 0 ? 0 : firstUnanswered);
-});
-get("retry").addEventListener("click", () => {
-  attempts[moduleId].answers.clear();
-  attempts[moduleId].reviewed = false;
-  render(0);
-});
 </script>
 </body>
 </html>
