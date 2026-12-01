@@ -83,14 +83,17 @@ h1{font-size:clamp(54px,6.5vw,105px);line-height:.93;letter-spacing:-5px;margin:
 @media(max-width:750px){.small,.tools a{display:none}.home{height:auto;min-height:calc(100svh - 46px)}.hero{min-height:380px;background-position:60% center}.hero:before{background:linear-gradient(90deg,#f5f3ebed,#f5f3eb60)}.copy{width:85%;padding:30px 5vw}h1{font-size:65px;letter-spacing:-3px}.cards{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:751px) and (max-height:700px){h1{font-size:60px;margin:14px 0}.card{min-height:100px;padding:12px}.number{margin-bottom:8px}.navwrap{padding-top:12px;padding-bottom:8px}.lead{font-size:16px}}
 .gradeNav button,.gradeNav a{padding:.4em 1em}.gradeNav button:disabled{cursor:default;opacity:1}.seg a{display:inline-flex;align-items:center;background:#fff;color:inherit;text-decoration:none;font-weight:800;white-space:nowrap;font-size:clamp(13px,1.1vw,20px);border-left:1px solid #17333225}.seg a:hover{background:#eef4ef}
+.cards .mystery-link{background:#dcece8;text-decoration:none;display:block}.cards .mystery-link:hover{background:var(--ink);color:#fff}.mystery-link .detail{display:block;font-size:12px;margin-top:8px}
+@media(min-width:751px){.cards{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:750px){.cards .mystery-link{grid-column:1/-1}}
 </style>
 </head>
 <body>
 <header><div class="brand">SPOTLIGHT <span>9</span></div><div class="seg gradeNav" title="Grade"><button class="active" disabled>Grade 9</button><a href="../spotlight-10-11-brief-check/?grade=10">Grade 10</a><a href="../spotlight-10-11-brief-check/?grade=11">Grade 11</a></div><div class="tools"><a class="pill" href="../spotlight-brief-check/">← Home</a><button class="pill fsBtn">Full screen</button></div></header>
 
 <main id="home" class="home">
-<section class="hero"><div class="copy"><div class="eyebrow">YOUR VOICE. YOUR NEXT LEVEL.</div><h1>Brief<br><em>check-in.</em></h1><p class="lead">Tune in. Find your words. Make it click.<br>Four ways to get your English moving.</p></div></section>
-<nav class="navwrap" aria-label="Lesson sections"><div class="navlabel"><span>CHOOSE YOUR FOCUS</span><span>4 SECTIONS</span></div><div class="cards" id="cards"></div><div class="foot"><span>GRADE 9 · ENGLISH</span><span>Independent companion for Spotlight 9</span></div></nav>
+<section class="hero"><div class="copy"><div class="eyebrow">YOUR VOICE. YOUR NEXT LEVEL.</div><h1>Brief<br><em>check-in.</em></h1><p class="lead">Tune in. Find your words. Make it click.<br>Choose a practice mode or an interactive lesson.</p></div></section>
+<nav class="navwrap" aria-label="Lesson sections"><div class="navlabel"><span>CHOOSE YOUR FOCUS</span><span>5 SECTIONS</span></div><div class="cards" id="cards"></div><div class="foot"><span>GRADE 9 · ENGLISH</span><span>Independent companion for Spotlight 9</span></div></nav>
 </main>
 
 <section id="stage" class="stage" aria-labelledby="sectionTitle">
@@ -118,6 +121,7 @@ const norm=s=>String(s||'').trim().toLowerCase().replace(/[’‘`]/g,"'").repla
 
 /* ---------- cover / navigation ---------- */
 $('cards').innerHTML=sections.map((s,i)=>`<button class="card" data-index="${i}"><span class="number">0${i+1} / ${s[1]}</span><span class="arrow">↗</span><strong>${s[0]}</strong></button>`).join('');
+$('cards').insertAdjacentHTML('beforeend','<a class="card mystery-link" href="../spotlight-9-mystery/?v=20261201"><span class="number">05 / MODULE 3</span><span class="arrow" aria-hidden="true">↗</span><strong>Little Mysteries</strong><span class="detail">Reading · Listening · Speaking</span></a>');
 $$('[data-index]').forEach(b=>b.onclick=()=>{current=+b.dataset.index;currentVariant=2;answers={};checkedSig='';quizSet=0;$('sectionTitle').textContent=sections[current][0];$('home').style.display='none';document.body.classList.add('inStage');$('stage').classList.add('active');renderSection()});
 $('back').onclick=home;
 function home(){stopQuiz();closeTasks();$('stageBody').innerHTML='';$('subBar').innerHTML='';document.body.classList.remove('inStage');$('stage').classList.remove('active');$('home').style.display='flex'}
