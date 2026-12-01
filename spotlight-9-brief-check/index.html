@@ -121,7 +121,7 @@ const norm=s=>String(s||'').trim().toLowerCase().replace(/[’‘`]/g,"'").repla
 
 /* ---------- cover / navigation ---------- */
 $('cards').innerHTML=sections.map((s,i)=>`<button class="card" data-index="${i}"><span class="number">0${i+1} / ${s[1]}</span><span class="arrow">↗</span><strong>${s[0]}</strong></button>`).join('');
-$('cards').insertAdjacentHTML('beforeend','<a class="card mystery-link" href="../spotlight-9-mystery/?v=20261201"><span class="number">05 / MODULE 3</span><span class="arrow" aria-hidden="true">↗</span><strong>Little Mysteries</strong><span class="detail">Reading · Listening · Speaking</span></a>');
+$('cards').insertAdjacentHTML('beforeend','<a class="card mystery-link" href="../spotlight-9-mystery/?v=20261201-quiz"><span class="number">05 / MODULE 3</span><span class="arrow" aria-hidden="true">↗</span><strong>Little Mysteries</strong><span class="detail">Reading · Listening · Vocabulary Quiz</span></a>');
 $$('[data-index]').forEach(b=>b.onclick=()=>{current=+b.dataset.index;currentVariant=2;answers={};checkedSig='';quizSet=0;$('sectionTitle').textContent=sections[current][0];$('home').style.display='none';document.body.classList.add('inStage');$('stage').classList.add('active');renderSection()});
 $('back').onclick=home;
 function home(){stopQuiz();closeTasks();$('stageBody').innerHTML='';$('subBar').innerHTML='';document.body.classList.remove('inStage');$('stage').classList.remove('active');$('home').style.display='flex'}
