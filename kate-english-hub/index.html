@@ -190,6 +190,7 @@ body.lesson-open{overflow:hidden}
     <button class="big-btn homework" id="homeworkBtn" onclick="toggleHomeworkPanel()">★ <span>Homework</span><span>⌄</span></button>
     <div class="modules-panel" id="homeworkPanel">
       <div class="lesson-list open" style="display:grid;padding:3px 4px 6px 9px">
+        <button onclick="openHomeworkLesson('fameCulture')"><span>3 December · Beyond the Perfect Image</span><span>›</span></button>
         <button onclick="openHomeworkLesson('cheating')" style="border:2px solid #d46d45;background:#fff1e9"><span>Cheating & Korean Exams <b class="hw-badge">NEW</b></span><span>›</span></button>
         <button onclick="openHomeworkLesson('recovery')" style="border:2px solid #e8b83f;background:#fff4c5"><span>ЕГЭ · Коррекция 9 ноября <b class="hw-badge">NEW</b></span><span>›</span></button>
 
@@ -377,7 +378,7 @@ function openHomeworkLesson(lesson){
   document.body.classList.add('lesson-open');
   view.classList.add('on');
   view.setAttribute('aria-hidden','false');
-  if(lesson==='cheating'){
+  if(lesson==='fameCulture'){title.textContent='Homework · Beyond the Perfect Image';frame.removeAttribute('srcdoc');frame.src='homework-fame-culture-20261203.html';}else if(lesson==='cheating'){
     title.textContent='Homework · Cheating & Korean Exams';
     frame.removeAttribute('srcdoc');
     frame.src='homework-cheating-korean-exams.html?v=20261121';
