@@ -134,7 +134,7 @@ const norm=s=>String(s||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/[.!
 /* ---------- cover / navigation ---------- */
 $('cards').innerHTML=sections.map((s,i)=>`<button class="card" data-index="${i}"><span class="number">0${i+1} / ${s[1]}</span><span class="arrow">↗</span><strong>${s[0]}</strong></button>`).join('');
 $('cards').insertAdjacentHTML('beforeend','<a class="card arena-link" href="spotlight11-module3-arena.html"><span class="number">05 / GRADE 11 · MODULE 3</span><span class="arrow">↗</span><strong>Game Arena</strong><span style="display:block;font-size:12px;margin-top:8px">Crime &amp; Grammar · 2 teams</span></a>');
-$('[data-index]').forEach(b=>b.onclick=()=>{current=+b.dataset.index;currentVariant=GRADES[grade][0];answers={};checkedSig='';$('sectionTitle').textContent=sections[current][0];$('home').style.display='none';document.body.classList.add('inStage');$('stage').classList.add('active');renderSection()});
+$$('[data-index]', $('cards')).forEach(b=>b.onclick=()=>{current=+b.dataset.index;currentVariant=GRADES[grade][0];answers={};checkedSig='';$('sectionTitle').textContent=sections[current][0];$('home').style.display='none';document.body.classList.add('inStage');$('stage').classList.add('active');renderSection()});
 $('back').onclick=home;
 function home(){cancelAutoReset();closeTasks();$('stageBody').innerHTML='';$('subBar').innerHTML='';document.body.classList.remove('inStage');$('stage').classList.remove('active');$('home').style.display='flex'}
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('overlay').classList.contains('open'))closeTasks();else if($('stage').classList.contains('active'))home()});
