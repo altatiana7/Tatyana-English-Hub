@@ -59,9 +59,17 @@ window.HWLock=(function(){
   const localIds=()=>{const L=local();return new Set(L.full)};
   let remoteP=null;
   const idOf=x=>typeof x==='string'?x:(x&&x.test_id)||'';
+  /* Graceful-fallback: если RPC отсутствует в базе (404), запоминаем это на 10 минут и не дёргаем его снова.
+     Отметки «выполнено» в этом режиме берутся из браузера ученика (local) — интерфейс не ломается, консоль чистая. */
+  const MISS='hw-rpc-missing.v1',MISS_TTL=10*60*1000;
+  function missMap(){try{const m=JSON.parse(localStorage.getItem(MISS)||'{}');return m&&typeof m==='object'?m:{}}catch(e){return {}}}
+  function missActive(name){const u=missMap()[name];return typeof u==='number'&&Date.now()<u}
+  function missRemember(name){try{const m=missMap();m[name]=Date.now()+MISS_TTL;localStorage.setItem(MISS,JSON.stringify(m))}catch(e){}}
   async function rpc(name,body,ms){
+    if(missActive(name))return [];
     const ctl=typeof AbortController==='function'?new AbortController():null,tm=ctl?setTimeout(()=>ctl.abort(),ms||6000):0;
     try{const r=await fetch(DB+'/rest/v1/rpc/'+name,{method:'POST',headers:H,body:JSON.stringify(body||{}),signal:ctl?ctl.signal:undefined});
+      if(r.status===404){missRemember(name);return []}
       if(!r.ok)return [];const d=await r.json();return Array.isArray(d)?d:[]}
     catch(e){return []}finally{if(tm)clearTimeout(tm)}}
   function remote(){
