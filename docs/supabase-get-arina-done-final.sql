@@ -44,15 +44,15 @@
 do $$
 declare
   t text;
+  tc text;
+  title_expr text;
 begin
+  -- v2: достаточно колонки test_id; колонка заголовка ищется шире (test_title/title/test_name),
+  -- при её отсутствии заголовок возвращается пустым (контракту клиентов хватает test_id).
   select c.table_name into t
     from information_schema.columns c
    where c.table_schema = 'public'
      and c.column_name = 'test_id'
-     and exists (select 1 from information_schema.columns c2
-                  where c2.table_schema = c.table_schema
-                    and c2.table_name = c.table_name
-                    and c2.column_name = 'test_title')
    order by (c.table_name like '%submission%') desc,
             (c.table_name like '%homework%') desc,
             (c.table_name like '%result%') desc,
@@ -60,8 +60,23 @@ begin
    limit 1;
 
   if t is null then
-    raise exception 'Не найдена таблица отправок (public.* с колонками test_id и test_title). '
-                    'Выполните диагностику из шага 0 и подставьте имя таблицы вручную.';
+    raise exception 'Не найдена таблица с колонкой test_id в схеме public. '
+                    'Выполните диагностику из шага 0 и пришлите результат.';
+  end if;
+
+  select c.column_name into tc
+    from information_schema.columns c
+   where c.table_schema = 'public'
+     and c.table_name = t
+     and c.column_name in ('test_title', 'title', 'test_name')
+   order by (c.column_name = 'test_title') desc,
+            (c.column_name = 'title') desc
+   limit 1;
+
+  if tc is null then
+    title_expr := 'null';
+  else
+    title_expr := format($x$max(substring(s.%I from '\(\d+\s*/\s*\d+\)\s*$'))$x$, tc);
   end if;
 
   execute format($f$
@@ -73,15 +88,16 @@ begin
     set search_path = ''
     as $fn$
       select s.test_id,
-             coalesce(max(substring(s.test_title from '\(\d+\s*/\s*\d+\)\s*$')), '') as test_title
+             coalesce(%s, '') as test_title
         from public.%I s
        where coalesce(s.test_id, '') <> ''
        group by s.test_id
        order by s.test_id
     $fn$
-  $f$, t);
+  $f$, title_expr, t);
 
-  raise notice 'public.get_arina_done() создана над таблицей public.% (read-only, search_path пуст)', t;
+  raise notice 'public.get_arina_done() создана: таблица public.%, заголовок=% (read-only, search_path пуст)',
+    t, coalesce(tc, '(пусто)');
 end $$;
 
 -- 2) Права: только выполнение для сайтов; PUBLIC-доступ отозван.
