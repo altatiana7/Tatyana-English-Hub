@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Education · Cards and phrasal verbs</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#203632;background:#f0f3eb;font:17px/1.4 system-ui,sans-serif;--teal:#165752;--line:#cbd9ce}
+body{margin:0}
+header{background:#fff;border-bottom:1px solid var(--line)}
+header>div,main{max-width:980px;margin:auto;padding:6px 12px}
+header>div{display:flex;align-items:center;gap:14px;min-height:44px}
+header a{color:var(--teal);font-weight:700}
+main{padding-top:12px}
+h1{font-size:clamp(23px,3vw,32px);line-height:1.2;margin:0 0 6px}
+p{margin:0 0 10px}
+button,input{font:inherit}
+button{color:var(--teal);background:#fff;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:4px 11px;font-weight:650;cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #185e8a;outline-offset:3px}
+nav,.actions{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:8px}
+nav button[aria-pressed=true],.steps button[aria-current=step]{color:white;background:var(--teal)}
+.panel{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.lead{padding-right:104px}
+.photo{position:absolute;top:12px;right:14px;width:92px;height:53px;object-fit:cover;border-radius:6px}
+.card{display:block;width:100%;margin:12px 0 8px;min-height:146px;padding:12px;font-size:clamp(24px,4vw,36px);background:#f8faf6}
+.card small{display:block;margin-top:8px;color:#3b4a47;font-size:clamp(16px,2.4vw,20px);font-weight:450}
+.steps{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.steps button{width:44px;padding-inline:0}
+.steps .answered:not([aria-current=step]){background:#e5f1e8}
+fieldset{border:0;padding:0;margin:0 0 8px;min-width:0}
+legend{font-size:clamp(18px,2.5vw,23px);font-weight:650;margin-bottom:5px}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.choice{display:flex;align-items:center;gap:7px;border:1px solid var(--line);padding:4px 8px;border-radius:6px;min-height:44px}
+.choice:has(input:checked){border-color:var(--teal);background:#e5f1e8}
+.choice.right{background:#e4f4e7;border-color:#487b54}
+.choice.wrong{background:#fff0eb;border-color:#a34a3d}
+.accent{background:#bd882f;border-color:#bd882f;color:#151c18}
+#status,#feedback{margin:4px 0 0}
+#submit:empty{display:none}
+@media(max-width:520px){header>div{font-size:15px}.panel{padding:10px}.options{grid-template-columns:1fr}.steps button{width:44px}.lead{padding-right:82px}.photo{right:10px;width:72px}}
+</style>
+</head>
+<body>
+<header><div><a id="home" href="./#hw">← Homework</a><strong>Education</strong></div></header>
+<main>
+<nav aria-label="Activities"><button id="cards-tab" type="button" aria-pressed="true">Flashcards</button><button id="quiz-tab" type="button" aria-pressed="false">Phrasal verbs</button></nav>
+<section class="panel" id="cards" aria-labelledby="cards-title">
+<img class="photo" src="img/exam-photo1.jpg" alt="">
+<div class="lead"><h1 id="cards-title">Education flashcards</h1><p>Turn the card for a translation and an example.</p></div>
+<button class="card" id="card" type="button" aria-pressed="false"></button>
+<div class="actions">
+<button type="button" id="card-prev">Previous</button><span id="card-number" aria-live="polite"></span>
+<button type="button" id="listen">Listen</button><button type="button" id="card-next">Next</button>
+</div>
+<p id="speech-status" role="status"></p>
+</section>
+<section class="panel" id="quiz" aria-labelledby="quiz-title" hidden>
+<img class="photo" src="img/exam-photo1.jpg" alt="">
+<div class="lead"><h1 id="quiz-title">Education phrasal verbs</h1><p>Choose the expression that best completes each sentence.</p></div>
+<nav class="steps" id="steps" aria-label="Questions"></nav>
+<fieldset id="question"><legend id="prompt"></legend><div class="options" id="options"></div></fieldset>
+<div class="actions">
+<button type="button" id="quiz-prev">Previous</button><button type="button" id="quiz-next">Next</button>
+<button type="button" class="accent" id="check">Check answers</button><span id="submit"></span>
+</div>
+<p id="status" role="status"></p><p id="feedback"></p>
+</section>
+</main>
+<script src="send.js?v=20261115b"></script>
+<script>
+(() => {
+'use strict';
+
+const cards = [
+  ['compulsory subject', 'обязательный предмет', 'Mathematics is a compulsory subject at this school.'],
+  ['vocational training', 'профессионально-техническое обучение', 'Vocational training combines classroom study with practical experience.'],
+  ['tuition fees', 'плата за обучение', 'The grant covers tuition fees for the first year.'],
+  ['entry requirements', 'вступительные требования', 'Check the entry requirements before you apply.'],
+  ['academic workload', 'учебная нагрузка', 'The academic workload increased in the second term.'],
+  ['assessment criteria', 'критерии оценивания', 'Read the assessment criteria before you submit the project.'],
+  ['independent learning', 'самостоятельное обучение', 'The seminar is designed to encourage independent learning.'],
+  ['peer assessment', 'взаимная оценка работ учащимися', 'Peer assessment helped us spot problems in each other’s drafts.'],
+  ['learning outcomes', 'ожидаемые результаты обучения', 'The teacher explained the learning outcomes at the start of the unit.'],
+  ['gain practical experience', 'приобрести практический опыт', 'The placement gave me a chance to gain practical experience.'],
+  ['read up on', 'почитать, чтобы лучше разобраться в теме', 'I read up on renewable energy before the debate.'],
+  ['narrow down', 'сузить круг вариантов', 'We narrowed down the list to three potential topics.'],
+  ['rule out', 'исключить вариант', 'We ruled out the field trip because the site was closed.'],
+  ['back up', 'подкрепить доказательствами', 'You need to back up your claims with reliable evidence.'],
+  ['build on', 'развивать, опираясь на уже сделанное', 'The second module builds on the skills you learnt in the first.'],
+  ['set aside', 'выделить время или ресурс', 'Try to set aside an hour to work on your portfolio.'],
+  ['take in', 'воспринять и усвоить информацию', 'There was too much new information to take in at once.'],
+  ['sum up', 'подвести итог, кратко изложить главное', 'Could you sum up the main findings in two sentences?'],
+  ['follow up on', 'вернуться к вопросу и уточнить детали', 'I’ll follow up on your suggestion after the seminar.'],
+  ['come up with', 'придумать, предложить идею', 'The class came up with a creative title for the exhibition.']
+];
+
+const questions = [
+  ['The slideshow is over. In one sentence, can you ___ the main point for students who missed it?', ['set aside','sum up','rule out','take in'], 1, 'Sum up means give a short summary.'],
+  ['The university website gives no details about the oral exam, so I’ll ___ the unanswered question with the admissions office.', ['build on','take in','read up on','follow up on'], 3, 'Follow up on a question means take further action to find an answer.'],
+  ['The tutor says a personal opinion alone is not enough. You need to ___ your argument with data from the survey.', ['back up','rule out','set aside','take in'], 0, 'Back up an argument with data means provide evidence for it.'],
+  ['There are twenty project ideas on our list. We need to ___ the list to the four strongest ones by Friday.', ['sum up','build on','narrow down','read up on'], 2, 'Narrow down a list means reduce it to fewer choices.'],
+  ['I’d never heard of the period before, so I used two library books to ___ its history before the first seminar.', ['rule out','read up on','set aside','come up with'], 1, 'Read up on a subject means learn about it by reading.'],
+  ['Instead of starting the project from scratch, the next group will ___ the data collection method we developed last term.', ['take in','rule out','sum up','build on'], 3, 'Build on previous work means use it as a basis for further development.'],
+  ['Our Friday timetable is full, so we can ___ having the rehearsal that day altogether.', ['rule out','follow up on','back up','take in'], 0, 'Rule out an option means exclude it from consideration.'],
+  ['The lecturer spoke so quickly that I couldn’t ___ all the new terminology on the first listen.', ['set aside','narrow down','take in','come up with'], 2, 'Take in information means absorb and understand it.'],
+  ['The department has no free rooms, so the students must ___ a new way to run the exhibition online.', ['sum up','follow up on','back up','come up with'], 3, 'Come up with a way means invent or think of one.'],
+  ['Could we ___ the first twenty minutes of our meeting for peer feedback?', ['take in','set aside','read up on','rule out'], 1, 'Set aside time means reserve it for a specific purpose.']
+];
+
+const get = id => document.getElementById(id);
+const page = 'hw-education-vocabulary';
+get('home').addEventListener('click', event => {
+  if (window.parent === window) return;
+  event.preventDefault();
+  window.parent.postMessage('ege-home', location.origin);
+});
+const storageKey = 'katya-education-vocabulary';
+let answers = {};
+try { answers = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch {}
+let cardIndex = 0;
+let flipped = false;
+let questionIndex = 0;
+let checked = false;
+
+function store() {
+  try { localStorage.setItem(storageKey, JSON.stringify(answers)); } catch {}
+}
+
+function show(name) {
+  const inCards = name === 'cards';
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  get('cards').hidden = !inCards;
+  get('quiz').hidden = inCards;
+  get('cards-tab').setAttribute('aria-pressed', String(inCards));
+  get('quiz-tab').setAttribute('aria-pressed', String(!inCards));
+}
+
+function renderCard() {
+  const [term, translation, example] = cards[cardIndex];
+  const button = get('card');
+  button.textContent = flipped ? translation : term;
+  button.lang = flipped ? 'ru' : 'en';
+  button.setAttribute('aria-pressed', String(flipped));
+  if (flipped) {
+    const sentence = document.createElement('small');
+    sentence.textContent = example;
+    sentence.lang = 'en';
+    button.append(sentence);
+  }
+  get('card-number').textContent = (cardIndex + 1) + ' / ' + cards.length;
+  get('card-prev').disabled = cardIndex === 0;
+  get('card-next').textContent = cardIndex === cards.length - 1 ? 'Start again' : 'Next';
+  get('speech-status').textContent = '';
+}
+
+function changeCard(next) {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  cardIndex = (next + cards.length) % cards.length;
+  flipped = false;
+  renderCard();
+}
+
+get('cards-tab').onclick = () => show('cards');
+get('quiz-tab').onclick = () => show('quiz');
+get('card').onclick = () => { flipped = !flipped; renderCard(); };
+get('card-prev').onclick = () => changeCard(cardIndex - 1);
+get('card-next').onclick = () => changeCard(cardIndex + 1);
+get('listen').onclick = () => {
+  if (!('speechSynthesis' in window)) {
+    get('speech-status').textContent = 'Speech is unavailable in this browser.';
+    return;
+  }
+  speechSynthesis.cancel();
+  const speech = new SpeechSynthesisUtterance(cards[cardIndex][flipped ? 2 : 0]);
+  speech.lang = 'en-GB';
+  speech.rate = .88;
+  speech.voice = speechSynthesis.getVoices().find(voice => voice.lang === 'en-GB') || null;
+  speech.onerror = event => {
+    if (event.error !== 'interrupted' && event.error !== 'canceled') {
+      get('speech-status').textContent = 'The English voice is unavailable on this device.';
+    }
+  };
+  speechSynthesis.speak(speech);
+};
+
+const picked = i => Number.isInteger(answers[i]);
+const count = () => questions.filter((_, i) => picked(i)).length;
+const score = () => questions.filter((q, i) => answers[i] === q[2]).length;
+const submitted = () => window.KS?.sent(page);
+const locked = () => !!submitted();
+
+function go(i) {
+  questionIndex = i;
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const [question, choices, correct, explanation] = questions[questionIndex];
+  const steps = get('steps');
+  if (!steps.children.length) {
+    questions.forEach((_, i) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = String(i + 1);
+      button.setAttribute('aria-label', 'Question ' + (i + 1));
+      button.onclick = () => go(i);
+      steps.append(button);
+    });
+  }
+  [...steps.children].forEach((button, i) => {
+    button.setAttribute('aria-current', i === questionIndex ? 'step' : 'false');
+    button.classList.toggle('answered', picked(i));
+  });
+  get('prompt').textContent = question;
+  get('options').replaceChildren(...choices.map((choice, i) => {
+    const label = document.createElement('label');
+    label.className = 'choice';
+    if (locked() && picked(questionIndex)) {
+      if (i === correct) label.classList.add('right');
+      if (answers[questionIndex] === i && i !== correct) label.classList.add('wrong');
+    }
+    const input = document.createElement('input');
+    input.type = 'radio';
+    input.name = 'answer';
+    input.disabled = locked();
+    input.checked = answers[questionIndex] === i;
+    input.onchange = () => {
+      answers[questionIndex] = i;
+      checked = false;
+      store();
+      renderSummary();
+    };
+    label.append(input, document.createTextNode(choice));
+    return label;
+  }));
+  get('quiz-prev').disabled = questionIndex === 0;
+  get('quiz-next').disabled = questionIndex === questions.length - 1;
+  get('feedback').textContent = locked() && picked(questionIndex) ? explanation : '';
+  renderSummary();
+}
+
+function renderSummary() {
+  [...get('steps').children].forEach((button, i) => button.classList.toggle('answered', picked(i)));
+  get('check').hidden = locked();
+  get('submit').hidden = !locked() && !checked;
+  get('status').textContent = locked() && count() === questions.length
+    ? 'Score: ' + score() + ' / ' + questions.length + '. Open each question to review it.'
+    : locked() ? 'This assignment has already been submitted.'
+    : checked ? 'Score: ' + score() + ' / ' + questions.length + '.'
+    : count() + ' / ' + questions.length + ' answered.';
+}
+
+get('quiz-prev').onclick = () => go(questionIndex - 1);
+get('quiz-next').onclick = () => go(questionIndex + 1);
+get('check').onclick = () => {
+  if (count() < questions.length) {
+    go(questions.findIndex((_, i) => !picked(i)));
+    get('status').textContent = 'Answer all 10 questions before checking.';
+    return;
+  }
+  checked = true;
+  renderSummary();
+};
+
+if (window.KS) {
+  KS.TITLE[page] = 'Education · Phrasal verbs';
+  const payload = () => ({
+    type: page,
+    local: score(),
+    max: questions.length,
+    responses: Object.fromEntries(questions.map(([question, choices], i) => [
+      (i + 1) + '. ' + question, choices[answers[i]]
+    ]))
+  });
+  get('submit').append(KS.button(page, payload, renderQuiz));
+  new MutationObserver(renderQuiz).observe(get('submit'), {childList:true});
+}
+
+renderCard();
+renderQuiz();
+})();
+</script>
+</body>
+</html>
