@@ -98,6 +98,16 @@ body:has(#p-hw:not([hidden])) main{padding:4px 8px;gap:4px}body:has(#p-hw:not([h
 @media(min-width:1200px) and (max-height:750px){#p-hw .lsn,#p-hw .hwcards{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:850px){#p-hw .lsn,#p-hw .hwcards{grid-template-columns:repeat(2,minmax(0,1fr))}body:has(#p-hw:not([hidden])) main{overflow:auto}}
 @media(max-width:500px){#p-hw .lsn,#p-hw .hwcards{grid-template-columns:1fr}}
+</style><style id="hw-archive-style">
+#p-hw.pane{padding:6px 8px!important;gap:5px!important;min-height:0;overflow:auto}
+#p-hw .hwcards{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;align-items:start}
+#p-hw .lc{padding:5px 7px!important;gap:2px!important;border-radius:7px!important;min-height:0!important;height:auto!important}
+#p-hw .lc>b{font-size:13px!important;line-height:1.2!important}
+#p-hw .lc>i{font-size:10px!important;line-height:1.15!important}
+#p-hw .lc>span:not(.hwl-badge){font-size:11px!important;line-height:1.2!important}
+#p-hw .hwl-badge{font-size:10px!important;line-height:1.1!important;padding:2px 6px!important;margin:2px 0 0!important;width:auto!important;align-self:flex-start!important}
+#hw-archive{border-top:1px solid var(--line);padding-top:4px}#hw-archive summary{cursor:pointer;display:inline-block;background:#e6eeea;border:1px solid #b9cdc3;color:#24594c;border-radius:7px;padding:5px 11px;font-size:13px;font-weight:700}#hw-archive summary::before{content:'▸ ';}#hw-archive[open] summary::before{content:'▾ ';}#hw-archive[open] .hwcards{margin-top:5px}
+@media(max-width:1000px){#p-hw .hwcards{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){#p-hw .hwcards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){#p-hw .hwcards{grid-template-columns:1fr}}
 </style></head>
 <body>
 <header class="bar"><a class="home" href="index.html">ЕГЭ 2027 · К <span>· английский</span></a></header>
@@ -160,7 +170,7 @@ body:has(#p-hw:not([hidden])) main{padding:4px 8px;gap:4px}body:has(#p-hw:not([h
 
   <section class="pane" id="p-hw" hidden>
     <h2>Homework</h2>
-    <div class="hwcards">
+    <div class="hwcards" id="hw-current">
       <a class="lc" style="--c:#165752" href="statgrad-20261205.html?v=20261205compact" target="_blank" rel="noopener" data-statgrad-direct><i>Homework · СтатГрад · 5 декабря</i><b>АЯ2610101 · Listening 3–9 · Reading 10–18 · Writing 37</b><span>Пять блоков. Автопроверка, письмо и отправка учителю.</span></a>
       <a class="lc" style="--c:#165752" href="education-vocabulary.html?v=1"><i>Homework · Education</i><b>Flashcards and phrasal verbs</b><span>20 audio flashcards, then 10 multiple-choice questions.</span></a>
       <a class="lc" style="--c:#165752" href="homework-reading-20261203.html"><i>Homework · 3 December · Education</i><b>Reading 12–18 · The Quiet Table</b><span>Seven questions. Answers stay editable until you send your work.</span></a>
@@ -175,6 +185,7 @@ body:has(#p-hw:not([hidden])) main{padding:4px 8px;gap:4px}body:has(#p-hw:not([h
       <a class="lc" style="--c:#8f4d7c" href="mock1.html?v=2"><i>Пробник ЕГЭ 2027 · Вариант 1</i><b>Аудирование 3–9</b><span>Интервью, 7 вопросов, запись звучит дважды. В конце – «Отправить учителю на проверку».</span></a>
       <a class="lc" style="--c:#c28a12" href="home1.html?v=41"><i>Диагностика · домашняя часть</i><b>Аудирование, чтение, письмо</b><span>Аудирование 1–9, чтение 10 и 12–18, письмо 37 и 38. В конце – «Отправить учителю на проверку».</span></a>
     </div>
+  <details id="hw-archive" hidden><summary>Выполнено <span id="hw-count"></span></summary><div class="hwcards" id="hw-completed"></div></details>
   </section>
 
   <section class="pane tonly" id="p-check" hidden>
@@ -223,5 +234,15 @@ HWLock.hub([
 ]);
 </script><script src="../shared/page-label.js?v=20261104"></script>
 <script>document.querySelectorAll('a[data-statgrad-direct]').forEach(a=>a.addEventListener('click',e=>{if(a.getAttribute('aria-disabled')!=='true')e.stopPropagation()}));</script>
-</body>
+<script>
+(function(){
+const current=document.getElementById('hw-current'),archive=document.getElementById('hw-archive'),completed=document.getElementById('hw-completed'),count=document.getElementById('hw-count');
+const cards=Array.from(current.querySelectorAll(':scope > a.lc'));
+let scheduled=false;
+function arrange(){scheduled=false;cards.forEach(card=>{const done=card.dataset.hwState==='done'||card.classList.contains('hwl-closed');const target=done?completed:current;if(card.parentElement!==target)target.appendChild(card);});const n=completed.children.length;archive.hidden=n===0;const label='('+n+')';if(count.textContent!==label)count.textContent=label;}
+function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(arrange);}}
+new MutationObserver(schedule).observe(document.getElementById('p-hw'),{subtree:true,attributes:true,attributeFilter:['data-hw-state','class'],childList:true});
+arrange();window.addEventListener('pageshow',schedule);
+})();
+</script></body>
 </html>
