@@ -352,6 +352,53 @@ Lesson.ACT.kahoot={init(a,s){s.i=0;s.score=0;s.pick=null;s.done=false;s.order=a.
 STEPS.splice(1,0,{stage:'Warm-up',title:'English: Believe It or Not!',hint:'Make a guess. Discover the fact. Win 1,000 points for each correct answer.',acts:[{type:'kahoot',title:'English Language Challenge',items:KFACTS}]});
 const gi=STEPS.findIndex(x=>x.title==='Countable or uncountable?');
 STEPS.splice(gi+1,0,{stage:'Grammar',title:'Grammar Trap · tricky nouns',hint:'Watch out for police, news, advice, furniture and nouns with two meanings.',help:{label:'Rule',html:RULE_CU+'<p class="words"><b>Plural verbs:</b> police, people, clothes. <b>Singular verbs:</b> news, maths, furniture, equipment. <b>Two meanings:</b> room (space / room), experience (skill / event), chicken (meat / bird).</p>'},acts:[{type:'kahoot',title:'Grammar Detective',items:KNOUNS}]});
+
+/* Teacher's Book pp.34–35: prediction, gist, reference, discovery and production. */
+const getStep=t=>STEPS.find(x=>x.title===t);
+const ix=t=>STEPS.findIndex(x=>x.title===t);
+const stepQuiz=(stage,title,hint,items)=>({stage,title,hint,acts:[{type:'kahoot',title,items}]});
+KFACTS.splice(7,2,["Which word was recorded in Shakespeare's writing about 400 years ago?",["YouTuber","Vlog","Fashionable","Chicken finger"],2,"The Teacher's Book uses fashionable, lonely and manager as examples of words recorded in Shakespeare's writing."],["Which group contains relatively recent English words?",["Lonely, manager, fashionable","YouTuber, vlog, chicken finger","Time, language, word","Book, water, bread"],1,"YouTuber, vlog and chicken finger are relatively recent compared with Shakespeare's words."]);
+getStep('English: Believe It or Not!').hint='Guess first, then discover the facts. Why does English keep changing?';
+getStep('New words every week').hint='English is full of surprises. What do #FOMO and #SNACCIDENT suggest? What do we call the # symbol? Predict the topic from the photos without looking up the new words.';
+STEPS.splice(ix('English: the language that never sleeps'),0,{stage:'Reading',title:'Before you read · SB p.33 ex.1–2',hint:'Predict first. Learn just the essential background words; work out blends and acronyms from the article.',cols:'1fr 1fr',acts:[{type:'read',title:'Essential vocabulary',html:'<div class="art"><div class="page"><p><b>innovation</b> — a new idea or way of doing something</p><p><b>language academy</b> — an official organisation concerned with correct language use</p><p><b>hashtag</b> — a word or phrase after the # symbol</p><p><b>Predict:</b> What might a language academy do? Does English need one?</p></div></div>'},{type:'read',title:'Reading mission',html:'<div class="art"><div class="page"><p><b>First reading:</b> Read quickly without a dictionary. Does the writer think changes in English are a real problem?</p><p><b>Then:</b> Read again and complete the missing sentences. Use words before and after each gap as clues.</p></div></div>'}]});
+const readStep=getStep('English: the language that never sleeps');
+readStep.hint='SB p.33 ex.2: Read quickly to decide whether language change is a problem. Then listen and check details. Do not look up the new words yet.';
+readStep.acts[0].open=true;
+readStep.acts[0].title='Read for gist · then listen';
+readStep.acts[1].items.unshift({q:'Does the writer see the changes in English as a real problem?',o:['Yes','No','The writer does not say'],a:'No'});
+getStep('The missing sentences').hint='SB p.33 ex.3: Read for detail. Use the sentences before and after every gap. Then listen and check.';
+STEPS.splice(ix('Words from the text'),0,stepQuiz('Reading','Text Detective · SB p.33 ex.3–4','Explain which earlier words or ideas each expression refers to. This is how we find the right missing sentence.',[
+["In ‘Is that why English continues to change?’, what does ‘that’ refer to?",["The absence of an official English language organisation","Social media","Shakespeare"],0,"That refers to the lack of an official organisation."],
+["In ‘A lot of them are blends’, what does ‘them’ mean?",["Countries","New words and expressions","Language academies"],1,"Them refers to the new words and expressions."],
+["In ‘These are young people who spend a lot of time in front of a screen’, who are ‘these’?",["Academics","Screenagers","Language teachers"],1,"The sentence defines screenagers."],
+["In ‘That's the fear of missing out’, what is being explained?",["FOMO","POTUS","Innovation"],0,"That explains the acronym FOMO."],
+["What does ‘These words are made with the first letters’ refer to?",["Blends","Acronyms","Hashtags"],1,"Acronyms are formed from initial letters."],
+["Why does the text mention Shakespeare?",["To explain that language change is not new","To describe social media","To define a language academy"],0,"The example establishes that change has a long history."],
+["What does blending mean in the text?",["Combining words","Translating a text","Counting letters"],0,"Blending combines parts of words."],
+["What may make language change faster?",["Technology","Spelling tests","Dictionaries alone"],0,"The author suggests technology may accelerate change."],
+["What does ‘evolve’ mean here?",["Stay the same","Develop and change","Disappear immediately"],1,"Evolve means develop and change."],
+["What does ‘missing out’ mean?",["Losing an opportunity","Missing a lesson","Forgetting a password"],0,"Missing out means losing an opportunity."]
+]));
+getStep('Words from the text').hint='SB p.33 ex.5: Infer meaning from context before turning over the cards. Explain the difference between a blend and an acronym.';
+STEPS.splice(ix('Countable or uncountable?'),0,{stage:'Reading',title:'Critical thinkers · SB p.33 ex.6',hint:'Should dictionaries include new words? Give a reason and a specific example. Then discover grammar in the same article.',acts:[{type:'read',title:'Speaking scaffold',html:'<div class="art"><div class="page"><p><b>Think:</b> Should every new word go into a dictionary?</p><p><b>Support:</b> In my view … because …</p><p><b>Example:</b> For instance, …</p><p><b>Counterargument:</b> On the other hand, …</p></div></div>'}]});
+STEPS.splice(ix('Countable or uncountable?'),0,stepQuiz('Grammar','Grammar discovery · SB p.34 ex.1','Look at the meaning in context. Some nouns can be countable or uncountable; explain why.',[
+["‘Their language’ — a particular system such as English.",["Countable","Uncountable"],0,"A particular language can be counted."],
+["‘New language’ — words used generally.",["Countable","Uncountable"],1,"Language in general is uncountable."],
+["‘A lot of time’ — duration.",["Countable","Uncountable"],1,"Time as duration is uncountable."],
+["‘A good time’ — an experience.",["Countable","Uncountable"],0,"A good time is a particular experience."],
+["‘A chocolate’ — one sweet.",["Countable","Uncountable"],0,"An individual sweet can be counted."],
+["‘Some chocolate’ — food in general.",["Countable","Uncountable"],1,"Chocolate as a substance is uncountable."],
+["‘A yoghurt’ — an individual pot.",["Countable","Uncountable"],0,"An individual serving can be counted."],
+["‘Some yoghurt’ — food in general.",["Countable","Uncountable"],1,"Yoghurt as a substance is uncountable."],
+["‘An innovation’ — one new idea.",["Countable","Uncountable"],0,"A specific innovation can be counted."],
+["‘Innovation’ — change and development in general.",["Countable","Uncountable"],1,"Innovation as a process is uncountable."]
+]));
+getStep('Countable or uncountable?').hint='SB p.34 ex.1–2: Compare the meaning of each noun in context. Give a unit or container for uncountable nouns: a piece of, a cup of, a slice of.';
+const sort=getStep('Countable or uncountable?').acts[0];sort.items=sort.items.filter(x=>x.t!=='imagination').concat([{t:'imagination',c:2},{t:'innovation',c:2},{t:'coffee',c:2},{t:'cake',c:2},{t:'yoghurt',c:2},{t:'equipment',c:1},{t:'furniture',c:1}]);
+const q2=getStep('Countable or uncountable?').acts[1].items;q2[3]={q:'Would you like ___? You can find the last one in the fridge.',o:['yoghurt','a yoghurt','yoghurts'],a:'a yoghurt',why:'An individual pot of yoghurt can be counted.'};
+getStep('Grammar Trap · tricky nouns').hint='Now the exceptions: police, news, advice, furniture. Explain your choice before clicking.';
+getStep('some, any, much, many, a lot of, a few, a little').hint='SB p.34 ex.3–4: Now that we know what we can count, choose the correct expression of quantity.';
+
 Lesson.boot({kicker:'Module 3 · Lesson 2',steps:STEPS});
 </script>
 </body>
