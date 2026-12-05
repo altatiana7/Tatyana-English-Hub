@@ -242,7 +242,7 @@ function renderMain(){
   const v=DATA[cur];
   $('#photos').innerHTML=['A','B'].map((k,n)=>`<div class="photo"><span class="lbl">${n?'The second photo':'The first photo'}</span>
     <img src="${v[k].img}" alt="${esc(v[k].type)}" onclick="zoom(this.src)">
-    <div class="tiles">${[1,2,3,4].map(t=>`<button class="tile" onclick="this.classList.add('open');checkOpen()">${n*4+t}</button>`).join('')}</div></div>`).join('');
+    <div class="tiles">${[1,2,3,4].map(t=>`<button class="tile open" onclick="this.classList.add('open');checkOpen()">${n*4+t}</button>`).join('')}</div></div>`).join('');
   $('#predQ').textContent='What could the project be about?';
   $('#taskBox').innerHTML=`<h2>Variant ${v.id}. ${esc(v.theme)}</h2><div class="taskText">${esc(v.task)}</div>
     <div class="taskCover" id="taskCover"><button onclick="this.parentNode.remove()">Показать задание</button></div>`;
