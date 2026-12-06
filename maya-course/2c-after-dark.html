@@ -620,15 +620,7 @@ const ASSETS = {"photo":"data:image/webp;base64,UklGRh7RAwBXRUJQVlA4IBLRAwAQsw6d
 
   document.body.classList.add('revision-part');
   const styles = node('style');
-  styles.textContent = [
-    '.revision-part .nav{grid-template-columns:repeat(6,minmax(0,1fr))}',
-    '.revision-part .card .photo{width:min(100%,360px);max-height:180px}',
-    '.revision-part .card-text{min-height:84px}',
-    '.revision-part .rc-answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:5px}',
-    '.revision-part .rc-answers button{font-size:.87em;padding:5px 7px}',
-    '@media(max-height:650px) and (min-width:661px){.revision-part .card .photo{width:min(100%,240px);max-height:120px}.revision-part .stage-head{margin-bottom:6px}.revision-part .panel{padding:9px}.revision-part .stack{gap:5px}.revision-part .footer{margin-top:5px}}',
-    '@media(max-width:660px){.revision-part .nav{grid-template-columns:repeat(3,minmax(0,1fr))}.revision-part header{flex-wrap:wrap;gap:3px}}'
-  ].join('');
+  styles.textContent = "body.revision-part {\n  --paper: #fbf6ef;\n  --white: #fffdfa;\n  --ink: #292b28;\n  --soft: #595a52;\n  --line: #e1d7ca;\n  --dark: #315445;\n  --mint: #e8f0e9;\n  --peach: #f7e6dc;\n  --gold: #f7efdc;\n  --shadow: 0 3px 12px #4935270a;\n  --rose: #813c35;\n  font-size: 17px;\n}\n.revision-part header, .revision-part main, .revision-part .nav {\n  max-width: 1200px;\n}\n.revision-part header {\n  padding-top: 8px;\n  padding-bottom: 6px;\n  border-bottom: 1px solid var(--line);\n}\n.revision-part .brand {\n  color: var(--dark);\n  font-size: 16px;\n}\n.revision-part .date {\n  font-size: 13px;\n}\n.revision-part .nav {\n  grid-template-columns: repeat(6,minmax(0,1fr));\n  padding-top: 8px;\n  padding-bottom: 8px;\n  gap: 7px;\n}\n.revision-part .nav button {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  padding: 5px 8px;\n  text-align: left;\n  min-height: 44px;\n  border-radius: 9px;\n  background: #f8ebdf;\n}\n.revision-part .nav button:nth-child(3n+2) { background: var(--mint); }\n.revision-part .nav button:nth-child(3n) { background: #f4e4e6; }\n.revision-part .nav button[aria-current=step] {\n  background: var(--dark);\n  border-color: var(--dark);\n  color: white;\n}\n.revision-part .nav b {\n  display: grid;\n  place-items: center;\n  flex: 0 0 24px;\n  height: 24px;\n  margin: 0;\n  border-radius: 6px;\n  background: #fffdfa;\n  color: var(--rose);\n  font-size: 13px;\n}\n.revision-part .stage-head {\n  align-items: flex-start;\n  margin-bottom: 10px;\n}\n.revision-part .stage-head .small {\n  margin-top: 2px;\n  padding: 4px 8px;\n  border: 1px solid var(--line);\n  border-radius: 6px;\n  background: var(--white);\n}\n.revision-part .stage-head .eyebrow { display: none; }\n.revision-part h1 { font-size: clamp(26px, 3vw, 36px); }\n.revision-part h2 { font-size: 19px; }\n.revision-part .panel {\n  padding: 12px;\n  border-radius: 12px;\n}\n.revision-part .panel ul {\n  margin: 7px 0 9px;\n  padding-inline-start: 23px;\n}\n.revision-part .panel li + li { margin-top: 4px; }\n.revision-part .rc-scene { padding: 6px; }\n.revision-part .rc-scene .photo { border-radius: 8px; }\n.revision-part .rc-photo {\n  display: block;\n  width: 100%;\n  height: 118px;\n  object-fit: cover;\n  border-radius: 8px;\n  margin-bottom: 10px;\n}\n.revision-part .card .photo {\n  width: min(100%, 340px);\n  max-height: 170px;\n}\n.revision-part .card-text { min-height: 74px; }\n.revision-part .card-text strong { font-size: clamp(23px, 3vw, 34px); }\n.revision-part .rc-source input { margin-top: 5px; font-size: 14px; }\n.revision-part .rc-source input::file-selector-button {\n  margin: 0 10px 0 0;\n  padding: 5px 9px;\n  border: 0;\n  border-radius: 5px;\n  background: var(--mint);\n  color: var(--dark);\n  font: inherit;\n  font-weight: 650;\n  cursor: pointer;\n}\n.revision-part .rc-question {\n  padding: 7px 8px;\n  border: 1px solid var(--line);\n  border-radius: 8px;\n  background: #faf6f0;\n}\n.revision-part .rc-question > p:first-child { margin: 0 0 6px; font-weight: 650; }\n.revision-part .rc-answers {\n  display: grid;\n  grid-template-columns: repeat(3,minmax(0,1fr));\n  gap: 5px;\n}\n.revision-part .rc-answers button {\n  font-size: .88em;\n  padding: 5px 7px;\n  overflow-wrap: anywhere;\n}\n.revision-part .rc-check {\n  background: #f5dfb3;\n  color: #4b3720;\n  border-color: #b68b53;\n}\n.revision-part .rc-check:hover:enabled { background: #eed29b; color: #4b3720; }\n.revision-part .rc-home {\n  display: inline-flex;\n  min-height: 44px;\n  align-items: center;\n  padding: 5px 0;\n  color: var(--dark);\n  font-size: .88em;\n  font-weight: 650;\n  text-underline-offset: 3px;\n}\n@media (max-height: 660px) and (min-width: 661px) {\n  .revision-part .stage-head { margin-bottom: 6px; }\n  .revision-part .card .photo { width: min(100%, 224px); max-height: 112px; }\n  .revision-part .panel { padding: 9px; }\n  .revision-part .rc-photo { height: 88px; }\n  .revision-part .stack { gap: 5px; }\n  .revision-part .footer { margin-top: 5px; }\n}\n@media (max-width: 660px) {\n  body.revision-part { font-size: 16px; }\n  .revision-part header { flex-wrap: wrap; column-gap: 8px; row-gap: 2px; }\n  .revision-part .nav { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 4px; }\n  .revision-part .nav button { padding: 4px 5px; gap: 4px; font-size: 12px; }\n  .revision-part .nav b { flex-basis: 21px; height: 21px; font-size: 12px; }\n  .revision-part .rc-scene .photo { max-height: 155px; }\n  .revision-part .rc-answers { grid-template-columns: repeat(2,minmax(0,1fr)); }\n  .revision-part .rc-answers button:last-child { grid-column: 1 / -1; }\n}";
   document.head.append(styles);
 
   const choices = [
@@ -650,11 +642,18 @@ const ASSETS = {"photo":"data:image/webp;base64,UklGRh7RAwBXRUJQVlA4IBLRAwAQsw6d
   let clipUrl = '';
   let clipPosition = 0;
 
-  const photoPanel = (index, alt) => add(panel('', 'peach'), photo(index, alt));
+  const photoPanel = (index, alt) => add(panel('', 'peach rc-scene'), photo(index, alt));
+  const picture = (src, alt) => {
+    const image = node('img', 'rc-photo');
+    image.src = src;
+    image.alt = alt;
+    image.decoding = 'async';
+    return image;
+  };
   const list = (items) => add(node('ul'), ...items.map(item => node('li', '', item)));
   const prompts = (title, items, cls = 'tint') => add(panel(title, cls), list(items));
   const chip = (label, href) => {
-    const link = node('a', '', label);
+    const link = node('a', 'rc-home', label);
     link.href = href;
     link.target = '_top';
     return link;
@@ -676,10 +675,12 @@ const ASSETS = {"photo":"data:image/webp;base64,UklGRh7RAwBXRUJQVlA4IBLRAwAQsw6d
       add(panel('Vocabulary A · p. 22', 'tint'),
         text('Complete items 1–10 in the Student’s Book. Read the phrases aloud.'),
         detail('Bridge from the story', 'How many phrases can you remember for describing what someone did?')),
-      prompts('How to take better holiday photos · p. 23', [
+      add(panel('How to take better holiday photos · p. 23', 'peach'),
+        picture('media/2b-photo-paris.jpg', 'Two people seen through a line of trees in a holiday photo'),
+        list([
         'A. Match the three photos to the tips.',
         'B. Decide if the statements are true or false. Find the evidence in the article.'
-      ], 'peach')
+        ]))
     );
   }
 
@@ -711,15 +712,18 @@ const ASSETS = {"photo":"data:image/webp;base64,UklGRh7RAwBXRUJQVlA4IBLRAwAQsw6d
       loadPlayer();
     });
     loadPlayer();
-    const source = add(panel('Street interviews · p. 23', 'tint'),
+    const source = add(panel('Street interviews · p. 23', 'tint rc-source'),
       player, label, picker, text('Track: ef5e_preint_rc_1and2_video.mp4', 'small'));
     const content = panel('Can you understand these people?');
     const questionArea = node('div', 'stack');
+    const pageSize = () => matchMedia('(max-width: 660px)').matches ? 1 : 2;
     const refresh = () => {
       questionArea.replaceChildren();
-      for (let i = listeningPage * 2; i < Math.min(listeningPage * 2 + 2, choices.length); i++) {
+      const size = pageSize();
+      listeningPage = Math.floor(listeningPage / size) * size;
+      for (let i = listeningPage; i < Math.min(listeningPage + size, choices.length); i++) {
         const [speaker, question, answer, note] = choices[i];
-        const item = add(node('div', 'q'), text((i + 1) + '. ' + speaker + ' · ' + question));
+        const item = add(node('div', 'q rc-question'), text((i + 1) + '. ' + speaker + ' · ' + question));
         const answers = node('div', 'rc-answers');
         for (const value of options[i]) {
           const control = option(value, () => {
@@ -738,7 +742,7 @@ const ASSETS = {"photo":"data:image/webp;base64,UklGRh7RAwBXRUJQVlA4IBLRAwAQsw6d
         questionArea.append(item);
       }
       previousSet.disabled = listeningPage === 0;
-      nextSet.disabled = listeningPage === 2;
+      nextSet.disabled = listeningPage + size >= choices.length;
       if (checked) {
         const score = choices.filter(([, , answer], i) => responses.get(i) === answer).length;
         feedback.textContent = score + ' / ' + choices.length + ' correct';
@@ -747,8 +751,8 @@ const ASSETS = {"photo":"data:image/webp;base64,UklGRh7RAwBXRUJQVlA4IBLRAwAQsw6d
       }
       check.textContent = checked ? 'Try again' : 'Check answers';
     };
-    const previousSet = button('← Questions', () => { listeningPage--; refresh(); });
-    const nextSet = button('Questions →', () => { listeningPage++; refresh(); });
+    const previousSet = button('← Questions', () => { listeningPage = Math.max(0, listeningPage - pageSize()); refresh(); });
+    const nextSet = button('Questions →', () => { listeningPage += pageSize(); refresh(); });
     const feedback = status();
     const check = button('Check answers', () => {
       if (checked) {
@@ -759,13 +763,13 @@ const ASSETS = {"photo":"data:image/webp;base64,UklGRh7RAwBXRUJQVlA4IBLRAwAQsw6d
         checked = true;
         listeningPage = 0;
       } else {
-        listeningPage = Math.floor(choices.findIndex((_, i) => !responses.has(i)) / 2);
+        listeningPage = choices.findIndex((_, i) => !responses.has(i));
         refresh();
         feedback.textContent = 'Answer all five questions before checking.';
         return;
       }
       refresh();
-    }, 'primary');
+    }, 'primary rc-check');
     content.append(questionArea, strip(previousSet, nextSet, check), feedback);
     refresh();
     return grid(source, content, 'wide-right');
@@ -791,9 +795,10 @@ const ASSETS = {"photo":"data:image/webp;base64,UklGRh7RAwBXRUJQVlA4IBLRAwAQsw6d
         'C–D. Use tracks 3.1 and 3.2 to check the signs and recognise the places.'
       ]),
       add(panel('Airport vocabulary', 'peach'),
+        picture('media/2a/t-boarding.webp', 'A traveller holding a boarding pass at an airport'),
         detail('Pick someone up', 'Go somewhere to collect someone.'),
         detail('Drop someone off', 'Take someone somewhere and leave them there.'),
-        chip('Home · Maya’s course', 'index.html?v=20261206a')),
+        chip('Home · Maya’s course', 'index.html?v=20261206b')),
       'wide-left'
     );
   }
