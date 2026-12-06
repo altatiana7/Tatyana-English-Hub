@@ -69,6 +69,24 @@ body.revision-part .rc-ending-video{max-height:34vh}
 @media(min-width:800px){html,body{height:100%;overflow:hidden}body{display:flex;flex-direction:column}main{flex:1;min-height:0;overflow:hidden}#stage{transform-origin:top left}.stage-head{flex:none}.compact-group>.grid.wide-left,.compact-group>.grid.wide-right{grid-template-columns:1fr!important}.compact-group>.grid>.stack{grid-template-columns:1fr 1fr}.compact-group .stack .panel{padding:7px}}
 @media(min-width:800px) and (max-height:650px){body .panel,body.revision-part .panel{padding:6px}body h2,body.revision-part h2{font-size:16px}.strip button{font-size:13px}.compact-group .photo{width:min(100%,220px)!important}.card-text strong{font-size:22px}.reading p{font-size:15px}.hint{padding:4px 6px}.panel p{margin:2px 0 4px}.timer{font-size:18px}}
 @media(max-width:799px){body .nav,body.revision-part .nav{display:flex}.compact-combined{grid-template-columns:1fr}body .stage-head{align-items:flex-start}body header,body.revision-part header{flex-wrap:wrap}.date{white-space:normal}.grid,.grid.wide-left,.grid.wide-right{grid-template-columns:1fr}.footer #position{display:none}}
+</style><style id="anya-review-layout">
+.anya-review audio{width:100%;height:34px;display:block;margin:3px 0}
+.anya-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:4px 0}
+.anya-cell{background:#fffdfa;border:1px solid var(--line);border-radius:8px;overflow:hidden;min-width:0}
+.anya-cell-head{display:flex;align-items:center;justify-content:space-between;padding:2px 6px;font-size:14px}
+.anya-cell select{min-width:44px;font:inherit;border:1px solid var(--line);background:#fff;border-radius:4px}
+.anya-cell img{display:block;width:100%;height:clamp(72px,16vh,160px);object-fit:contain;background:#f2eee7}
+.anya-cell select.good{background:#e4f2e8}.anya-cell select.bad{background:#fae9e4}
+.anya-dict{display:grid;gap:4px}
+.anya-dict-row{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);padding:3px 0}
+.anya-dict-row>button{flex:none;padding:3px 6px;min-height:26px;font-size:13px}
+.anya-sentence{line-height:1.55;font-size:clamp(14px,1.3vw,18px)}
+.anya-sentence input{display:inline-block;width:clamp(43px,5.3vw,82px);padding:1px 3px;min-height:26px;vertical-align:baseline}
+.anya-review .hint input{font-size:13px}
+.new-event-list{display:grid;gap:4px}.new-event-list button{text-align:left;min-height:28px;padding:4px 7px;font-size:15px}
+.fresh-retell .retell-text{font-size:clamp(16px,1.6vw,22px);line-height:1.48;border:0}
+.fresh-retell .panel .panel{padding:5px;margin-top:3px}
+@media(min-width:800px) and (max-height:650px){.anya-cell img{height:clamp(62px,15vh,110px)}.anya-dict-row{padding:1px 0}.anya-sentence{font-size:15px}.anya-review audio{height:30px}}
 </style></head>
 <body><header><div class="brand">After Dark <span class="small">· English File 2C</span></div><div class="date">29 November 2026 · 60 min</div></header>
 <nav class="nav" aria-label="Lesson stages" id="nav"></nav>
@@ -868,6 +886,98 @@ const ASSETS = {"photo":"data:image/webp;base64,UklGRh7RAwBXRUJQVlA4IBLRAwAQsw6d
     );
   }
 
+
+  /* 2B recall from the supplied Student's Book: original Anya photos and six sentences. */
+  const photoReview=[
+    ['A','a',3],['B','b',5],['C','d',2],['D','c',6],['E','e',1],['F','f',4]
+  ];
+  const photoAnswers={};
+  let photoChecked=false,dictChecked=false,dictUrl='',dictPlayer=null;
+  const dictResponses={};
+  const dictation=[
+    ['{It} {was} my first term at university.'],
+    ['I {was} {staying} with him in the Easter holidays.'],
+    ['We {were} {doing} a music course.'],
+    ['{We} {were} at school together.'],
+    ['She took this when we {were} {visiting} the Colosseum.'],
+    ['We {were} all {drinking} champagne, and Roz {was} {doing} the hard work!']
+  ];
+  function anyaReview(){
+    const left=panel('Anya’s photos · Listen and number','tint');
+    const audio=node('audio');audio.controls=true;audio.preload='metadata';audio.src='media/2b-track-2-12.mp3';
+    const photos=node('div','anya-grid');
+    for(const [letter,file,key] of photoReview){
+      const cell=node('div','anya-cell');
+      const img=node('img');img.src='media/2b-anya-'+file+'.jpg';img.alt='Anya’s photo '+letter;img.decoding='async';
+      const head=node('div','anya-cell-head');head.append(node('b','',letter));
+      const select=node('select');select.setAttribute('aria-label','Order of photo '+letter);
+      for(let n=0;n<=6;n++){const op=node('option','',n?String(n):'—');op.value=n?String(n):'';select.append(op)}
+      select.value=photoAnswers[letter]||'';
+      if(photoChecked)select.classList.add(Number(select.value)===key?'good':'bad');
+      select.onchange=()=>{photoAnswers[letter]=select.value;photoChecked=false;select.classList.remove('good','bad')};
+      head.append(select);cell.append(head,img);photos.append(cell)
+    }
+    const pstatus=status();
+    if(photoChecked)pstatus.textContent=photoReview.filter(([l,,k])=>Number(photoAnswers[l])===k).length+' / 6 correct';
+    left.append(audio,photos,strip(button('Check photos',()=>{photoChecked=true;render()},'primary'),button('Again',()=>{for(const k in photoAnswers)delete photoAnswers[k];photoChecked=false;render()})),pstatus);
+    const right=panel('2.14 · Listen and complete the missing words','peach');
+    const player=node('audio');player.controls=true;player.preload='none';
+    if(dictUrl)player.src=dictUrl;
+    const pick=node('input');pick.type='file';pick.accept='audio/*';pick.setAttribute('aria-label','Choose track 2.14');
+    const picker=add(node('details','hint'),node('summary','','Use the complete track 2.14 (MP3)'),pick);
+    pick.onchange=()=>{if(!pick.files[0])return;if(dictUrl)URL.revokeObjectURL(dictUrl);dictUrl=URL.createObjectURL(pick.files[0]);player.src=dictUrl;player.play().catch(()=>{})};
+    const items=node('div','anya-dict');
+    let allKeys=[];
+    const fields=[];
+    dictation.forEach(([sentence],i)=>{
+      const row=node('div','anya-dict-row');
+      const play=button('▶',()=>{audio.pause();player.pause();stopAudio();if(dictPlayer)dictPlayer.pause();dictPlayer=new Audio('media/2b-213-'+(i+1)+'.mp3');playing=dictPlayer;dictPlayer.play().catch(()=>{})});
+      play.setAttribute('aria-label','Listen to sentence '+(i+1));
+      const words=node('div','anya-sentence');words.append(node('b','',String(i+1)+'. '));
+      let last=0;
+      for(const match of sentence.matchAll(/\{([^}]+)\}/g)){
+        words.append(document.createTextNode(sentence.slice(last,match.index)));
+        const k=allKeys.length,key=match[1];allKeys.push(key);
+        const field=node('input');field.type='text';field.autocomplete='off';field.value=dictResponses[k]||'';field.setAttribute('aria-label','Sentence '+(i+1)+', missing word '+(k+1));
+        if(dictChecked)field.classList.add(normalise(field.value)===normalise(key)?'good':'bad');
+        field.oninput=()=>{dictResponses[k]=field.value;dictChecked=false;field.classList.remove('good','bad')};
+        fields.push(field);words.append(field);last=match.index+match[0].length
+      }
+      words.append(document.createTextNode(sentence.slice(last)));row.append(play,words);items.append(row)
+    });
+    const feedback=status();
+    if(dictChecked)feedback.textContent=allKeys.filter((k,i)=>normalise(dictResponses[i])===normalise(k)).length+' / '+allKeys.length+' correct';
+    const playAll=button('Play all six sentences',()=>{
+      audio.pause();player.pause();stopAudio();if(dictPlayer)dictPlayer.pause();
+      let n=1;
+      const go=()=>{if(n>6||!player.isConnected)return;dictPlayer=new Audio('media/2b-213-'+n+'.mp3');playing=dictPlayer;dictPlayer.onended=()=>{n++;go()};dictPlayer.play().catch(()=>{feedback.textContent='Audio could not play.'})};go()
+    },'primary');
+    player.addEventListener('play',()=>{audio.pause();stopAudio()});
+    audio.addEventListener('play',()=>{player.pause();stopAudio()});
+    right.append(strip(playAll,button('Stop',()=>{stopAudio();player.pause();audio.pause()})),picker,player,items,strip(button('Check words',()=>{dictChecked=true;render()},'primary'),button('Show answers',()=>{allKeys.forEach((v,i)=>dictResponses[i]=v);dictChecked=true;render()}),button('Again',()=>{for(const k in dictResponses)delete dictResponses[k];dictChecked=false;render()})),feedback);
+    return grid(left,right,'wide-left anya-review')
+  }
+  /* A fresh retelling task: travel problem × unexpected resolution, not the parcel story. */
+  const newStory='Last Saturday, Emma was travelling to Edinburgh for a friend’s wedding. At the station, she bought a coffee and sat down to check her ticket. When her train arrived, she picked up a small black suitcase and got on. An hour later, she opened it to look for her jacket. Suddenly, she saw a pair of hiking boots and a large map. She realised that the suitcase wasn’t hers! She called the station because her own bag was missing. A man had taken it by mistake. Fortunately, he was travelling to Edinburgh too, so they met at the next station and exchanged their bags. Emma finally arrived at the wedding just in time.';
+  const newEvents=['Emma was travelling to a wedding.','She bought a coffee and checked her ticket.','She picked up the wrong suitcase.','She found hiking boots and a map.','She called the station.','They exchanged bags and she reached the wedding.'];
+  const mixedNew=[3,0,5,2,4,1], chosenNew=[];
+  let newChecked=false;
+  function freshRetell(){
+    const left=add(panel('The wrong suitcase · a new story','tint reading'),text('Read once. What was Emma’s problem, and how did she solve it?'),text(newStory,'retell-text'));
+    const right=panel('Reconstruct and retell','peach');
+    const list=node('div','new-event-list');
+    for(const i of mixedNew){
+      const n=chosenNew.indexOf(i);
+      const b=button((n<0?'—':String(n+1))+'. '+newEvents[i],()=>{const p=chosenNew.indexOf(i);if(p<0)chosenNew.push(i);else chosenNew.splice(p,1);newChecked=false;render()});
+      b.setAttribute('aria-pressed',String(n>=0));if(newChecked)b.classList.add(n===i?'good':'bad');list.append(b)
+    }
+    const feedback=status(newChecked?chosenNew.filter((v,i)=>v===i).length+' / 6 correct':'');
+    const prompt=detail('Useful links','First · when · an hour later · suddenly · because · so · finally');
+    right.append(list,strip(button('Check',()=>{newChecked=true;render()},'primary'),button('Again',()=>{chosenNew.length=0;newChecked=false;render()})),feedback,prompt,
+    text('Retell in 60 seconds. Use at least one Past continuous verb and four connectors. Then invent a different ending.','small'),timer('speaking','60-second retell'));
+    return grid(left,right,'wide-left fresh-retell')
+  }
+
   const storyLines = [
     'Hannah asks the DJ to change the music.',
     'Jamie plays a song by Pink for Hannah.',
@@ -954,11 +1064,11 @@ const ASSETS = {"photo":"data:image/webp;base64,UklGRh7RAwBXRUJQVlA4IBLRAwAQsw6d
     }, 'primary rc-check');
     sequence.append(chosen, options, strip(undo, reset, check), result);
     const predict = add(panel('One dark October evening · p. 20', 'tint rc-story-predict'),
-      photo(10, 'A café on a rainy evening'),
-      text('Look at the title and photos in the book. What do you think might happen on the way to the café?'),
-      detail('Story outline', 'On her birthday, Hannah asks the DJ at a club to change the music. Jamie plays a song by Pink because Hannah is wearing a pink dress. He asks to see her again, and they soon meet every day in a coffee bar. One evening in October, Hannah is running late. It is raining, and she is driving fast when a man in a dark coat runs across the road. Hannah brakes.'),
-      bookAudio('2-14'),
-      text('Student’s Book 1b–c: fill the gaps on p. 20 and answer the questions on p. 21.', 'small'));
+      text('Look at the photos on Student’s Book p. 20: Hannah at the club, Hannah and Jamie at the café, and the car on a rainy evening.'),
+      text('What do you think happens next? Read the story in the book and check your prediction.'),
+      detail('Story summary (after reading)', 'On her birthday, Hannah asks the DJ at a club to change the music. Jamie plays a song by Pink because Hannah is wearing a pink dress. He asks to see her again, and they soon meet every day in a coffee bar. One evening in October, Hannah is running late. It is raining, and she is driving fast when a man in a dark coat runs across the road. Hannah brakes.'),
+      text('Student’s Book 1b–c: fill the gaps on p. 20 and answer the questions on p. 21.', 'small'),
+      detail('Check understanding', 'Why did Hannah ask for a different song? How did Jamie know she liked Pink? Where did they usually meet? Why was Hannah in a hurry that evening? What happened in the road?'));
     return grid(predict, sequence, 'wide-right');
   }
 
@@ -1067,6 +1177,7 @@ const ASSETS = {"photo":"data:image/webp;base64,UklGRh7RAwBXRUJQVlA4IBLRAwAQsw6d
     const task = add(panel('Predict, then watch', 'peach'),
       text('Who is the man in the road? What do you think happens next? Pick A or B to watch, then compare it with your prediction.'),
       detail('Watch again', 'Listen for what happened on the road and what Hannah learned afterwards.'));
+    if(!endingUrl)playOnline(ending);
     return grid(source, task, 'wide-left');
   }
 
@@ -1095,14 +1206,13 @@ const ASSETS = {"photo":"data:image/webp;base64,UklGRh7RAwBXRUJQVlA4IBLRAwAQsw6d
   }
 
   stages.splice(0, stages.length,
+    ['2B Review', 'Anya’s photos · Listening + dictation', 'Number the photos, then listen to track 2.14 and complete the sentences.', 8],
     ['Story', 'One dark October evening', 'Read Hannah and Jamie’s story and put the events in order.', 8],
     ['Grammar', 'Connect the events', 'Show when things happened, what caused them and what happened as a result.', 8],
     ['Stress & phrases', 'Language from the story', 'Listen for word stress and recall the phrases from 2C.', 8],
     ['Video · A/B', 'Two possible endings', 'Predict how the story ends. Then watch the ending you chose.', 6],
     ['Discuss', 'Hannah and Jamie: what happened?', 'Use the questions for your ending to check and retell it.', 6],
-    ['Warm-up', 'Tell the story again', 'Retell your story from the last lesson.', 3],
-    ['Vocab', 'Bring back the phrases', 'Remember the action before you flip the card.', 5],
-    ['Book', 'Revise and Check 1 & 2', 'Open the Student’s Book at pages 22–23.', 12],
+    ['New story', 'Tell the story again · The wrong suitcase', 'Read a completely new story, number the events and retell it.', 7],
     ['Listening', 'Five street interviews', 'Watch and answer the five questions.', 10],
     ['Speaking', 'Tell it in your own words', 'Use connectors to make the sequence and reasons clear.', 5],
     ['Next · 3A', 'The waiting game', 'Start with airport vocabulary in the Student’s Book.', 10]
@@ -1127,7 +1237,7 @@ const ASSETS = {"photo":"data:image/webp;base64,UklGRh7RAwBXRUJQVlA4IBLRAwAQsw6d
     );
     return layout;
   };
-  renderers.splice(0, renderers.length, storyReading, storyGrammar, storyLanguage, storyVideo, storySpeaking, recap, vocabRenderer, book, listening, speakRevision, airport);
+  renderers.splice(0, renderers.length, anyaReview, storyReading, storyGrammar, storyLanguage, storyVideo, storySpeaking, freshRetell, listening, speakRevision, airport);
   const stageSelector = node('select');
   stageSelector.setAttribute('aria-label', 'Lesson stage');
   stages.forEach(([name], index) => {
@@ -1140,6 +1250,8 @@ const ASSETS = {"photo":"data:image/webp;base64,UklGRh7RAwBXRUJQVlA4IBLRAwAQsw6d
   window.addEventListener('pagehide', () => {
     if (clipUrl) URL.revokeObjectURL(clipUrl);
     if (endingUrl) URL.revokeObjectURL(endingUrl);
+    if (dictUrl) URL.revokeObjectURL(dictUrl);
+    if (dictPlayer) dictPlayer.pause();
     for (const track of bookTracks.values()) if (track.url) URL.revokeObjectURL(track.url);
   });
 })();
@@ -1148,7 +1260,7 @@ if (!document.body.classList.contains('revision-part')) {
   jumpToVideo.href = '?part=revision&v=20261206-2c#video';
   document.querySelector('.date').append(jumpToVideo);
 }
-if (location.hash === '#video' && document.body.classList.contains('revision-part')) state.current = 3;
+if (location.hash === '#video' && document.body.classList.contains('revision-part')) state.current = stages.findIndex(x=>x[0]==='Video · A/B');
 
 /* Compact classroom view, retaining all original tasks and media. */
 const isRevision=document.body.classList.contains('revision-part');
