@@ -137,6 +137,22 @@ body.revision-part .rc-story-predict{min-width:0}
 body.revision-part .rc-story-options{grid-template-columns:1fr}
 body.revision-part .rc-story-options button{font-size:17px}
 }
+</style><style id="maya-compact-fix">
+body.revision-part #stage .maya-drill .exercise{display:grid!important;grid-template-columns:1fr!important;gap:2px!important}
+body.revision-part #stage .maya-drill .fill{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(160px,.48fr)!important;gap:12px;padding:2px 0!important;min-height:0}
+body.revision-part #stage .maya-drill .fill input,body.revision-part #stage .maya-drill .fill select{min-height:28px;height:30px;padding:2px 7px}
+body.revision-part #stage .maya-drill .fill span{font-size:clamp(15px,1.3vw,20px)}
+body.revision-part #stage .rc-story-options{display:grid!important;grid-template-columns:1fr!important;gap:4px}
+body.revision-part #stage .rc-story-options button{text-align:left;padding:7px 10px}
+body.revision-part #stage .hannah-book-photos{display:flex;flex-wrap:nowrap;gap:8px;align-items:flex-start}
+body.revision-part #stage .hannah-book-photos:empty{display:none}
+body.revision-part #stage .hannah-book-photos img{flex:1;min-width:0;width:0;height:auto;max-height:34vh;object-fit:contain}
+body.revision-part #stage .anya-grid{display:flex;gap:6px;flex-wrap:nowrap}
+body.revision-part #stage .anya-cell{flex:1;min-width:0}
+body.revision-part #stage .anya-cell img{width:100%;height:auto;max-height:34vh;aspect-ratio:auto;object-fit:contain}
+body.revision-part #stage .rc-story-predict .hint{padding:4px 7px;margin:3px 0}
+body.revision-part #stage .maya-drill .strip{margin:4px 0}
+body.revision-part #stage .maya-drill .bank{margin:3px 0;padding:4px 7px}
 </style></head>
 <body><header><div class="brand">After Dark <span class="small">· English File 2C</span></div><div class="date">29 November 2026 · 60 min</div></header>
 <nav class="nav" aria-label="Lesson stages" id="nav"></nav>
@@ -1099,7 +1115,7 @@ function freshRetell(){
       button('Watch the two endings →',()=>change(stages.findIndex(x=>x[0]==='Video · A/B')),'primary'),
       detail('Story summary (after reading)', 'On her birthday, Hannah asks the DJ at a club to change the music. Jamie plays a song by Pink because Hannah is wearing a pink dress. He asks to see her again, and they soon meet every day in a coffee bar. One evening in October, Hannah is running late. It is raining, and she is driving fast when a man in a dark coat runs across the road. Hannah brakes.'),
   
-      detail('Check understanding', 'Why did Hannah ask for a different song? How did Jamie know she liked Pink? Where did they usually meet? Why was Hannah in a hurry that evening? What happened in the road?'));
+      add(panel('Check understanding'),list(['Why did Hannah ask for a different song?','How did Jamie know she liked Pink?','Where did they usually meet?','Why was Hannah in a hurry that evening?','What happened in the road?'])));
     return grid(predict, sequence, 'wide-right');
   }
 
