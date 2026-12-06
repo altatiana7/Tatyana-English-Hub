@@ -1231,7 +1231,7 @@ function storyLanguage(){
  }
  const clearOne=button('Clear gap',()=>{
   if(activeGap<0||!sheet.answers[activeGap])return;
-  snapshot();delete sheet.answers[activeGap];checked=false;info.textContent='';paint();
+  snapshot();delete sheet.answers[activeGap];activeGap=-1;activeWord='';checked=false;info.textContent='';paint();
  });
  const undo=button('Undo',()=>{
   if(!undoStack.length)return;sheet.answers=undoStack.pop();checked=false;activeGap=-1;activeWord='';info.textContent='';paint();
