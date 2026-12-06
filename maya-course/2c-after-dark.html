@@ -302,7 +302,7 @@ function timer(key,caption){
 }
 function change(index){
  if(index===state.current||index<0||index>=stages.length)return;
- stopClock();stopAudio();state.current=index;render();document.querySelector('#title').focus();
+ stopClock();stopAudio();stage.querySelectorAll('video,audio').forEach(media=>media.pause());state.current=index;render();document.querySelector('#title').focus();
 }
 function option(label,onClick,isActive=false){
  const el=button(label,onClick);
@@ -584,6 +584,8 @@ function homework(){
 const renderers=[warm,revise,flashcards,practice,grammarStage,readStage,speak,finalGame,homework];
 function render(){
  const index=state.current;
+ const stageSelector=document.querySelector('.rc-stage-select select');
+ if(stageSelector)stageSelector.value=String(index);
  const [name,title,goal,minutes]=stages[index];
  document.querySelector('#eyebrow').textContent=name;
  document.querySelector('#title').textContent=title;
@@ -612,15 +614,16 @@ const ASSETS = {"photo":"data:image/webp;base64,UklGRh7RAwBXRUJQVlA4IBLRAwAQsw6d
 (() => {
   if (new URLSearchParams(location.search).get('part') !== 'revision') return;
 
-  document.title = 'Revise and Check 1 & 2 · English File';
+  document.title = 'One dark October evening · English File 2C + Review';
   document.querySelector('.brand').replaceChildren(
-    document.createTextNode('Revise and Check '), node('span', 'small', '· English File 1 & 2')
+    document.createTextNode('One dark October evening '), node('span', 'small', '· English File 2C + Review')
   );
-  document.querySelector('.date').textContent = 'Student’s Book · pp. 22–24';
+  document.querySelector('.date').textContent = 'Student’s Book · pp. 20–24';
 
   document.body.classList.add('revision-part');
   const styles = node('style');
   styles.textContent = "body.revision-part {\n  --paper: #fbf6ef;\n  --white: #fffdfa;\n  --ink: #292b28;\n  --soft: #595a52;\n  --line: #e1d7ca;\n  --dark: #315445;\n  --mint: #e8f0e9;\n  --peach: #f7e6dc;\n  --gold: #f7efdc;\n  --shadow: 0 3px 12px #4935270a;\n  --rose: #813c35;\n  font-size: 17px;\n}\n.revision-part header, .revision-part main, .revision-part .nav {\n  max-width: 1200px;\n}\n.revision-part header {\n  padding-top: 8px;\n  padding-bottom: 6px;\n  border-bottom: 1px solid var(--line);\n}\n.revision-part .brand {\n  color: var(--dark);\n  font-size: 16px;\n}\n.revision-part .date {\n  font-size: 13px;\n}\n.revision-part .nav {\n  grid-template-columns: repeat(6,minmax(0,1fr));\n  padding-top: 8px;\n  padding-bottom: 8px;\n  gap: 7px;\n}\n.revision-part .nav button {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  padding: 5px 8px;\n  text-align: left;\n  min-height: 44px;\n  border-radius: 9px;\n  background: #f8ebdf;\n}\n.revision-part .nav button:nth-child(3n+2) { background: var(--mint); }\n.revision-part .nav button:nth-child(3n) { background: #f4e4e6; }\n.revision-part .nav button[aria-current=step] {\n  background: var(--dark);\n  border-color: var(--dark);\n  color: white;\n}\n.revision-part .nav b {\n  display: grid;\n  place-items: center;\n  flex: 0 0 24px;\n  height: 24px;\n  margin: 0;\n  border-radius: 6px;\n  background: #fffdfa;\n  color: var(--rose);\n  font-size: 13px;\n}\n.revision-part .stage-head {\n  align-items: flex-start;\n  margin-bottom: 10px;\n}\n.revision-part .stage-head .small {\n  margin-top: 2px;\n  padding: 4px 8px;\n  border: 1px solid var(--line);\n  border-radius: 6px;\n  background: var(--white);\n}\n.revision-part .stage-head .eyebrow { display: none; }\n.revision-part h1 { font-size: clamp(26px, 3vw, 36px); }\n.revision-part h2 { font-size: 19px; }\n.revision-part .panel {\n  padding: 12px;\n  border-radius: 12px;\n}\n.revision-part .panel ul {\n  margin: 7px 0 9px;\n  padding-inline-start: 23px;\n}\n.revision-part .panel li + li { margin-top: 4px; }\n.revision-part .rc-scene { padding: 6px; }\n.revision-part .rc-scene .photo { border-radius: 8px; }\n.revision-part .rc-photo {\n  display: block;\n  width: 100%;\n  height: 118px;\n  object-fit: cover;\n  border-radius: 8px;\n  margin-bottom: 10px;\n}\n.revision-part .card .photo {\n  width: min(100%, 340px);\n  max-height: 170px;\n}\n.revision-part .card-text { min-height: 74px; }\n.revision-part .card-text strong { font-size: clamp(23px, 3vw, 34px); }\n.revision-part .rc-source input { margin-top: 5px; font-size: 14px; }\n.revision-part .rc-source input::file-selector-button {\n  margin: 0 10px 0 0;\n  padding: 5px 9px;\n  border: 0;\n  border-radius: 5px;\n  background: var(--mint);\n  color: var(--dark);\n  font: inherit;\n  font-weight: 650;\n  cursor: pointer;\n}\n.revision-part .rc-question {\n  padding: 7px 8px;\n  border: 1px solid var(--line);\n  border-radius: 8px;\n  background: #faf6f0;\n}\n.revision-part .rc-question > p:first-child { margin: 0 0 6px; font-weight: 650; }\n.revision-part .rc-answers {\n  display: grid;\n  grid-template-columns: repeat(3,minmax(0,1fr));\n  gap: 5px;\n}\n.revision-part .rc-answers button {\n  font-size: .88em;\n  padding: 5px 7px;\n  overflow-wrap: anywhere;\n}\n.revision-part .rc-check {\n  background: #f5dfb3;\n  color: #4b3720;\n  border-color: #b68b53;\n}\n.revision-part .rc-check:hover:enabled { background: #eed29b; color: #4b3720; }\n.revision-part .rc-home {\n  display: inline-flex;\n  min-height: 44px;\n  align-items: center;\n  padding: 5px 0;\n  color: var(--dark);\n  font-size: .88em;\n  font-weight: 650;\n  text-underline-offset: 3px;\n}\n@media (max-height: 660px) and (min-width: 661px) {\n  .revision-part .stage-head { margin-bottom: 6px; }\n  .revision-part .card .photo { width: min(100%, 224px); max-height: 112px; }\n  .revision-part .panel { padding: 9px; }\n  .revision-part .rc-photo { height: 88px; }\n  .revision-part .stack { gap: 5px; }\n  .revision-part .footer { margin-top: 5px; }\n}\n@media (max-width: 660px) {\n  body.revision-part { font-size: 16px; }\n  .revision-part header { flex-wrap: wrap; column-gap: 8px; row-gap: 2px; }\n  .revision-part .nav { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 4px; }\n  .revision-part .nav button { padding: 4px 5px; gap: 4px; font-size: 12px; }\n  .revision-part .nav b { flex-basis: 21px; height: 21px; font-size: 12px; }\n  .revision-part .rc-scene .photo { max-height: 155px; }\n  .revision-part .rc-answers { grid-template-columns: repeat(2,minmax(0,1fr)); }\n  .revision-part .rc-answers button:last-child { grid-column: 1 / -1; }\n}";
+  styles.textContent += "\n.revision-part .nav { grid-template-columns: repeat(11,minmax(0,1fr)); gap: 5px; }\n.revision-part .nav button { padding: 5px; gap: 4px; font-size: 13px; overflow-wrap: anywhere; }\n.revision-part .nav b { flex-basis: 21px; height: 21px; }\n.revision-part .rc-story-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; margin: 0 0 8px; }\n.revision-part .rc-story-options button { font-size: .88em; text-align: left; }\n.revision-part .rc-order:empty, .revision-part .rc-story-options:empty, .revision-part [hidden] { display: none !important; }\n.revision-part .rc-order { margin: 5px 0 8px; padding-inline-start: 24px; }\n.revision-part .rc-ending-video { display: block; width: 100%; max-height: 225px; margin-bottom: 7px; }\n.revision-part .rc-source .strip { margin-top: 6px; }\n.revision-part .rc-stage-select { display: none; }\n.revision-part .rc-story-predict .photo { width: min(100%, 288px); max-height: 144px; }\n.revision-part .rc-book-audio input { margin-top: 5px; font-size: 14px; }\n.revision-part .rc-book-audio audio { display: block; width: 100%; margin-top: 5px; }\n.revision-part .rc-language-grid .fill { padding: 2px 0; }\n.revision-part .rc-language-grid .bank { margin: 4px 0 6px; padding: 5px 8px; }\n@media (max-width: 860px) {\n  .revision-part .nav { display: none; }\n  .revision-part .rc-stage-select { display: block; padding: 7px 15px; }\n  .revision-part .rc-stage-select select {\n    width: 100%; min-height: 44px; padding: 5px 10px;\n    color: var(--dark); border: 1px solid var(--line); background: var(--mint);\n    border-radius: 8px; font: inherit; font-weight: 650;\n  }\n}\n@media (max-height: 660px) and (min-width: 661px) {\n  .revision-part .rc-ending-video { max-height: 172px; }\n  .revision-part .rc-story-predict .photo { width: min(100%, 208px); max-height: 104px; }\n  .revision-part .rc-story-options { grid-template-columns: repeat(3,minmax(0,1fr)); }\n  .revision-part .rc-story-predict .hint { padding: 5px 7px; }\n}\n";
   document.head.append(styles);
 
   const choices = [
@@ -798,12 +801,214 @@ const ASSETS = {"photo":"data:image/webp;base64,UklGRh7RAwBXRUJQVlA4IBLRAwAQsw6d
         picture('media/2a/t-boarding.webp', 'A traveller holding a boarding pass at an airport'),
         detail('Pick someone up', 'Go somewhere to collect someone.'),
         detail('Drop someone off', 'Take someone somewhere and leave them there.'),
-        chip('Home · Maya’s course', 'index.html?v=20261206b')),
+        chip('Home · Maya’s course', 'index.html?v=20261206c')),
       'wide-left'
     );
   }
 
+  const storyLines = [
+    'Hannah asks the DJ to change the music.',
+    'Jamie plays a song by Pink for Hannah.',
+    'Hannah and Jamie start meeting regularly.',
+    'After work, Hannah leaves to meet Jamie at the café.',
+    'A man runs across the road in front of her car.'
+  ];
+  const order = [];
+  let storyChecked = false;
+  const orderButtons = shuffled(storyLines.map((_, i) => i));
+  const links = [
+    ['She asked for a different song ___ she didn’t like the music.', 'because', 'This gives her reason.'],
+    ['___ the food wasn’t very good, they enjoyed the evening.', 'although', 'The second idea is a contrast.'],
+    ['The man was wearing a dark coat, ___ Hannah didn’t see him at first.', 'so', 'This tells us the result.'],
+    ['Hannah braked ___ the man ran into the road.', 'when', 'This links the two events in time.'],
+    ['Hannah left the club. ___, Jamie asked to see her again.', 'after that', 'This puts the second action after the first.'],
+    ['Hannah was driving along the high street. ___, a man ran across the road.', 'suddenly', 'The second event was unexpected.']
+  ];
+  const linkAnswers = makeSheet();
+  const storyPhrases = [
+    ['At the club, Jamie agreed to ___ a song for Hannah.', 'play', 'Play a song means put it on so people can hear it.'],
+    ['Jamie phoned to ___ Hannah to dinner.', 'invite', 'Invite someone to dinner is an offer to join you.'],
+    ['They went out for dinner and had a ___ time.', 'great', 'Have a great time means enjoy yourself.'],
+    ['They used to ___ in the same coffee bar after work.', 'meet', 'Meet in a coffee bar says where they got together.'],
+    ['Hannah didn’t want to be late, so she was in a ___.', 'hurry', 'Be in a hurry means need to do something quickly.'],
+    ['The man ran ___ the road in front of Hannah’s car.', 'across', 'Across means from one side to the other.']
+  ];
+  const phraseAnswers = makeSheet();
+  let endingUrl = '';
+  let endingPosition = 0;
+  let isEditedEnding = false;
+  let ending = 'A';
+  const bookTracks = new Map();
+
+  function bookAudio(track) {
+    if (bookTracks.has(track)) return bookTracks.get(track).control;
+    const player = node('audio');
+    player.controls = true;
+    player.hidden = true;
+    const picker = node('input');
+    picker.type = 'file';
+    picker.accept = 'audio/*';
+    picker.id = 'book-audio-' + track;
+    const label = node('label', 'small', 'Choose track ' + track.replace('-', '.') + ' from the English File audio folder');
+    label.htmlFor = picker.id;
+    const control = add(node('details','hint rc-book-audio'),
+      node('summary','','Audio ' + track.replace('-', '.')), label, picker, player);
+    const saved = {control,url:''};
+    picker.addEventListener('change', () => {
+      if (!picker.files[0]) return;
+      if (saved.url) URL.revokeObjectURL(saved.url);
+      saved.url = URL.createObjectURL(picker.files[0]);
+      player.src = saved.url;
+      player.hidden = false;
+    });
+    bookTracks.set(track,saved);
+    return control;
+  }
+
+  function storyReading() {
+    const sequence = panel('Put the events in order');
+    const chosen = node('ol', 'rc-order');
+    order.forEach(index => chosen.append(node('li', '', storyLines[index])));
+    const options = add(node('div', 'rc-story-options'), ...orderButtons.filter(i => !order.includes(i)).map(i =>
+      button(storyLines[i], () => { order.push(i); storyChecked = false; render(); })
+    ));
+    const result = status();
+    if (storyChecked) {
+      const firstWrong = order.findIndex((value, i) => value !== i);
+      result.textContent = firstWrong === -1 ? 'Correct. Where does the story stop?' : 'Look again at event ' + (firstWrong + 1) + '.';
+      result.classList.add(firstWrong === -1 ? 'good' : 'bad');
+    }
+    const undo = button('Undo last', () => { order.pop(); storyChecked = false; render(); });
+    undo.disabled = !order.length;
+    const reset = button('Clear order', () => { order.length = 0; storyChecked = false; render(); });
+    reset.disabled = !order.length;
+    const check = button('Check order', () => {
+      if (order.length < storyLines.length) {
+        result.textContent = 'Put all five events in order first.';
+        return;
+      }
+      storyChecked = true;
+      render();
+    }, 'primary rc-check');
+    sequence.append(chosen, options, strip(undo, reset, check), result);
+    const predict = add(panel('One dark October evening · p. 20', 'tint rc-story-predict'),
+      photo(10, 'A café on a rainy evening'),
+      text('Look at the title and photos in the book. What do you think might happen on the way to the café?'),
+      detail('Story outline', 'On her birthday, Hannah asks the DJ at a club to change the music. Jamie plays a song by Pink because Hannah is wearing a pink dress. He asks to see her again, and they soon meet every day in a coffee bar. One evening in October, Hannah is running late. It is raining, and she is driving fast when a man in a dark coat runs across the road. Hannah brakes.'),
+      bookAudio('2-14'),
+      text('Student’s Book 1b–c: fill the gaps on p. 20 and answer the questions on p. 21.', 'small'));
+    return grid(predict, sequence, 'wide-right');
+  }
+
+  function storyGrammar() {
+    const reference = add(panel('Time sequencers and connectors', 'tint'),
+      detail('Sequence the story', 'Use after that, later and the next day to move the story forward. Use suddenly to introduce an unexpected event.'),
+      detail('Give a reason or a result', 'Because introduces the reason. So introduces the result.'),
+      detail('Link contrasting ideas', 'Use although or but to contrast two ideas.'),
+      text('Student’s Book p. 21, 1d–f. Grammar Bank p. 136–137.', 'small'));
+    return grid(reference, fillPanel('Complete the story links', links, linkAnswers,
+      {bankWords:['after that','although','because','so','suddenly','when'],batch:3}), 'wide-right rc-language-grid');
+  }
+
+  function storyLanguage() {
+    const language = add(panel('Word stress · p. 21, 2a–c', 'tint'),
+      text('Say the words aloud. Which syllable is stressed?'),
+      text('after · because · birthday · evening · invite · quickly', 'my-note'),
+      detail('Check word stress', 'AFter · beCAUSE · BIRTHday · EVEning · inVITE · QUICKly'),
+      bookAudio('2-18'),
+      text('Say one sentence using at least two words.', 'small'));
+    return grid(language, fillPanel('Verb phrases · p. 21, 3a–b', storyPhrases, phraseAnswers,
+      {bankWords:['across','great','hurry','invite','meet','play'],batch:3}), 'wide-right rc-language-grid');
+  }
+
+  function storyVideo() {
+    const player = node('video', 'rc-ending-video');
+    player.controls = true;
+    player.preload = 'metadata';
+    player.addEventListener('loadedmetadata', () => {
+      player.currentTime = Math.min(endingPosition, player.duration);
+    });
+    player.addEventListener('timeupdate', () => { endingPosition = player.currentTime; });
+    const picker = node('input');
+    picker.type = 'file';
+    picker.accept = 'video/mp4,video/webm';
+    picker.id = 'ending-video';
+    const label = node('label', 'small', 'Choose the edit or one of the original endings');
+    label.htmlFor = picker.id;
+    const jump = strip(...['A','B'].map((letter,i) =>
+      button('Play ending ' + letter, async () => {
+        ending = letter;
+        player.currentTime = i === 0 ? 1.4 : 56.4;
+        try { await player.play(); } catch { player.focus(); }
+      })
+    ));
+    function showFile() {
+      player.hidden = !endingUrl;
+      jump.hidden = !isEditedEnding;
+      if (endingUrl) player.src = endingUrl;
+    }
+    picker.addEventListener('change', () => {
+      const file = picker.files[0];
+      if (!file) return;
+      if (endingUrl) URL.revokeObjectURL(endingUrl);
+      endingPosition = 0;
+      endingUrl = URL.createObjectURL(file);
+      isEditedEnding = file.name.startsWith('Hannah and Jamie - Two Endings');
+      if (file.name.includes('2c_4_listening_a')) ending = 'A';
+      if (file.name.includes('2c_4_listening_b')) ending = 'B';
+      showFile();
+    });
+    showFile();
+    const source = add(panel('Hannah and Jamie · p. 21, 4a–b', 'tint rc-source'),
+      player, label, picker, jump,
+      detail('Video files', 'Classroom edit: Hannah and Jamie - Two Endings - Bright.mp4. Oxford originals: ef5e_preint_2c_4_listening_a.mp4 and ef5e_preint_2c_4_listening_b.mp4.'));
+    const task = add(panel('Choose an ending', 'peach'),
+      promptsRow(),
+      text('Before watching, predict who the man is and what happens next. After watching, compare the ending with your prediction.'),
+      detail('Watch again', 'Listen for what happened on the road and what Hannah learned afterwards.'));
+    return grid(source, task, 'wide-left');
+    function promptsRow(){
+      const group = node('div', 'strip');
+      for(const letter of ['A','B']){
+        group.append(option('Ending ' + letter, () => {
+          ending = letter;
+          [...group.children].forEach((el,i) => el.setAttribute('aria-pressed',String('AB'[i]===ending)));
+        }, ending===letter));
+      }
+      return group;
+    }
+  }
+
+  function storySpeaking() {
+    const panelForEnding = (title, items) => add(panel(title, 'tint'), list(items));
+    const a = panelForEnding('Ending A · Communication p. 105', [
+      'Who crossed the road and why was he in a hurry?',
+      'Where did they go next? What did they order?',
+      'What had Jamie bought, and why was the date important?'
+    ]);
+    const b = panelForEnding('Ending B · Communication p. 106', [
+      'What happened on the road and what did Hannah do next?',
+      'Who came to see Hannah and what news did she bring?',
+      'What details about the car did the visitor ask about?'
+    ]);
+    const focus = node('div', 'stack');
+    const controls = strip(...['A','B'].map(letter => option('Ending ' + letter, () => {
+      ending = letter;
+      render();
+    }, ending===letter)));
+    focus.append(controls, ending==='A'?a:b);
+    const retell = add(panel('Tell the ending', 'peach'),
+      text('Retell what happened in order. Include one reason and one unexpected detail.'),
+      detail('Connectors', 'First · Suddenly · After that · Because · Although · Finally'));
+    return grid(focus, retell, 'wide-left');
+  }
+
   stages.splice(0, stages.length,
+    ['Story', 'One dark October evening', 'Read Hannah and Jamie’s story and put the events in order.', 8],
+    ['Grammar', 'Connect the events', 'Show when things happened, what caused them and what happened as a result.', 8],
+    ['Word stress & phrases', 'Language from the story', 'Listen for word stress and recall the phrases from 2C.', 8],
+    ['Video · A/B', 'Two possible endings', 'Predict how the story ends. Then watch the ending you chose.', 6],
+    ['Discussion', 'Hannah and Jamie: what happened?', 'Use the questions for your ending to check and retell it.', 6],
     ['Warm-up', 'Tell the story again', 'Retell your story from the last lesson.', 3],
     ['Vocabulary', 'Bring back the phrases', 'Remember the action before you flip the card.', 5],
     ['Book practice', 'Revise and Check 1 & 2', 'Open the Student’s Book at pages 22–23.', 12],
@@ -831,8 +1036,21 @@ const ASSETS = {"photo":"data:image/webp;base64,UklGRh7RAwBXRUJQVlA4IBLRAwAQsw6d
     );
     return layout;
   };
-  renderers.splice(0, renderers.length, recap, vocabRenderer, book, listening, speakRevision, airport);
-  window.addEventListener('pagehide', () => { if (clipUrl) URL.revokeObjectURL(clipUrl); });
+  renderers.splice(0, renderers.length, storyReading, storyGrammar, storyLanguage, storyVideo, storySpeaking, recap, vocabRenderer, book, listening, speakRevision, airport);
+  const stageSelector = node('select');
+  stageSelector.setAttribute('aria-label', 'Lesson stage');
+  stages.forEach(([name], index) => {
+    const item = node('option', '', (index + 1) + '. ' + name);
+    item.value = String(index);
+    stageSelector.append(item);
+  });
+  stageSelector.addEventListener('change', () => change(Number(stageSelector.value)));
+  nav.before(add(node('div', 'rc-stage-select'), stageSelector));
+  window.addEventListener('pagehide', () => {
+    if (clipUrl) URL.revokeObjectURL(clipUrl);
+    if (endingUrl) URL.revokeObjectURL(endingUrl);
+    for (const track of bookTracks.values()) if (track.url) URL.revokeObjectURL(track.url);
+  });
 })();
 startLesson();
 </script>
