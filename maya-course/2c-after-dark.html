@@ -7,7 +7,7 @@ main{max-width:1280px;margin:auto;padding:0 24px 12px;min-width:0}.stage-head{di
 .status{min-height:1.35em;margin:5px 0 0;color:var(--soft);font-size:.88em}.status.good{color:var(--good)}.status.bad{color:var(--bad)}.label{font-weight:700}.exercise{display:grid;gap:7px}.fill{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,.42fr);gap:10px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)}.fill small{display:block}.bank{border-radius:9px;background:var(--gold);padding:7px 9px;margin:5px 0 9px;font-size:.9em}.switches{margin-bottom:8px}.number{min-width:44px}.m-pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}.m-pair button{text-align:left;min-height:46px;font-size:15px}.reading p{font-size:.95em;line-height:1.4;padding:0 0 7px;margin:0 0 7px;border-bottom:1px solid var(--line)}.choices button{width:100%;text-align:left}.timer{font:750 1.22rem/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;padding:5px;min-width:60px}.question{font-weight:650;margin:8px 0}.warm-question{font:700 1.4em/1.15 Georgia,serif;margin:8px 0}.steps{padding-left:24px;margin:5px 0 9px}.steps li{margin-bottom:5px}.my-note{padding:9px;background:var(--mint);border-radius:9px}.clue{min-height:2.7em}.divider{border-top:1px solid var(--line);margin:8px 0}.hint{background:#f5efdf;padding:8px;border-radius:9px}.hint summary{cursor:pointer;font-weight:650}.hint p{margin-top:5px}.muted{color:var(--soft)}.record{word-break:break-word}.left-only{max-width:850px}.timer.expired{color:var(--bad)}
 @media(max-width:980px){.nav{grid-template-columns:repeat(5,minmax(0,1fr))}header,.nav,main{padding-left:15px;padding-right:15px}.grid{gap:8px}.panel{padding:11px}}
 @media(max-width:660px){body{font-size:16px}.nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding-bottom:8px}.nav button{font-size:13px}.grid,.duo,.grid.wide-left,.grid.wide-right{grid-template-columns:minmax(0,1fr)}.stage-head{margin-bottom:8px}.fill{grid-template-columns:1fr}.fill input{max-width:none}.m-pair button{font-size:14px}.date{font-size:12px}.stage-head .small{font-size:12px}h1{font-size:30px}}
-</style></head>
+</style><style>.rc-source [hidden]{display:none!important}.rc-ending-embed{width:100%;margin:7px auto;max-width:460px;aspect-ratio:16/9;background:#151515;border-radius:8px;overflow:hidden}.rc-ending-embed iframe{display:block;width:100%;height:100%;border:0}.rc-ending-link{display:block;width:max-content;max-width:100%;margin:3px 0;color:var(--dark);text-decoration:underline}.rc-ending-source{margin:4px 0}.rc-source details label{display:block;margin-top:5px}@media (max-height:700px) and (min-width:800px){.rc-ending-embed{max-width:350px}}</style></head>
 <body><header><div class="brand">After Dark <span class="small">· English File 2C</span></div><div class="date">29 November 2026 · 60 min</div></header>
 <nav class="nav" aria-label="Lesson stages" id="nav"></nav>
 <main id="main"><div class="stage-head"><div><p class="eyebrow" id="eyebrow"></p><h1 id="title" tabindex="-1"></h1><p id="goal"></p></div><p class="small" id="time"></p></div><div id="stage"></div><div class="footer"><button type="button" id="previous">← Previous</button><div class="small" id="position"></div><button type="button" id="next" class="primary">Next →</button></div></main>
@@ -922,30 +922,71 @@ const ASSETS = {"photo":"data:image/webp;base64,UklGRh7RAwBXRUJQVlA4IBLRAwAQsw6d
   }
 
   function storyVideo() {
+    const ids = {A:'EPgYdtrJj_E', B:'zcBK7qfMTFI'};
     const player = node('video', 'rc-ending-video');
     player.controls = true;
+    player.playsInline = true;
     player.preload = 'metadata';
     player.addEventListener('loadedmetadata', () => {
       player.currentTime = Math.min(endingPosition, player.duration);
     });
     player.addEventListener('timeupdate', () => { endingPosition = player.currentTime; });
+    const mount = node('div', 'rc-ending-embed');
+    mount.hidden = true;
+    const external = node('a', 'small rc-ending-link', 'Open this ending on YouTube');
+    external.target = '_blank';
+    external.rel = 'noopener noreferrer';
+    external.hidden = true;
+    const sourceNote = text('Both online videos are from the fourth edition.', 'small rc-ending-source');
     const picker = node('input');
     picker.type = 'file';
     picker.accept = 'video/mp4,video/webm';
     picker.id = 'ending-video';
     const label = node('label', 'small', 'Choose the edit or one of the original endings');
     label.htmlFor = picker.id;
-    const jump = strip(...['A','B'].map((letter,i) =>
-      button('Play ending ' + letter, async () => {
+    let activeOnline = '';
+    const online = {};
+    for (const letter of ['A','B']) online[letter] = option('Watch ending ' + letter, () => playOnline(letter), false);
+    const localButton = option('Use loaded MP4', () => showLocal(), false);
+    const localJump = strip(...['A','B'].map((letter,i) =>
+      button('Play MP4 ending ' + letter, async () => {
         ending = letter;
         player.currentTime = i === 0 ? 1.4 : 56.4;
         try { await player.play(); } catch { player.focus(); }
       })
     ));
-    function showFile() {
-      player.hidden = !endingUrl;
-      jump.hidden = !isEditedEnding;
-      if (endingUrl) player.src = endingUrl;
+    const local = detail('Use your own MP4', 'Choose a single ending or the two-ending classroom edit.');
+    local.append(label, picker);
+    function paint() {
+      for (const letter of ['A','B']) online[letter].setAttribute('aria-pressed',String(activeOnline===letter));
+      mount.hidden = !activeOnline;
+      external.hidden = !activeOnline;
+      player.hidden = !endingUrl || !!activeOnline;
+      localJump.hidden = !endingUrl || !isEditedEnding || !!activeOnline;
+      localButton.hidden = !endingUrl;
+      localButton.setAttribute('aria-pressed',String(!!endingUrl && !activeOnline));
+    }
+    function playOnline(letter) {
+      ending = letter;
+      if (activeOnline !== letter) {
+        player.pause();
+        activeOnline = letter;
+        const frame = node('iframe');
+        frame.title = 'Hannah and Jamie: ending ' + letter;
+        frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+        frame.allowFullscreen = true;
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        frame.src = 'https://www.youtube-nocookie.com/embed/' + ids[letter] + '?playsinline=1&rel=0';
+        mount.replaceChildren(frame);
+        external.href = 'https://www.youtube.com/watch?v=' + ids[letter];
+      }
+      paint();
+    }
+    function showLocal() {
+      activeOnline = '';
+      mount.replaceChildren();
+      if (endingUrl && player.getAttribute('src') !== endingUrl) player.src = endingUrl;
+      paint();
     }
     picker.addEventListener('change', () => {
       const file = picker.files[0];
@@ -956,27 +997,15 @@ const ASSETS = {"photo":"data:image/webp;base64,UklGRh7RAwBXRUJQVlA4IBLRAwAQsw6d
       isEditedEnding = file.name.startsWith('Hannah and Jamie - Two Endings');
       if (file.name.includes('2c_4_listening_a')) ending = 'A';
       if (file.name.includes('2c_4_listening_b')) ending = 'B';
-      showFile();
+      showLocal();
     });
-    showFile();
+    showLocal();
     const source = add(panel('Hannah and Jamie · p. 21, 4a–b', 'tint rc-source'),
-      player, label, picker, jump,
-      detail('Video files', 'Classroom edit: Hannah and Jamie - Two Endings - Bright.mp4. Oxford originals: ef5e_preint_2c_4_listening_a.mp4 and ef5e_preint_2c_4_listening_b.mp4.'));
-    const task = add(panel('Choose an ending', 'peach'),
-      promptsRow(),
-      text('Before watching, predict who the man is and what happens next. After watching, compare the ending with your prediction.'),
+      strip(online.A, online.B, localButton), mount, player, localJump, external, sourceNote, local);
+    const task = add(panel('Predict, then watch', 'peach'),
+      text('Who is the man in the road? What do you think happens next? Pick A or B to watch, then compare it with your prediction.'),
       detail('Watch again', 'Listen for what happened on the road and what Hannah learned afterwards.'));
     return grid(source, task, 'wide-left');
-    function promptsRow(){
-      const group = node('div', 'strip');
-      for(const letter of ['A','B']){
-        group.append(option('Ending ' + letter, () => {
-          ending = letter;
-          [...group.children].forEach((el,i) => el.setAttribute('aria-pressed',String('AB'[i]===ending)));
-        }, ending===letter));
-      }
-      return group;
-    }
   }
 
   function storySpeaking() {
@@ -1052,6 +1081,7 @@ const ASSETS = {"photo":"data:image/webp;base64,UklGRh7RAwBXRUJQVlA4IBLRAwAQsw6d
     for (const track of bookTracks.values()) if (track.url) URL.revokeObjectURL(track.url);
   });
 })();
+if (location.hash === '#video') state.current = 3;
 startLesson();
 </script>
 </body></html>
