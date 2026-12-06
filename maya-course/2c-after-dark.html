@@ -203,6 +203,22 @@ body.revision-part #stage .maya-verbs-tap .strip button{min-height:28px;padding:
 body.revision-part #stage .maya-tap-count{margin-right:auto;white-space:nowrap}
 body.revision-part #stage .maya-verbs-tap .status:empty{display:none}
 @media(max-width:720px){body.revision-part #stage .maya-tap-bank button{min-height:34px;padding:4px 9px}body.revision-part #stage .maya-tap-lines li{padding:3px 0}body.revision-part #stage .maya-tap-lines{padding-left:1.6em}}
+</style><style id="maya-complete-choice-v4">
+body.revision-part #stage .maya-complete-pick{padding:7px 10px}
+body.revision-part #stage .maya-complete-lines{margin:0;padding:0;list-style:none;counter-reset:mc}
+body.revision-part #stage .maya-complete-lines li{counter-increment:mc;display:grid;grid-template-columns:1.55em minmax(0,1fr) clamp(350px,37vw,700px);align-items:center;gap:6px;min-height:33px;padding:2px 0;border-bottom:1px solid var(--line);margin:0}
+body.revision-part #stage .maya-complete-lines li::before{content:counter(mc) ".";color:#536657;font-weight:800;font-size:.81em;text-align:right}
+body.revision-part #stage .maya-complete-sentence{min-width:0;font-size:clamp(14px,1.3vw,19px);line-height:1.2}
+body.revision-part #stage .maya-complete-gap{color:#29513b}
+body.revision-part #stage .maya-complete-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+body.revision-part #stage .maya-complete-options button{min-height:28px;padding:3px 6px;font-size:clamp(13px,1.18vw,17px);line-height:1.15;text-align:left;background:#f2f6ef;border-color:#aec1b3}
+body.revision-part #stage .maya-complete-options button[aria-pressed=true]:not(.good):not(.bad){background:#315445;border-color:#315445;color:#fff}
+body.revision-part #stage .maya-complete-options button.good{background:#dcefe1;color:#19422b;border-color:#50956b}
+body.revision-part #stage .maya-complete-options button.bad{background:#fbe2dc;color:#722b20;border-color:#b77164}
+body.revision-part #stage .maya-complete-pick .strip{gap:4px;margin:6px 0 0}
+body.revision-part #stage .maya-complete-count{margin-right:auto;white-space:nowrap}
+body.revision-part #stage .maya-complete-pick .status:empty{display:none}
+@media(max-width:720px){body.revision-part #stage .maya-complete-lines li{grid-template-columns:1.1em minmax(0,1fr);align-items:start;gap:3px 6px;padding:4px 0}body.revision-part #stage .maya-complete-options{grid-column:2}body.revision-part #stage .maya-complete-options button{min-height:32px;padding:3px 5px}}
 </style></head>
 <body><header><div class="brand">After Dark <span class="small">· English File 2C</span></div><div class="date">29 November 2026 · 60 min</div></header>
 <nav class="nav" aria-label="Lesson stages" id="nav"></nav>
@@ -1265,7 +1281,56 @@ function storyLanguage(){
  panelEl.addEventListener('keydown',e=>{if(e.key==='Escape'){activeGap=-1;activeWord='';paint();}});
  paint();return panelEl;
 }
-function storyComplete(){return drillPanel('2 · Complete the sentences',collBank.map(x=>[x[1],x[0]]),1,shuffled(collBank.map(x=>x[0])))}
+function storyComplete(){
+ const rows=[
+  ['Hannah didn’t like the music. She asked the DJ to ___.','play a different song','give her directions'],
+  ['“Come out for a meal with me at eight tonight.” Jamie wanted to ___.','invite her to dinner','ask for her phone number'],
+  ['“Call me later. Here’s my number.” Hannah decided to ___.','give him her phone number','ask for his phone number'],
+  ['They loved the evening and didn’t want it to end. They ___.','had a wonderful time','were in a hurry'],
+  ['“I’ll get us a table and order two coffees.” They agreed to ___.','meet in a coffee bar','meet at a bus stop'],
+  ['She had only two minutes to get there. She was ___.','in a hurry','in no hurry'],
+  ['A man ran from one side of the street to the other. He ___.','ran across the road','ran along the road'],
+  ['Their friendship turned into a romance. They began to ___.','fall in love','lose touch'],
+  ['The front door was locked, so he ___ until she came.','waited at the door','walked inside'],
+  ['Her shift ends at five. She usually ___ then.','finishes work','starts work']
+ ];
+ const sheet=labSheets[1],root=panel('Pick the phrase that fits','maya-complete-pick'),list=node('ol','maya-complete-lines');
+ const info=status();info.setAttribute('role','status');
+ const counter=node('span','small maya-complete-count');
+ const blank=[];const buttons=[];
+ let checked=false;
+ rows.forEach(([sentence,key,other],i)=>{
+  const row=node('li'),prompt=node('span','maya-complete-sentence');
+  const [before,after]=sentence.split('___'),gap=node('strong','maya-complete-gap','___');
+  blank.push(gap);prompt.append(document.createTextNode(before),gap,document.createTextNode(after));row.append(prompt);
+  const group=node('div','maya-complete-options');group.setAttribute('role','group');group.setAttribute('aria-label','Sentence '+(i+1));
+  const order=[0,1,1,0,1,0,0,1,0,1][i]?[other,key]:[key,other];
+  buttons.push(order.map(value=>{
+   const b=button(value,()=>{sheet.answers[i]=value;checked=false;info.textContent='';paint()});
+   group.append(b);return [b,value];
+  }));
+  row.append(group);list.append(row);
+ });
+ function paint(){
+  let filled=0;rows.forEach(([,key],i)=>{
+   const a=sheet.answers[i]||'';if(a)filled++;
+   blank[i].textContent=a||'___';
+   buttons[i].forEach(([b,v])=>{
+    b.setAttribute('aria-pressed',String(a===v));
+    b.classList.toggle('good',checked&&a===v&&v===key);
+    b.classList.toggle('bad',checked&&a===v&&v!==key);
+   });
+  });
+  counter.textContent=filled+' / 10 answered';reset.disabled=!filled;
+ }
+ const check=button('Check',()=>{
+  checked=true;const filled=rows.filter((_,i)=>sheet.answers[i]).length;
+  const n=rows.filter(([,a],i)=>sheet.answers[i]===a).length;
+  info.textContent=n+' / 10 correct'+(filled<10?' · '+(10-filled)+' to go':'');paint();
+ },'primary');
+ const reset=button('Reset',()=>{sheet.answers={};checked=false;info.textContent='';paint()});
+ root.append(list,strip(counter,reset,check),info);paint();return root;
+}
 function storyListening(){return drillPanel('3 · Replace the phrase in brackets',collBank.map(x=>[x[2],x[0]]),2,[],false,shuffled(collBank.map(x=>x[0])))}
 function storyDictation(){return drillPanel('4 · Listen and finish',collBank.map(x=>[x[3],x[4]]),3,[],true)}
 
@@ -1304,7 +1369,7 @@ function storyVideo(){
     ['Story', 'One dark October evening', 'Read Hannah and Jamie’s story and put the events in order.', 8],
     ['Grammar', 'Connect the events', 'Show when things happened, what caused them and what happened as a result.', 8],
     ['Collocations', 'Verb phrases · practice', '', 8],
-    ['Complete', 'Complete the sentences', '', 5],
+    ['Complete', 'Choose what fits', '', 5],
     ['Paraphrase', 'Replace the definition', '', 5],
     ['Listening + phrases', 'Listen and finish', '', 8],
     ['Video · A/B', 'Two possible endings', 'Predict how the story ends. Then watch the ending you chose.', 6],
@@ -1401,6 +1466,10 @@ stage.addEventListener('load',fitLesson,true);
 if (location.hash === '#verbs' && document.body.classList.contains('revision-part')) {
  const verbStage=stages.findIndex(x=>x[0]==='Collocations');
  if(verbStage>=0)state.current=verbStage;
+}
+if (location.hash === '#complete' && document.body.classList.contains('revision-part')) {
+ const completeStage=stages.findIndex(x=>x[0]==='Complete');
+ if(completeStage>=0)state.current=completeStage;
 }
 startLesson();
 </script>
