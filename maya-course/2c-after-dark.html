@@ -185,6 +185,24 @@ body.revision-part #stage .maya-vstack .status{font-size:.82em;min-height:0;marg
 @media(min-width:800px) and (max-height:650px){body.revision-part #stage .hannah-book-photos img{height:min(24vh,calc((100vw - 58px)/5.9),158px)}}
 @media(max-width:720px){body.revision-part header .date{max-width:100%;flex-wrap:wrap;gap:4px}body.revision-part header{overflow:hidden}body.revision-part #stage .maya-story-layout>.grid{grid-template-columns:1fr!important}body.revision-part #stage .hannah-book-photos{gap:4px}body.revision-part #stage .hannah-book-photos img{height:clamp(45px,11vw,82px)}body.revision-part #stage .maya-vstack .fill{grid-template-columns:1.6em minmax(0,1fr);gap:4px}body.revision-part #stage .maya-vstack .fill input,body.revision-part #stage .maya-vstack .fill select{grid-column:2;width:100%}}
 body.revision-part #stage .rc-language-grid .exercise{grid-template-columns:1fr}
+</style><style id="maya-verbs-v3">
+body.revision-part #stage .maya-verbs-tap{padding:7px 10px}
+body.revision-part #stage .maya-tap-bank{display:flex;flex-wrap:wrap;gap:4px;padding:4px 0 6px}
+body.revision-part #stage .maya-tap-bank button{font-size:clamp(14px,1.3vw,19px);min-height:31px;padding:3px 11px;background:#e6efe7;border-color:#9bb2a2}
+body.revision-part #stage .maya-tap-bank button.used{background:#f3f2eb;color:#58665d;border-color:#cdd2c6}
+body.revision-part #stage .maya-tap-bank button[aria-pressed=true],body.revision-part #stage .maya-verb-slot[aria-pressed=true]{background:#315445;color:#fff;border-color:#315445}
+body.revision-part #stage .maya-tap-lines{margin:0 0 5px;padding:0 0 0 2em;font-size:clamp(14px,1.4vw,20px)}
+body.revision-part #stage .maya-tap-lines li{border-top:1px solid var(--line);padding:3px 1px;margin:0;line-height:1.16}
+body.revision-part #stage .maya-tap-lines li::marker{font-size:.77em;font-weight:800;color:#526459}
+body.revision-part #stage .maya-verb-slot{display:inline-block;min-height:27px;min-width:5.5ch;padding:1px 5px;border:1px dashed #829d8b;border-radius:5px;text-align:center;background:#f3f8f3;color:#274033;font-size:inherit;line-height:1.08;vertical-align:baseline}
+body.revision-part #stage .maya-verb-slot.filled{border-style:solid;background:#e8f1e8}
+body.revision-part #stage .maya-verb-slot.good{background:#dcefe1;border-color:#50956b;color:#19422b}
+body.revision-part #stage .maya-verb-slot.bad{background:#fbe2dc;border-color:#b77164;color:#722b20}
+body.revision-part #stage .maya-verbs-tap .strip{gap:4px;flex-wrap:wrap;margin:0}
+body.revision-part #stage .maya-verbs-tap .strip button{min-height:28px;padding:3px 8px}
+body.revision-part #stage .maya-tap-count{margin-right:auto;white-space:nowrap}
+body.revision-part #stage .maya-verbs-tap .status:empty{display:none}
+@media(max-width:720px){body.revision-part #stage .maya-tap-bank button{min-height:34px;padding:4px 9px}body.revision-part #stage .maya-tap-lines li{padding:3px 0}body.revision-part #stage .maya-tap-lines{padding-left:1.6em}}
 </style></head>
 <body><header><div class="brand">After Dark <span class="small">· English File 2C</span></div><div class="date">29 November 2026 · 60 min</div></header>
 <nav class="nav" aria-label="Lesson stages" id="nav"></nav>
@@ -1184,10 +1202,68 @@ function drillPanel(name,rows,idx,words=[],audio=false,choices=[]){
    button('Clear',()=>{fields.forEach(([f],i)=>{f.value='';delete sheet.checked[i];delete sheet.answers[i];f.classList.remove('good','bad')});info.textContent='';})),info);return p;
 }
 function storyLanguage(){
- const prompts=[
-  'Could you ___ a song for Hannah?','He wanted to ___ someone to dinner.','Did you ___ anyone your phone number?','I hope you ___ a wonderful time.','Let’s ___ in a coffee bar after work.','She didn’t want to ___ in a hurry.','It’s unsafe to ___ across the road here.','How did they ___ in love?','Please ___ at the door until I return.','What time do you ___ work today?'];
- const beginnings=['play','invite','give','have','meet','be','run','fall','wait','finish'];
- return drillPanel('1 · Choose the verb',prompts.map((x,i)=>[x,beginnings[i]]),0,[],false,shuffled(beginnings));
+ const prompts=['Could you ___ a song for Hannah?','He wanted to ___ someone to dinner.','Did you ___ anyone your phone number?','I hope you ___ a wonderful time.','Let’s ___ in a coffee bar after work.','She didn’t want to ___ in a hurry.','It’s unsafe to ___ across the road here.','How did they ___ in love?','Please ___ at the door until I return.','What time do you ___ work today?'];
+ const verbs=['play','invite','give','have','meet','be','run','fall','wait','finish'];
+ const sheet=labSheets[0];
+ const panelEl=panel('Choose a verb, then tap a gap','maya-verbs-tap');
+ const bankBox=node('div','maya-tap-bank');
+ bankBox.setAttribute('role','group');bankBox.setAttribute('aria-label','Verb bank');
+ const exercise=node('ol','maya-tap-lines');
+ const info=status();
+ info.setAttribute('role','status');
+ const counter=node('span','small maya-tap-count');
+ const answers=shuffled(verbs),chips=[],slots=[],undoStack=[];
+ let activeGap=-1,activeWord='',checked=false;
+ function snapshot(){undoStack.push({...sheet.answers});}
+ function setGap(i){
+  if(activeWord){put(i,activeWord);return}
+  activeGap=activeGap===i?-1:i;paint();
+ }
+ function takeWord(word){
+  if(activeGap>=0){put(activeGap,word);return}
+  activeWord=activeWord===word?'':word;paint();
+ }
+ function put(i,word){
+  if(sheet.answers[i]!==word){
+   snapshot();Object.keys(sheet.answers).forEach(k=>{if(sheet.answers[k]===word)delete sheet.answers[k]});sheet.answers[i]=word;checked=false;info.textContent='';
+  }
+  activeGap=-1;activeWord='';paint();
+ }
+ const clearOne=button('Clear gap',()=>{
+  if(activeGap<0||!sheet.answers[activeGap])return;
+  snapshot();delete sheet.answers[activeGap];checked=false;info.textContent='';paint();
+ });
+ const undo=button('Undo',()=>{
+  if(!undoStack.length)return;sheet.answers=undoStack.pop();checked=false;activeGap=-1;activeWord='';info.textContent='';paint();
+ });
+ const check=button('Check',()=>{
+  checked=true;const filled=verbs.filter((_,i)=>sheet.answers[i]).length;
+  const n=verbs.filter((v,i)=>sheet.answers[i]===v).length;
+  info.textContent=n+' / 10 correct'+(filled<10?' · '+(10-filled)+' blanks left':'');paint();
+ },'primary');
+ const clear=button('Reset',()=>{
+  if(!Object.keys(sheet.answers).length)return;snapshot();sheet.answers={};checked=false;activeGap=-1;activeWord='';info.textContent='';paint();
+ });
+ function paint(){
+  const chosen=Object.values(sheet.answers);
+  counter.textContent=chosen.length+' / 10 filled';
+  chips.forEach(([b,v])=>{b.setAttribute('aria-pressed',String(activeWord===v));b.classList.toggle('used',chosen.includes(v));});
+  slots.forEach((b,i)=>{
+   const v=sheet.answers[i]||'';b.textContent=v||'…';b.setAttribute('aria-pressed',String(activeGap===i));
+   b.setAttribute('aria-label','Gap '+(i+1)+(v?': '+v:': empty'));
+   b.classList.toggle('filled',!!v);b.classList.toggle('good',checked&&v===verbs[i]);b.classList.toggle('bad',checked&&!!v&&v!==verbs[i]);
+  });
+  clearOne.disabled=activeGap<0||!sheet.answers[activeGap];undo.disabled=!undoStack.length;clear.disabled=!chosen.length;
+ }
+ for(const v of answers){const b=button(v,()=>takeWord(v));chips.push([b,v]);bankBox.append(b);}
+ prompts.forEach((p,i)=>{
+  const [before,after]=p.split('___'), row=node('li');
+  const sentence=node('div','maya-tap-sentence'),slot=button('…',()=>setGap(i),'maya-verb-slot');
+  sentence.append(document.createTextNode(before),slot,document.createTextNode(after));slots.push(slot);row.append(sentence);exercise.append(row);
+ });
+ panelEl.append(bankBox,exercise,strip(counter,clearOne,undo,clear,check),info);
+ panelEl.addEventListener('keydown',e=>{if(e.key==='Escape'){activeGap=-1;activeWord='';paint();}});
+ paint();return panelEl;
 }
 function storyComplete(){return drillPanel('2 · Complete the sentences',collBank.map(x=>[x[1],x[0]]),1,shuffled(collBank.map(x=>x[0])))}
 function storyListening(){return drillPanel('3 · Replace the phrase in brackets',collBank.map(x=>[x[2],x[0]]),2,[],false,shuffled(collBank.map(x=>x[0])))}
@@ -1322,6 +1398,10 @@ stage.addEventListener('toggle',fitLesson,true);
 stage.addEventListener('loadedmetadata',fitLesson,true);
 stage.addEventListener('load',fitLesson,true);
 
+if (location.hash === '#verbs' && document.body.classList.contains('revision-part')) {
+ const verbStage=stages.findIndex(x=>x[0]==='Collocations');
+ if(verbStage>=0)state.current=verbStage;
+}
 startLesson();
 </script>
 </body></html>
