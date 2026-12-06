@@ -88,6 +88,36 @@ body.revision-part .rc-ending-video{max-height:34vh}
 .fresh-retell .retell-text{font-size:clamp(16px,1.6vw,22px);line-height:1.48;border:0}
 .fresh-retell .panel .panel{padding:5px;margin-top:3px}
 @media(min-width:800px) and (max-height:650px){.anya-cell img{height:clamp(62px,15vh,110px)}.anya-dict-row{padding:1px 0}.anya-sentence{font-size:15px}.anya-review audio{height:30px}}
+</style><style id="maya-2c-expanded">
+body.revision-part header{margin:0;width:100%;flex-wrap:wrap;justify-content:space-between;min-height:40px;padding:4px 10px}
+body.revision-part .nav{margin:0;width:100%;padding:4px 10px;justify-content:center}
+body.revision-part main{margin:0;width:100%;padding:6px 12px}
+body.revision-part .stage-head{margin:0 0 7px;align-items:center}
+body.revision-part #goal,body.revision-part #time{display:none}
+body.revision-part h1{font-size:clamp(22px,2.1vw,30px)}
+body.revision-part .anya-review{grid-template-columns:1.28fr .72fr}
+body.revision-part .anya-cell img{height:clamp(100px,29vh,260px);max-height:none;object-fit:contain}
+body.revision-part .anya-cell-head select{min-height:32px}
+body.revision-part .rc-language-grid{grid-template-columns:1fr!important}
+.rc-language-grid .exercise,.maya-drills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 15px}
+.rc-language-grid .fill{grid-template-columns:minmax(0,1fr) minmax(100px,.36fr);min-height:45px}
+.rc-language-grid .panel:first-child .hint{display:inline-block;margin:3px 5px 3px 0;vertical-align:top}
+.maya-drill{border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--white)}
+.maya-drill h2{color:var(--dark)}.maya-drill .exercise{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
+.maya-drill .fill{display:grid;grid-template-columns:1fr;gap:2px;align-items:start;min-width:0;padding:2px 0}
+.maya-drill .fill input,.maya-drill select{min-height:30px;padding:3px 6px;width:100%;font:inherit}
+.maya-drill .fill span{font-size:clamp(14px,1.3vw,18px)}
+.maya-drill .strip{justify-content:flex-end}
+.maya-drill .bank{font-size:13px}
+.maya-video-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.maya-video-pair iframe{border:0;width:100%;height:clamp(180px,41vh,390px);background:#181818;border-radius:7px;display:block}
+.maya-video-pair a{font-size:13px;color:var(--dark)}.maya-video-pair h2{margin-bottom:5px}
+.maya-video-pair .panel{min-width:0}.maya-video-pair .panel p{font-size:15px}
+.hannah-book-photos{display:flex;gap:6px;flex-wrap:wrap}.hannah-book-photos img{width:calc(33.33% - 4px);height:clamp(100px,21vh,210px);object-fit:contain;border-radius:6px}.hannah-book-photos img:only-child{width:100%;height:clamp(140px,30vh,280px)}
+body.revision-part .maya-mystery .mm-figure img{object-fit:contain;max-height:calc(100vh - 180px);width:100%}
+body.revision-part .maya-mystery .mm-panel{min-width:0}
+body.revision-part .maya-mystery .mm-layout{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+@media(max-width:799px){body.revision-part .anya-review,.rc-language-grid .exercise,.maya-drills,.maya-video-pair,body.revision-part .maya-mystery .mm-layout{grid-template-columns:1fr}.anya-review .anya-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head>
 <body><header><div class="brand">After Dark <span class="small">· English File 2C</span></div><div class="date">29 November 2026 · 60 min</div></header>
 <nav class="nav" aria-label="Lesson stages" id="nav"></nav>
@@ -427,7 +457,7 @@ function fillPanel(title,rows,sheet,{bankWords=[],batch=3,home=false}={}){
  const back=button('← Set',()=>{sheet.page--;if(home)saveDraft();render()});
  const forward=button('Set →',()=>{sheet.page++;if(home)saveDraft();render()});
  back.disabled=sheet.page===0;forward.disabled=sheet.page===pages-1;
- bar.append(strip(back,node('span','small',String(sheet.page+1)+' / '+pages),forward));
+ if(pages>1)bar.append(strip(back,node('span','small',String(sheet.page+1)+' / '+pages),forward));
  if(!home){
   const check=button('Check this set',()=>{
    const inputs=Array.from(exercise.querySelectorAll('input'));
@@ -1082,11 +1112,11 @@ function freshRetell(){
     }, 'primary rc-check');
     sequence.append(chosen, options, strip(undo, reset, check), result);
     const predict = add(panel('One dark October evening · p. 20', 'tint rc-story-predict'),
-      text('Look at the photos on Student’s Book p. 20: Hannah at the club, Hannah and Jamie at the café, and the car on a rainy evening.'),
-      text('What do you think happens next? Read the story in the book and check your prediction.'),
+      hannahPhotoPicker(),
+      bookAudio('2-14 / 2.16'),
       button('Watch the two endings →',()=>change(stages.findIndex(x=>x[0]==='Video · A/B')),'primary'),
       detail('Story summary (after reading)', 'On her birthday, Hannah asks the DJ at a club to change the music. Jamie plays a song by Pink because Hannah is wearing a pink dress. He asks to see her again, and they soon meet every day in a coffee bar. One evening in October, Hannah is running late. It is raining, and she is driving fast when a man in a dark coat runs across the road. Hannah brakes.'),
-      text('Student’s Book 1b–c: fill the gaps on p. 20 and answer the questions on p. 21.', 'small'),
+  
       detail('Check understanding', 'Why did Hannah ask for a different song? How did Jamie know she liked Pink? Where did they usually meet? Why was Hannah in a hurry that evening? What happened in the road?'));
     return grid(predict, sequence, 'wide-right');
   }
@@ -1098,108 +1128,48 @@ function freshRetell(){
       detail('Link contrasting ideas', 'Use although or but to contrast two ideas.'),
       text('Student’s Book p. 21, 1d–f. Grammar Bank p. 136–137.', 'small'));
     return grid(reference, fillPanel('Complete the story links', links, linkAnswers,
-      {bankWords:['after that','although','because','so','suddenly','when'],batch:3}), 'wide-right rc-language-grid');
+      {bankWords:['after that','although','because','so','suddenly','when'],batch:6}), 'wide-right rc-language-grid');
   }
 
-  function storyLanguage() {
-    const language = add(panel('Word stress · p. 21, 2a–c', 'tint'),
-      text('Say the words aloud. Which syllable is stressed?'),
-      text('after · because · birthday · evening · invite · quickly', 'my-note'),
-      detail('Check word stress', 'AFter · beCAUSE · BIRTHday · EVEning · inVITE · QUICKly'),
-      bookAudio('2-18'),
-      text('Say one sentence using at least two words.', 'small'));
-    return grid(language, fillPanel('Verb phrases · p. 21, 3a–b', storyPhrases, phraseAnswers,
-      {bankWords:['across','great','hurry','invite','meet','play'],batch:3}), 'wide-right rc-language-grid');
-  }
-
-  function storyVideo() {
-    const ids = {A:'EPgYdtrJj_E', B:'zcBK7qfMTFI'};
-    const player = node('video', 'rc-ending-video');
-    player.controls = true;
-    player.playsInline = true;
-    player.preload = 'metadata';
-    player.addEventListener('loadedmetadata', () => {
-      player.currentTime = Math.min(endingPosition, player.duration);
-    });
-    player.addEventListener('timeupdate', () => { endingPosition = player.currentTime; });
-    const mount = node('div', 'rc-ending-embed');
-    mount.hidden = true;
-    const external = node('a', 'small rc-ending-link', 'Open this ending on YouTube');
-    external.target = '_blank';
-    external.rel = 'noopener noreferrer';
-    external.hidden = true;
-    const sourceNote = text('Both online videos are from the fourth edition.', 'small rc-ending-source');
-    const picker = node('input');
-    picker.type = 'file';
-    picker.accept = 'video/mp4,video/webm';
-    picker.id = 'ending-video';
-    const label = node('label', 'small', 'Choose the edit or one of the original endings');
-    label.htmlFor = picker.id;
-    let activeOnline = '';
-    const online = {};
-    for (const letter of ['A','B']) online[letter] = option('Watch ending ' + letter, () => playOnline(letter), false);
-    const localButton = option('Use loaded MP4', () => showLocal(), false);
-    const localJump = strip(...['A','B'].map((letter,i) =>
-      button('Play MP4 ending ' + letter, async () => {
-        ending = letter;
-        player.currentTime = i === 0 ? 1.4 : 56.4;
-        try { await player.play(); } catch { player.focus(); }
-      })
-    ));
-    const local = detail('Use your own MP4', 'Choose a single ending or the two-ending classroom edit.');
-    local.append(label, picker);
-    function paint() {
-      for (const letter of ['A','B']) online[letter].setAttribute('aria-pressed',String(activeOnline===letter));
-      mount.hidden = !activeOnline;
-      external.hidden = !activeOnline;
-      player.hidden = !endingUrl || !!activeOnline;
-      localJump.hidden = !endingUrl || !isEditedEnding || !!activeOnline;
-      localButton.hidden = !endingUrl;
-      localButton.setAttribute('aria-pressed',String(!!endingUrl && !activeOnline));
-    }
-    function playOnline(letter) {
-      ending = letter;
-      if (activeOnline !== letter) {
-        player.pause();
-        activeOnline = letter;
-        const frame = node('iframe');
-        frame.title = 'Hannah and Jamie: ending ' + letter;
-        frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
-        frame.allowFullscreen = true;
-        frame.referrerPolicy = 'strict-origin-when-cross-origin';
-        frame.src = 'https://www.youtube-nocookie.com/embed/' + ids[letter] + '?playsinline=1&rel=0';
-        mount.replaceChildren(frame);
-        external.href = 'https://www.youtube.com/watch?v=' + ids[letter];
-      }
-      paint();
-    }
-    function showLocal() {
-      activeOnline = '';
-      mount.replaceChildren();
-      if (endingUrl && player.getAttribute('src') !== endingUrl) player.src = endingUrl;
-      paint();
-    }
-    picker.addEventListener('change', () => {
-      const file = picker.files[0];
-      if (!file) return;
-      if (endingUrl) URL.revokeObjectURL(endingUrl);
-      endingPosition = 0;
-      endingUrl = URL.createObjectURL(file);
-      isEditedEnding = file.name.startsWith('Hannah and Jamie - Two Endings');
-      if (file.name.includes('2c_4_listening_a')) ending = 'A';
-      if (file.name.includes('2c_4_listening_b')) ending = 'B';
-      showLocal();
-    });
-    showLocal();
-    const source = add(panel('Hannah and Jamie · p. 21, 4a–b', 'tint rc-source'),
-      strip(online.A, online.B, localButton), mount, player, localJump, external, sourceNote, local);
-    const task = add(panel('Predict, then watch', 'peach'),
-      text('Who is the man in the road? What do you think happens next? Pick A or B to watch, then compare it with your prediction.'),
-      detail('Watch again', 'Listen for what happened on the road and what Hannah learned afterwards.'));
-    if(!endingUrl)playOnline(ending);
-    return grid(source, task, 'wide-left');
-  }
-
+  const collBank=[
+['play a song','The DJ agreed to ___ for her.','put music on for someone','The DJ decided to play ___ for her.','a song'],
+['invite someone to dinner','He wanted to ___.','ask a person to have dinner with you','He wanted to invite her to ___.','dinner'],
+['give someone your phone number','To stay in touch, you can ___.','share your telephone contact with someone','She gave him her phone ___.','number'],
+['have a wonderful time','They hoped to ___ at the party.','really enjoy yourself','They had a wonderful ___.','time'],
+['meet in a coffee bar','They arranged to ___ after work.','get together at a café','They met in a coffee ___.','bar'],
+['be in a hurry','I hate to ___ in the morning.','need to do things quickly','She was in a ___.','hurry'],
+['run across the road','It is dangerous to ___.','move quickly from one side of the street to the other','He ran across the ___.','road'],
+['fall in love','They began to ___.','start to feel romantic love','They fell in ___.','love'],
+['wait at the door','He decided to ___ for her.','stay near the entrance until someone arrives','He was waiting at the ___.','door'],
+['finish work','She usually tries to ___ at five.','complete your working day','She finished ___ at five.','work']
+];
+const labSheets=[makeSheet(),makeSheet(),makeSheet(),makeSheet()];
+function drillPanel(name,rows,idx,words=[],audio=false,choices=[]){
+ const p=panel(name,'maya-drill');if(words.length)p.append(bank(words));
+ const sheet=labSheets[idx],exercise=node('div','exercise'),fields=[],info=status();
+ function speakLine(i){if(!('speechSynthesis' in window)){info.textContent='Audio voice unavailable';return}speechSynthesis.cancel();for(const line of i===null?collBank:[collBank[i]]){const u=new SpeechSynthesisUtterance(line[3].replace('___',line[4]));u.lang='en-GB';const voice=speechSynthesis.getVoices().find(v=>v.lang==='en-GB');if(voice)u.voice=voice;u.rate=.88;speechSynthesis.speak(u)}}
+ if(audio)p.append(strip(button('Play all',()=>speakLine(null)),button('Stop',()=>{if('speechSynthesis' in window)speechSynthesis.cancel()})),text('Practice audio · browser voice','small'));
+ rows.forEach(([q,a],i)=>{const label=node('label','fill'),cue=node('span','',String(i+1)+'. '+q),field=node(choices.length?'select':'input');if(choices.length){const empty=node('option','','—');empty.value='';field.append(empty,...choices.map(v=>{const o=node('option','',v);o.value=v;return o}))}else field.autocomplete='off';field.value=sheet.answers[i]||'';field.setAttribute('aria-label',name+' '+(i+1));if(audio)cue.append(' ',button('Listen',()=>speakLine(i)));field.oninput=()=>{sheet.answers[i]=field.value;field.classList.remove('good','bad');field.style.background=''};fields.push({field,a});label.append(cue,field);exercise.append(label)});
+ p.append(exercise,strip(button('Clear',()=>{fields.forEach(({field},i)=>{field.value='';delete sheet.answers[i];field.classList.remove('good','bad');field.style.background=''});info.textContent=''}),button('Check',()=>{let n=0;fields.forEach(({field,a})=>{const ok=normalise(field.value)===normalise(a);n+=+ok;field.classList.toggle('good',ok);field.classList.toggle('bad',!ok);field.style.background=ok?'#e4f2e8':'#fae9e4'});info.textContent=n+' / '+fields.length+' correct'},'primary'),button('Answers',()=>{fields.forEach(({field,a},i)=>{field.value=a;sheet.answers[i]=a;field.classList.remove('bad');field.classList.add('good');field.style.background='#e4f2e8'});info.textContent='Answers shown'})),info);
+ return p
+}
+function storyLanguage(){
+ const endings=['a song','someone to dinner','someone your phone number','a wonderful time','in a coffee bar','in a hurry','across the road','in love','at the door','work'];
+ const beginnings=['play','invite','give','have','meet','be','run','fall','wait','finish'];
+ const wrap=node('div','maya-drills');
+ wrap.append(drillPanel('1 · Match the collocations',endings.map((x,i)=>['___ '+x,beginnings[i]]),0,[],shuffled(beginnings)),drillPanel('2 · Complete the sentences',collBank.map(x=>[x[1],x[0]]),1,shuffled(collBank.map(x=>x[0]))));return wrap
+}
+function storyListening(){
+ const wrap=node('div','maya-drills');
+ wrap.append(drillPanel('3 · Replace the definition',collBank.map(x=>[x[2],x[0]]),2),drillPanel('4 · Listen and finish',collBank.map(x=>[x[3],x[4]]),3,[],true));return wrap
+}
+function storyVideo(){
+ const wrap=node('div','maya-video-pair');
+ const clips=[['A · Happy ending','EPgYdtrJj_E',['Who was the man in the road?','Why was he in a hurry?','What had he bought?']],['B · Sad ending','zcBK7qfMTFI',['Who visited Hannah?','What happened to Jamie?','What did the visitor ask about?']]];
+ clips.forEach(([title,id,qs])=>{const p=panel(title,'tint'),frame=node('iframe');frame.src='https://www.youtube-nocookie.com/embed/'+id+'?playsinline=1&rel=0';frame.title=title;frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';const link=node('a','','Open video on YouTube');link.href='https://www.youtube.com/watch?v='+id;link.target='_blank';link.rel='noopener noreferrer';p.append(frame,link,list(qs));wrap.append(p)});return wrap
+}
+const hannahPhotos=[];
+function hannahPhotoPicker(){const mount=node('div','hannah-book-photos');const pick=node('input');pick.type='file';pick.accept='image/*';pick.multiple=true;function draw(){mount.replaceChildren(...hannahPhotos.map((url,i)=>picture(url,'Student’s Book photograph '+(i+1))))}pick.onchange=()=>{hannahPhotos.forEach(URL.revokeObjectURL);hannahPhotos.length=0;for(const f of [...pick.files].slice(0,3))hannahPhotos.push(URL.createObjectURL(f));draw()};draw();const d=node('details','hint');d.append(node('summary','','Student’s Book photos · upload'),pick);return add(node('div'),mount,d)}
   function storySpeaking() {
     const panelForEnding = (title, items) => add(panel(title, 'tint'), list(items));
     const a = panelForEnding('Ending A · Communication p. 105', [
@@ -1228,11 +1198,10 @@ function freshRetell(){
     ['2B Review', 'Anya’s photos · Listening + dictation', 'Number the photos, then listen to track 2.14 and complete the sentences.', 8],
     ['Story', 'One dark October evening', 'Read Hannah and Jamie’s story and put the events in order.', 8],
     ['Grammar', 'Connect the events', 'Show when things happened, what caused them and what happened as a result.', 8],
-    ['Stress & phrases', 'Language from the story', 'Listen for word stress and recall the phrases from 2C.', 8],
+    ['Collocations', 'Verb phrases · practice', '', 8],
+    ['Listening + phrases', 'Listen and recall', '', 8],
     ['Video · A/B', 'Two possible endings', 'Predict how the story ends. Then watch the ending you chose.', 6],
-    ['Discuss', 'Hannah and Jamie: what happened?', 'Use the questions for your ending to check and retell it.', 6],
     ['New story', 'Tell the story again · Mystery Challenge', 'Look at each picture, predict the story and reveal the ending only after your own version.', 7],
-    ['Next · 3A', 'The waiting game', 'Start with airport vocabulary in the Student’s Book.', 10]
   );
   const vocabRenderer = () => {
     const layout = flashcards();
@@ -1254,7 +1223,7 @@ function freshRetell(){
     );
     return layout;
   };
-  renderers.splice(0, renderers.length, anyaReview, storyReading, storyGrammar, storyLanguage, storyVideo, storySpeaking, freshRetell, airport);
+  renderers.splice(0, renderers.length, anyaReview, storyReading, storyGrammar, storyLanguage, storyListening, storyVideo, freshRetell);
   const stageSelector = node('select');
   stageSelector.setAttribute('aria-label', 'Lesson stage');
   stages.forEach(([name], index) => {
