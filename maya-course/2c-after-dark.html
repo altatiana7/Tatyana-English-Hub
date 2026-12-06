@@ -219,6 +219,27 @@ body.revision-part #stage .maya-complete-pick .strip{gap:4px;margin:6px 0 0}
 body.revision-part #stage .maya-complete-count{margin-right:auto;white-space:nowrap}
 body.revision-part #stage .maya-complete-pick .status:empty{display:none}
 @media(max-width:720px){body.revision-part #stage .maya-complete-lines li{grid-template-columns:1.1em minmax(0,1fr);align-items:start;gap:3px 6px;padding:4px 0}body.revision-part #stage .maya-complete-options{grid-column:2}body.revision-part #stage .maya-complete-options button{min-height:32px;padding:3px 5px}}
+</style><style id="maya-combined-v5">
+body.revision-part #stage .maya-pair-lab{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;gap:8px;align-items:start}
+body.revision-part #stage .maya-pair-lab .panel{min-width:0;padding:7px 8px}
+body.revision-part #stage .maya-pair-lab .maya-lab-tip{font-size:.77em;margin:2px 0 4px;color:#516254}
+body.revision-part #stage .maya-pair-lab .maya-complete-lines li{grid-template-columns:1.55em minmax(0,1fr) minmax(170px,.95fr);min-height:32px;gap:4px;padding:2px 0}
+body.revision-part #stage .maya-pair-lab .maya-complete-sentence,body.revision-part #stage .maya-pair-lab .maya-fix-sentence{font-size:clamp(13px,1.15vw,17px);line-height:1.17}
+body.revision-part #stage .maya-pair-lab .maya-complete-options{gap:3px}
+body.revision-part #stage .maya-pair-lab .maya-complete-options button,body.revision-part #stage .maya-fix-sentence button{min-height:25px;padding:2px 4px;font-size:clamp(12px,1.03vw,16px);line-height:1.13}
+body.revision-part #stage .maya-fix-lines{margin:0;padding:0;list-style:none;counter-reset:mf}
+body.revision-part #stage .maya-fix-lines li{counter-increment:mf;min-height:32px;display:grid;grid-template-columns:1.55em minmax(0,1fr);align-items:center;gap:4px;border-bottom:1px solid var(--line);margin:0;padding:2px 0}
+body.revision-part #stage .maya-fix-lines li::before{content:counter(mf) ".";text-align:right;color:#536657;font-weight:800;font-size:.81em}
+body.revision-part #stage .maya-fix-sentence button{display:inline-block;background:#f3eee1;color:#453923;border:1px solid #c6b58c;border-radius:4px;vertical-align:baseline}
+body.revision-part #stage .maya-fix-sentence button[aria-pressed=true]:not(.good):not(.bad){background:#315445;color:#fff;border-color:#315445}
+body.revision-part #stage .maya-fix-sentence button.good{background:#dcefe1;color:#19422b;border-color:#50956b}
+body.revision-part #stage .maya-fix-sentence button.bad{background:#fbe2dc;color:#722b20;border-color:#b77164}
+body.revision-part #stage .maya-fix-pick .status:empty{display:none}
+body.revision-part #stage .maya-pair-lab .strip{gap:4px;margin:5px 0 0;flex-wrap:wrap}
+body.revision-part #stage .maya-pair-lab .strip button{min-height:26px;padding:3px 7px;font-size:clamp(12px,1.1vw,15px)}
+body.revision-part #stage .maya-pair-count{margin-right:auto;white-space:nowrap}
+@media(max-width:850px){body.revision-part #stage .maya-pair-lab{grid-template-columns:1fr!important}}
+@media(max-width:550px){body.revision-part #stage .maya-pair-lab .maya-complete-lines li{grid-template-columns:1.1em minmax(0,1fr);padding:4px 0}body.revision-part #stage .maya-pair-lab .maya-complete-options{grid-column:2}}
 </style></head>
 <body><header><div class="brand">After Dark <span class="small">· English File 2C</span></div><div class="date">29 November 2026 · 60 min</div></header>
 <nav class="nav" aria-label="Lesson stages" id="nav"></nav>
@@ -1281,20 +1302,20 @@ function storyLanguage(){
  panelEl.addEventListener('keydown',e=>{if(e.key==='Escape'){activeGap=-1;activeWord='';paint();}});
  paint();return panelEl;
 }
-function storyComplete(){
+function storyChooseContext(){
  const rows=[
-  ['Hannah didn’t like the music. She asked the DJ to ___.','play a different song','give her directions'],
-  ['“Come out for a meal with me at eight tonight.” Jamie wanted to ___.','invite her to dinner','ask for her phone number'],
-  ['“Call me later. Here’s my number.” Hannah decided to ___.','give him her phone number','ask for his phone number'],
-  ['They loved the evening and didn’t want it to end. They ___.','had a wonderful time','were in a hurry'],
-  ['“I’ll get us a table and order two coffees.” They agreed to ___.','meet in a coffee bar','meet at a bus stop'],
-  ['She had only two minutes to get there. She was ___.','in a hurry','in no hurry'],
-  ['A man ran from one side of the street to the other. He ___.','ran across the road','ran along the road'],
-  ['Their friendship turned into a romance. They began to ___.','fall in love','lose touch'],
-  ['The front door was locked, so he ___ until she came.','waited at the door','walked inside'],
-  ['Her shift ends at five. She usually ___ then.','finishes work','starts work']
+  ['Hannah disliked the music. She asked the DJ to ___.','play a different song','give her directions'],
+  ['“Dinner at eight?” Jamie wanted to ___.','invite her to dinner','ask for her phone number'],
+  ['“Here’s my number.” Hannah decided to ___.','give him her phone number','ask for his phone number'],
+  ['The evening was great. They ___.','had a wonderful time','were in a hurry'],
+  ['“I’ll get two coffees.” They planned to ___.','meet in a coffee bar','meet at a bus stop'],
+  ['Just two minutes left. She was ___.','in a hurry','in no hurry'],
+  ['He went from one pavement to the other. He ___.','ran across the road','ran along the road'],
+  ['Their friendship turned into romance. They began to ___.','fall in love','lose touch'],
+  ['The door was locked, so he ___.','waited at the door','walked inside'],
+  ['Her shift ends at five. She ___ then.','finishes work','starts work']
  ];
- const sheet=labSheets[1],root=panel('Pick the phrase that fits','maya-complete-pick'),list=node('ol','maya-complete-lines');
+ const sheet=labSheets[1],root=panel('A · Choose by context','maya-complete-pick'),list=node('ol','maya-complete-lines');
  const info=status();info.setAttribute('role','status');
  const counter=node('span','small maya-complete-count');
  const blank=[];const buttons=[];
@@ -1323,15 +1344,55 @@ function storyComplete(){
   });
   counter.textContent=filled+' / 10 answered';reset.disabled=!filled;
  }
- const check=button('Check',()=>{
+ const check=button('Check A',()=>{
   checked=true;const filled=rows.filter((_,i)=>sheet.answers[i]).length;
   const n=rows.filter(([,a],i)=>sheet.answers[i]===a).length;
   info.textContent=n+' / 10 correct'+(filled<10?' · '+(10-filled)+' to go':'');paint();
  },'primary');
- const reset=button('Reset',()=>{sheet.answers={};checked=false;info.textContent='';paint()});
- root.append(list,strip(counter,reset,check),info);paint();return root;
+ const reset=button('Reset A',()=>{sheet.answers={};checked=false;info.textContent='';paint()});
+ root.append(text('Choose a phrase to complete each sentence.','small maya-lab-tip'),list,strip(counter,reset,check),info);paint();return root;
 }
-function storyListening(){return drillPanel('3 · Replace the phrase in brackets',collBank.map(x=>[x[2],x[0]]),2,[],false,shuffled(collBank.map(x=>x[0])))}
+function storyFixPhrases(){
+ const items=[
+  ['From the playlist, the DJ agreed to ','put','a song',' for Hannah.',0,'play'],
+  ['Jamie wanted to ','invite her','in dinner','.',1,'to dinner'],
+  ['Hannah gave him ','her phone','a number','.',1,'number'],
+  ['At the party, they ','made','a wonderful time','.',0,'had'],
+  ['They decided to ','meet','in a coffee glass','.',1,'in a coffee bar'],
+  ['“I’m late!” She was ','at','a hurry','.',0,'in'],
+  ['A man ','ran','across of the road','.',1,'across the road'],
+  ['Over time, they began to ','go','in love','.',0,'fall'],
+  ['He decided to ','wait','on the door',' for her.',1,'at the door'],
+  ['She usually ','ends from','work',' at five.',0,'finishes']
+ ];
+ const sheet=labSheets[2],root=panel('B · Spot and fix the mistake','maya-fix-pick'),list=node('ol','maya-fix-lines');
+ const count=node('span','small maya-pair-count'),info=status();info.setAttribute('role','status');
+ const clips=[];let checked=false;
+ items.forEach(([start,a,b,end,bad,replacement],i)=>{
+  const row=node('li'),sentence=node('div','maya-fix-sentence');
+  const choices=[a,b].map((v,j)=>button(v,()=>{sheet.answers[i]=j;checked=false;info.textContent='';paint()}));
+  sentence.append(document.createTextNode(start),choices[0],document.createTextNode(' '),choices[1],document.createTextNode(end));
+  row.append(sentence);list.append(row);clips.push(choices);
+ });
+ function paint(){
+  let filled=0;items.forEach(([,a,b,,bad,replacement],i)=>{
+   const pick=sheet.answers[i];if(pick!==undefined)filled++;
+   clips[i].forEach((el,j)=>{
+    const selected=pick===j,good=checked&&selected&&j===bad;
+    el.textContent=good?replacement:j===0?a:b;
+    el.setAttribute('aria-pressed',String(selected));
+    el.classList.toggle('good',good);
+    el.classList.toggle('bad',checked&&selected&&j!==bad);
+   });
+  });
+  count.textContent=filled+' / 10 answered';reset.disabled=!filled;
+ }
+ const reset=button('Reset B',()=>{sheet.answers={};checked=false;info.textContent='';paint()});
+ const check=button('Check B',()=>{checked=true;const n=items.filter((x,i)=>sheet.answers[i]===x[4]).length;info.textContent=n+' / 10 correct';paint()},'primary');
+ root.append(text('Tap the wrong part. Read the corrected phrase after Check B.','small maya-lab-tip'),list,strip(count,reset,check),info);
+ paint();return root;
+}
+function storyComplete(){return grid(storyChooseContext(),storyFixPhrases(),'maya-pair-lab')}
 function storyDictation(){return drillPanel('4 · Listen and finish',collBank.map(x=>[x[3],x[4]]),3,[],true)}
 
 function storyVideo(){
@@ -1369,8 +1430,8 @@ function storyVideo(){
     ['Story', 'One dark October evening', 'Read Hannah and Jamie’s story and put the events in order.', 8],
     ['Grammar', 'Connect the events', 'Show when things happened, what caused them and what happened as a result.', 8],
     ['Collocations', 'Verb phrases · practice', '', 8],
-    ['Complete', 'Choose what fits', '', 5],
-    ['Paraphrase', 'Replace the definition', '', 5],
+    ['Phrase Lab', 'Phrase Lab · Choose and fix', '', 10],
+
     ['Listening + phrases', 'Listen and finish', '', 8],
     ['Video · A/B', 'Two possible endings', 'Predict how the story ends. Then watch the ending you chose.', 6],
     ['New story', 'Tell the story again · Mystery Challenge', 'Look at each picture, predict the story and reveal the ending only after your own version.', 7],
@@ -1395,7 +1456,7 @@ function storyVideo(){
     );
     return layout;
   };
-  renderers.splice(0, renderers.length, anyaReview, storyReading, storyGrammar, storyLanguage, storyComplete, storyListening, storyDictation, storyVideo, freshRetell);
+  renderers.splice(0, renderers.length, anyaReview, storyReading, storyGrammar, storyLanguage, storyComplete, storyDictation, storyVideo, freshRetell);
   const stageSelector = node('select');
   stageSelector.setAttribute('aria-label', 'Lesson stage');
   stages.forEach(([name], index) => {
@@ -1468,7 +1529,7 @@ if (location.hash === '#verbs' && document.body.classList.contains('revision-par
  if(verbStage>=0)state.current=verbStage;
 }
 if (location.hash === '#complete' && document.body.classList.contains('revision-part')) {
- const completeStage=stages.findIndex(x=>x[0]==='Complete');
+ const completeStage=stages.findIndex(x=>x[0]==='Phrase Lab');
  if(completeStage>=0)state.current=completeStage;
 }
 startLesson();
