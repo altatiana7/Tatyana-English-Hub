@@ -118,6 +118,25 @@ body.revision-part .maya-mystery .mm-figure img{object-fit:contain;max-height:ca
 body.revision-part .maya-mystery .mm-panel{min-width:0}
 body.revision-part .maya-mystery .mm-layout{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
 @media(max-width:799px){body.revision-part .anya-review,.rc-language-grid .exercise,.maya-drills,.maya-video-pair,body.revision-part .maya-mystery .mm-layout{grid-template-columns:1fr}.anya-review .anya-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style><style id="maya-2c-real-layout">
+@media(min-width:800px){
+body.revision-part .anya-review{grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);align-items:start}
+body.revision-part .anya-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.revision-part .anya-cell img{height:auto;max-height:24vh;aspect-ratio:4/3;object-fit:contain}
+body.revision-part .anya-dict-row{padding:5px 0}
+body.revision-part .anya-sentence{font-size:clamp(16px,1.45vw,22px)}
+body.revision-part .maya-drills{grid-template-columns:1fr}
+body.revision-part .maya-drill .exercise{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px}
+body.revision-part .maya-drill .fill{grid-template-columns:minmax(0,1fr) minmax(110px,.55fr);align-items:center;padding:3px 0}
+body.revision-part .maya-drill .fill span{font-size:clamp(15px,1.4vw,20px)}
+body.revision-part .maya-drill .fill input,body.revision-part .maya-drill select{min-width:0}
+body.revision-part .hannah-book-photos{display:flex;flex-wrap:nowrap;align-items:center}
+body.revision-part .hannah-book-photos img{flex:1;min-width:0;width:0;height:clamp(110px,29vh,300px);max-height:none;object-fit:contain}
+body.revision-part .hannah-book-photos img:only-child{width:100%}
+body.revision-part .rc-story-predict{min-width:0}
+body.revision-part .rc-story-options{grid-template-columns:1fr}
+body.revision-part .rc-story-options button{font-size:17px}
+}
 </style></head>
 <body><header><div class="brand">After Dark <span class="small">· English File 2C</span></div><div class="date">29 November 2026 · 60 min</div></header>
 <nav class="nav" aria-label="Lesson stages" id="nav"></nav>
@@ -1120,12 +1139,14 @@ function storyLanguage(){
  const endings=['a song','someone to dinner','someone your phone number','a wonderful time','in a coffee bar','in a hurry','across the road','in love','at the door','work'];
  const beginnings=['play','invite','give','have','meet','be','run','fall','wait','finish'];
  const wrap=node('div','maya-drills');
- wrap.append(drillPanel('1 · Match the collocations',endings.map((x,i)=>['___ '+x,beginnings[i]]),0,[],shuffled(beginnings)),drillPanel('2 · Complete the sentences',collBank.map(x=>[x[1],x[0]]),1,shuffled(collBank.map(x=>x[0]))));return wrap
+ wrap.append(drillPanel('1 · Match the collocations',endings.map((x,i)=>['___ '+x,beginnings[i]]),0,[],shuffled(beginnings)));return wrap
 }
 function storyListening(){
  const wrap=node('div','maya-drills');
- wrap.append(drillPanel('3 · Replace the definition',collBank.map(x=>[x[2],x[0]]),2),drillPanel('4 · Listen and finish',collBank.map(x=>[x[3],x[4]]),3,[],true));return wrap
+ wrap.append(drillPanel('3 · Replace the definition',collBank.map(x=>[x[2],x[0]]),2));return wrap
 }
+function storyComplete(){const wrap=node('div','maya-drills');wrap.append(drillPanel('2 · Complete the sentences',collBank.map(x=>[x[1],x[0]]),1,shuffled(collBank.map(x=>x[0]))));return wrap}
+function storyDictation(){const wrap=node('div','maya-drills');wrap.append(drillPanel('4 · Listen and finish',collBank.map(x=>[x[3],x[4]]),3,[],true));return wrap}
 function storyVideo(){
  const wrap=node('div','maya-video-pair');
  const clips=[['A · Happy ending','EPgYdtrJj_E',['Who was the man in the road?','Why was he in a hurry?','What had he bought?']],['B · Sad ending','zcBK7qfMTFI',['Who visited Hannah?','What happened to Jamie?','What did the visitor ask about?']]];
@@ -1162,7 +1183,9 @@ function hannahPhotoPicker(){const mount=node('div','hannah-book-photos');const 
     ['Story', 'One dark October evening', 'Read Hannah and Jamie’s story and put the events in order.', 8],
     ['Grammar', 'Connect the events', 'Show when things happened, what caused them and what happened as a result.', 8],
     ['Collocations', 'Verb phrases · practice', '', 8],
-    ['Listening + phrases', 'Listen and recall', '', 8],
+    ['Complete', 'Complete the sentences', '', 5],
+    ['Paraphrase', 'Replace the definition', '', 5],
+    ['Listening + phrases', 'Listen and finish', '', 8],
     ['Video · A/B', 'Two possible endings', 'Predict how the story ends. Then watch the ending you chose.', 6],
     ['New story', 'Tell the story again · Mystery Challenge', 'Look at each picture, predict the story and reveal the ending only after your own version.', 7],
   );
@@ -1186,7 +1209,7 @@ function hannahPhotoPicker(){const mount=node('div','hannah-book-photos');const 
     );
     return layout;
   };
-  renderers.splice(0, renderers.length, anyaReview, storyReading, storyGrammar, storyLanguage, storyListening, storyVideo, freshRetell);
+  renderers.splice(0, renderers.length, anyaReview, storyReading, storyGrammar, storyLanguage, storyComplete, storyListening, storyDictation, storyVideo, freshRetell);
   const stageSelector = node('select');
   stageSelector.setAttribute('aria-label', 'Lesson stage');
   stages.forEach(([name], index) => {
