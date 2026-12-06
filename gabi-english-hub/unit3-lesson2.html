@@ -360,13 +360,17 @@ const stepQuiz=(stage,title,hint,items)=>({stage,title,hint,acts:[{type:'kahoot'
 KFACTS.splice(7,2,["Which word was recorded in Shakespeare's writing about 400 years ago?",["YouTuber","Vlog","Fashionable","Chicken finger"],2,"The Teacher's Book uses fashionable, lonely and manager as examples of words recorded in Shakespeare's writing."],["Which group contains relatively recent English words?",["Lonely, manager, fashionable","YouTuber, vlog, chicken finger","Time, language, word","Book, water, bread"],1,"YouTuber, vlog and chicken finger are relatively recent compared with Shakespeare's words."]);
 getStep('English: Believe It or Not!').hint='Guess first, then discover the facts. Why does English keep changing?';
 getStep('New words every week').hint='English is full of surprises. What do #FOMO and #SNACCIDENT suggest? What do we call the # symbol? Predict the topic from the photos without looking up the new words.';
-STEPS.splice(ix('English: the language that never sleeps'),0,{stage:'Reading',title:'Before you read · SB p.33 ex.1–2',hint:'Predict first. Learn just the essential background words; work out blends and acronyms from the article.',cols:'1fr 1fr',acts:[{type:'read',title:'Essential vocabulary',html:'<div class="art"><div class="page"><p><b>innovation</b> — a new idea or way of doing something</p><p><b>language academy</b> — an official organisation concerned with correct language use</p><p><b>hashtag</b> — a word or phrase after the # symbol</p><p><b>Predict:</b> What might a language academy do? Does English need one?</p></div></div>'},{type:'read',title:'Reading mission',html:'<div class="art"><div class="page"><p><b>First reading:</b> Read quickly without a dictionary. Does the writer think changes in English are a real problem?</p><p><b>Then:</b> Read again and complete the missing sentences. Use words before and after each gap as clues.</p></div></div>'}]});
 const readStep=getStep('English: the language that never sleeps');
-readStep.hint='SB p.33 ex.2: Read quickly to decide whether language change is a problem. Then listen and check details. Do not look up the new words yet.';
+readStep.hint='Skim the article on the left. On the right, choose the writer’s opinion and point to a sentence that supports your answer.';
+readStep.cols='1.5fr 1fr';
+readStep.help={label:'3 useful words',html:'<p><b>innovation</b> — a new idea or way of doing something<br><b>language academy</b> — an organisation that advises people on how to use a language<br><b>hashtag</b> — a word or phrase after the # symbol</p>'};
 readStep.acts[0].open=true;
-readStep.acts[0].title='Read for gist · then listen';
+readStep.acts[0].title='Read the article';
+readStep.acts[1].title='Check your understanding';
+readStep.acts[1].items.pop(); // The final question used to duplicate the gist question.
 readStep.acts[1].items.unshift({q:'Does the writer see the changes in English as a real problem?',o:['Yes','No','The writer does not say'],a:'No'});
-getStep('The missing sentences').hint='SB p.33 ex.3: Read for detail. Use the sentences before and after every gap. Then listen and check.';
+getStep('The missing sentences').hint='Choose the sentence for each gap (a–g). Use a clue from the line before or after it. One sentence is extra.';
+getStep('The missing sentences').cols='1.5fr 1fr';
 STEPS.splice(ix('Words from the text'),0,stepQuiz('Reading','Text Detective · SB p.33 ex.3–4','Explain which earlier words or ideas each expression refers to. This is how we find the right missing sentence.',[
 ["In ‘Is that why English continues to change?’, what does ‘that’ refer to?",["The absence of an official English language organisation","Social media","Shakespeare"],0,"That refers to the lack of an official organisation."],
 ["In ‘A lot of them are blends’, what does ‘them’ mean?",["Countries","New words and expressions","Language academies"],1,"Them refers to the new words and expressions."],
