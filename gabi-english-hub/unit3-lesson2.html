@@ -115,7 +115,7 @@ ol.hunt{padding-left:2.1em}
 .listenread .own-track{font-size:13px;color:#405a73}.own-track summary{cursor:pointer}.own-track input{display:block;max-width:100%;margin-top:5px}
 @media(min-width:950px) and (max-width:1320px){.steps{gap:3px}.steps i{width:7px}}
 @media(max-width:680px){.acts:has(.listenread [data-transcript]:not([hidden])){grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(115px,1fr) minmax(160px,1fr)}}
-</style><style>.jboard{gap:5px}.jboard>b{font-size:clamp(10px,1vw,14px);padding:5px 3px;display:grid;place-items:center}.jboard button{min-height:34px;padding:4px 0;font-size:clamp(15px,1.55vw,24px)}.act.panel:has(.jboard) .pbody{gap:6px}</style></head>
+</style><style>.jboard{gap:5px}.jboard>b{font-size:clamp(10px,1vw,14px);padding:5px 3px;display:grid;place-items:center}.jboard button{min-height:34px;padding:4px 0;font-size:clamp(15px,1.55vw,24px)}.act.panel:has(.jboard) .pbody{gap:6px}</style><style>.reading-modes{flex:none;gap:6px;flex-wrap:wrap;margin-bottom:2px}.reading-modes .ghost{min-height:33px;padding:4px 11px;font-size:15px}.reading-modes .on{background:#ffdb55;border-color:#c49b15}.act.panel:has(.reading-modes){padding-top:6px}</style></head>
 <body>
 <script src="../card-audio.js?v=20261118a"></script>
 <script src="skills.js?v=20261104a"></script>
@@ -357,7 +357,7 @@ KFACTS.splice(7,2,["Which word was recorded in Shakespeare's writing about 400 y
 getStep('English: Believe It or Not!').hint='Guess first, then discover the facts. Why does English keep changing?';
 getStep('New words every week').hint='English is full of surprises. What do #FOMO and #SNACCIDENT suggest? What do we call the # symbol? Predict the topic from the photos without looking up the new words.';
 const readStep=getStep('English: the language that never sleeps');
-readStep.hint='Listen without the text. First choose the writer’s opinion, then listen again for details. Open the text to check.';
+readStep.hint='Listen and answer the questions. Then select Missing sentences and use the text to fill gaps (a–g). One sentence is extra.';
 readStep.cols='1.5fr 1fr';
 readStep.help={label:'3 useful words',html:'<p><b>innovation</b> — a new idea or way of doing something<br><b>language academy</b> — an organisation that advises people on how to use a language<br><b>hashtag</b> — a word or phrase after the # symbol</p>'};
 readStep.acts[0].open=false;
@@ -367,8 +367,10 @@ readStep.acts[1].title='Check your understanding';
 readStep.acts[1].items.pop();
 readStep.acts[1].items.push(...[{"q":"Which statement does the article support?","o":["Every English-speaking country has an academy.","Some countries have an academy, but English has no equivalent.","English has an academy for new words only."],"a":"Some countries have an academy, but English has no equivalent.","why":"Compare the first two sentences."},{"q":"Why does the writer mention the box of chocolates?","o":["To show what a snaccident is.","To explain how yoghurt is made.","To explain where acronyms come from."],"a":"To show what a snaccident is.","why":"The example makes the new word clear."},{"q":"What do hangry and screenager have in common?","o":["Both are formal words from the 16th century.","Both use the first letters of several words.","Both are made by blending parts of words."],"a":"Both are made by blending parts of words.","why":"Hungry + angry; screen + teenager."},{"q":"How are froyo and FOMO different?","o":["Both are acronyms.","Froyo is a blend; FOMO is an acronym.","Froyo is an acronym; FOMO is a blend."],"a":"Froyo is a blend; FOMO is an acronym.","why":"Frozen + yoghurt versus Fear Of Missing Out."},{"q":"Which example best illustrates FOMO?","o":["A student sees photos of a party they were not invited to.","A student eats a whole packet of biscuits without planning to.","A student forgets where they left their phone."],"a":"A student sees photos of a party they were not invited to.","why":"The feeling is linked to other people’s exciting plans."},{"q":"What does the writer say about technology?","o":["It started language change.","It has stopped language change.","It may speed up language change."],"a":"It may speed up language change.","why":"The writer suggests a possible explanation."},{"q":"Why mention Shakespeare?","o":["To show that language change is not new.","To suggest that Shakespeare used social media.","To prove the first blends were invented in the 16th century."],"a":"To show that language change is not new.","why":"The example contrasts the past with the present."},{"q":"Why end with froyo and chillax?","o":["To sound worried.","To use new words to make a light-hearted point.","To sound like an official announcement."],"a":"To use new words to make a light-hearted point.","why":"The playful examples fit the writer’s relaxed attitude."},{"q":"What does the article NOT claim?","o":["English gets new words regularly.","Social media can lead to new words.","Every new word will stay in use."],"a":"Every new word will stay in use.","why":"The text describes how words appear, not how long they last."},{"q":"Which sentence best sums up the article?","o":["English keeps changing; blends, acronyms and technology help explain how.","People should stop using new words online.","Language academies make English change more quickly."],"a":"English keeps changing; blends, acronyms and technology help explain how.","why":"A good summary gives the main idea and supporting examples."}]); // The final question used to duplicate the gist question.
 readStep.acts[1].items.unshift({q:'Does the writer see the changes in English as a real problem?',o:['Yes','No','The writer does not say'],a:'No'});
-getStep('The missing sentences').hint='Open the text. Choose a sentence for each gap (a–g) and explain your clue. One sentence is extra.';
-getStep('The missing sentences').cols='1.5fr 1fr';
+const gapStep=getStep('The missing sentences');
+const checkQuiz=readStep.acts[1], gapQuiz=gapStep.acts[1];
+readStep.acts[1]={type:'readingTasks',quizzes:[checkQuiz,gapQuiz]};
+STEPS.splice(STEPS.indexOf(gapStep),1);
 STEPS.splice(ix('Words from the text'),0,stepQuiz('Reading','Text Detective · SB p.33 ex.3–4','Explain which earlier words or ideas each expression refers to. This is how we find the right missing sentence.',[
 ["In ‘Is that why English continues to change?’, what does ‘that’ refer to?",["The absence of an official English language organisation","Social media","Shakespeare"],0,"That refers to the lack of an official organisation."],
 ["In ‘A lot of them are blends’, what does ‘them’ mean?",["Countries","New words and expressions","Language academies"],1,"Them refers to the new words and expressions."],
@@ -444,11 +446,37 @@ document.addEventListener('click',e=>{
   btn.textContent=area.hidden?'Show text':'Hide text';
  }
 },true);
+let readMode=0;
+function transcriptMarkup(){
+ return readMode===1?artHTML(false):artHTML(true).replace(/<span class="gap">\([a-g]\)<\/span> <span class="fill">(.*?)<\/span>/g,'$1');
+}
+const readingQuiz=Lesson.ACT.quiz;
+Lesson.ACT.readingTasks={
+ init(a,s){
+  s.mode=0;readMode=0;
+  s.parts=a.quizzes.map(q=>({items:q.items.slice(),i:0,ok:0,miss:[],pick:null,done:false,lives:0,over:false}));
+ },
+ view(a,s){
+  const buttons=['Questions','Missing sentences'].map((label,i)=>'<button class="ghost'+(s.mode===i?' on':'')+'" data-reading-mode="'+i+'" aria-pressed="'+(s.mode===i)+'">'+label+'</button>').join('');
+  return '<div class="reading-modes row" role="group" aria-label="Reading task">'+buttons+'</div>'+readingQuiz.view(a.quizzes[s.mode],s.parts[s.mode]);
+ },
+ click(a,s,d){
+  if(d.readingMode!==undefined){
+   const next=Number(d.readingMode);if(next!==0&&next!==1||next===s.mode)return;
+   s.mode=readMode=next;
+   const page=document.querySelector('[data-transcript] .page');
+   if(page){page.innerHTML=transcriptMarkup();page.scrollTop=0}
+   Lesson.redraw();
+   document.querySelector('[data-reading-mode="'+next+'"]')?.focus();return;
+  }
+  return readingQuiz.click(a.quizzes[s.mode],s.parts[s.mode],d);
+ }
+};
 Lesson.ACT.article={
  view(a){
   const audio=a.gist?'<button class="main" data-reader-play>'+(readerPlaying?'Stop audio':'Listen to the article')+'</button>':'';
   const original=a.gist?'<details class="own-track"><summary>Use your Student’s Book recording (Track 22)</summary><input type="file" aria-label="Choose Track 22 MP3" accept=".mp3,audio/mpeg" data-trackfile="22"><span class="trackstatus" aria-live="polite">'+(localAudio[22]?'Original recording loaded.':'')+'</span></details>':'';
-  const article=a.gist?artHTML(true).replace(/<span class="gap">\([a-g]\)<\/span> <span class="fill">(.*?)<\/span>/g,'$1'):artHTML(false);
+  const article=transcriptMarkup();
   return '<div class="listenread"><div class="readerbar row">'+audio+'<button class="ghost" data-transcript-btn aria-expanded="false">Show text</button><span data-reader-status role="status">'+Lesson.esc(readerStatus)+'</span></div>'+original+'<div class="art" data-transcript hidden><article class="page">'+article+'</article></div></div>';
  }
 };
