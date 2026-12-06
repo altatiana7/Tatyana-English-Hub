@@ -5,7 +5,7 @@
   const here=(location.pathname.split('/').pop()||'index.html');
   const b=document.createElement('button');b.type='button';b.className='tab menub';b.textContent=(SECT.find(s=>s[0]===here)||SECT[0])[1];b.setAttribute('aria-haspopup','true');b.setAttribute('aria-expanded','false');
   const m=document.createElement('nav');m.className='sitemenu';m.hidden=true;m.setAttribute('aria-label','Разделы сайта');
-  const OFF=window.TEACHER?[]:['write37.html','write38.html','strategies.html'];/* тренажёры у Риты пока закрыты */
+  const OFF=[];
   SECT.forEach(s=>{if(OFF.indexOf(s[0])>=0)return;const a=document.createElement('a');a.href=s[0]+'?v='+V;a.className=s[0]===here?'on':'';a.innerHTML='<b>'+s[1]+'</b><span>'+s[2]+'</span>';m.append(a);});
   /* кнопка «На главную» на каждой странице и в каждом задании: сам логотип стал кнопкой со стрелкой */
   if(here!=='index.html'){home.href='index.html?v='+V;home.title='На главную';home.classList.add('homebtn');home.innerHTML='<em class="harr">←</em>Главная';
