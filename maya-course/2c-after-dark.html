@@ -240,6 +240,16 @@ body.revision-part #stage .maya-pair-lab .strip button{min-height:26px;padding:3
 body.revision-part #stage .maya-pair-count{margin-right:auto;white-space:nowrap}
 @media(max-width:850px){body.revision-part #stage .maya-pair-lab{grid-template-columns:1fr!important}}
 @media(max-width:550px){body.revision-part #stage .maya-pair-lab .maya-complete-lines li{grid-template-columns:1.1em minmax(0,1fr);padding:4px 0}body.revision-part #stage .maya-pair-lab .maya-complete-options{grid-column:2}}
+</style><style id="maya-anya-vertical-v6">
+body.revision-part #stage .anya-vertical-layout{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)!important;gap:8px;align-items:start}
+body.revision-part #stage .anya-vertical-layout>.panel{min-width:0;padding:6px 8px}
+body.revision-part #stage .anya-vertical-layout .anya-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;margin:4px 0}
+body.revision-part #stage .anya-vertical-layout .anya-cell{display:grid;grid-template-columns:63px minmax(0,1fr);grid-template-areas:"label photo";align-items:center;gap:5px;padding:2px 6px}
+body.revision-part #stage .anya-vertical-layout .anya-cell-head{grid-area:label;padding:0;gap:3px;justify-content:flex-start}
+body.revision-part #stage .anya-vertical-layout .anya-cell-head select{min-width:40px;width:40px;min-height:27px}
+body.revision-part #stage .anya-vertical-layout .anya-cell img{grid-area:photo;display:block;width:auto;height:clamp(43px,calc((100dvh - 222px)/6),108px);max-width:100%;max-height:none;object-fit:contain;object-position:center;aspect-ratio:auto;background:transparent;margin:0 auto}
+body.revision-part #stage .anya-vertical-layout .anya-dict-row{padding:3px 0}
+@media(max-width:740px){body.revision-part #stage .anya-vertical-layout{grid-template-columns:1fr!important}body.revision-part #stage .anya-vertical-layout .anya-cell img{height:clamp(70px,13vw,105px)}}
 </style></head>
 <body><header><div class="brand">After Dark <span class="small">· English File 2C</span></div><div class="date">29 November 2026 · 60 min</div></header>
 <nav class="nav" aria-label="Lesson stages" id="nav"></nav>
@@ -1071,7 +1081,7 @@ const ASSETS = {"photo":"data:image/webp;base64,UklGRh7RAwBXRUJQVlA4IBLRAwAQsw6d
     player.addEventListener('play',()=>{audio.pause();stopAudio()});
     audio.addEventListener('play',()=>{player.pause();stopAudio()});
     right.append(strip(playAll,button('Stop',()=>{stopAudio();player.pause();audio.pause()})),picker,player,items,strip(button('Check words',()=>{dictChecked=true;render()},'primary'),button('Show answers',()=>{allKeys.forEach((v,i)=>dictResponses[i]=v);dictChecked=true;render()}),button('Again',()=>{for(const k in dictResponses)delete dictResponses[k];dictChecked=false;render()})),feedback);
-    return grid(left,right,'wide-left anya-review')
+    return grid(right,left,'anya-review anya-vertical-layout')
   }
   /* A fresh retelling task: travel problem × unexpected resolution, not the parcel story. */
 function freshRetell(){
