@@ -251,6 +251,29 @@ body.revision-part #stage .anya-vertical-layout .anya-cell-head select{min-width
 body.revision-part #stage .anya-vertical-layout .anya-cell img{grid-area:photo;display:block;width:auto;height:clamp(40px,calc((100dvh - 292px)/6),108px);max-width:100%;max-height:none;object-fit:contain;object-position:center;aspect-ratio:auto;background:transparent;margin:0 auto}
 body.revision-part #stage .anya-vertical-layout .anya-dict-row{padding:3px 0}
 @media(max-width:740px){body.revision-part #stage .anya-vertical-layout{grid-template-columns:1fr!important}body.revision-part #stage .anya-vertical-layout .anya-cell img{height:clamp(70px,13vw,105px)}}
+</style><style id="maya-listening-choice-v7">
+body.revision-part #stage .maya-listen-v7{padding:7px 10px}
+body.revision-part #stage .maya-listen-control{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:2px 0 5px}
+body.revision-part #stage .maya-listen-control audio{width:min(360px,100%);height:30px}
+body.revision-part #stage .maya-listen-control button{min-height:26px;padding:3px 7px;font-size:.81em}
+body.revision-part #stage .maya-listen-current{color:#315445;white-space:nowrap;font-size:.92em}
+body.revision-part #stage .maya-listen-lines{margin:0;padding:0;list-style:none;counter-reset:ml}
+body.revision-part #stage .maya-listen-lines li{counter-increment:ml;display:grid;grid-template-columns:1.55em 4.1em minmax(0,1fr) clamp(270px,37vw,660px);gap:5px;align-items:center;min-height:31px;padding:2px 0;border-bottom:1px solid var(--line);margin:0}
+body.revision-part #stage .maya-listen-lines li::before{content:counter(ml) ".";text-align:right;color:#536657;font-weight:800;font-size:.81em}
+body.revision-part #stage .maya-listen-lines li.is-playing{background:#e8f4e9}
+body.revision-part #stage .maya-listen-stem{font-size:clamp(14px,1.3vw,19px);line-height:1.15}
+body.revision-part #stage .maya-listen-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+body.revision-part #stage .maya-listen-options button,body.revision-part #stage .maya-listen-play{min-height:25px;padding:2px 5px;font-size:clamp(12px,1.12vw,17px);line-height:1.14;border-color:#aec1b3}
+body.revision-part #stage .maya-listen-options button{text-align:left;background:#f2f6ef}
+body.revision-part #stage .maya-listen-play{background:#e8f0e9}
+body.revision-part #stage .maya-listen-options button[aria-pressed=true]:not(.good):not(.bad){background:#315445;border-color:#315445;color:#fff}
+body.revision-part #stage .maya-listen-options button.good{background:#dcefe1;color:#19422b;border-color:#50956b}
+body.revision-part #stage .maya-listen-options button.bad{background:#fbe2dc;color:#722b20;border-color:#b77164}
+body.revision-part #stage .maya-listen-v7 .strip{gap:4px;margin:5px 0 0}
+body.revision-part #stage .maya-listen-v7 .strip button{min-height:26px;padding:2px 7px}
+body.revision-part #stage .maya-listen-v7 .strip .small{margin-right:auto;white-space:nowrap}
+body.revision-part #stage .maya-listen-v7 .status:empty{display:none}
+@media(max-width:720px){body.revision-part #stage .maya-listen-lines li{grid-template-columns:1.2em 3.8em minmax(0,1fr);gap:3px 5px;padding:4px 0}body.revision-part #stage .maya-listen-options{grid-column:3}body.revision-part #stage .maya-listen-options button{min-height:29px}}
 </style></head>
 <body><header><div class="brand">After Dark <span class="small">· English File 2C</span></div><div class="date">29 November 2026 · 60 min</div></header>
 <nav class="nav" aria-label="Lesson stages" id="nav"></nav>
@@ -1049,10 +1072,10 @@ const ASSETS = {"photo":"data:image/webp;base64,UklGRh7RAwBXRUJQVlA4IBLRAwAQsw6d
     left.append(audio,photos,strip(button('Check photos',()=>{photoChecked=true;render()},'primary'),button('Again',()=>{for(const k in photoAnswers)delete photoAnswers[k];photoChecked=false;render()})),pstatus);
     const right=panel('2.14 · Listen and complete the missing words','peach');
     const player=node('audio');player.controls=true;player.preload='none';
-    if(dictUrl)player.src=dictUrl;
+    player.hidden=!dictUrl;if(dictUrl)player.src=dictUrl;
     const pick=node('input');pick.type='file';pick.accept='audio/*';pick.setAttribute('aria-label','Choose track 2.14');
     const picker=add(node('details','hint'),node('summary','','Use the complete track 2.14 (MP3)'),pick);
-    pick.onchange=()=>{if(!pick.files[0])return;if(dictUrl)URL.revokeObjectURL(dictUrl);dictUrl=URL.createObjectURL(pick.files[0]);player.src=dictUrl;player.play().catch(()=>{})};
+    pick.onchange=()=>{if(!pick.files[0])return;if(dictUrl)URL.revokeObjectURL(dictUrl);dictUrl=URL.createObjectURL(pick.files[0]);player.src=dictUrl;player.hidden=false;player.play().catch(()=>{})};
     const items=node('div','anya-dict');
     let allKeys=[];
     const fields=[];
@@ -1404,8 +1427,57 @@ function storyFixPhrases(){
  paint();return root;
 }
 function storyComplete(){return grid(storyChooseContext(),storyFixPhrases(),'maya-pair-lab')}
-function storyDictation(){return drillPanel('4 · Listen and finish',collBank.map(x=>[x[3],x[4]]),3,[],true)}
-
+function storyDictation(){
+ const data=[
+  ['What did the DJ play?','a song','a radio advert'],
+  ['Why did Jamie phone Hannah?','to invite her to dinner','to cancel dinner'],
+  ['What did Hannah give Jamie?','her phone number','her home address'],
+  ['How was the evening overall?','they enjoyed it','they didn’t enjoy it'],
+  ['Where did they usually meet?','at a coffee bar','at a restaurant'],
+  ['Why was Hannah in a hurry?','she left work late','she woke up late'],
+  ['What did the man do?','ran across the road','ran along the road'],
+  ['What did people think was happening?','they were falling in love','they were losing touch'],
+  ['Where was somebody waiting?','at the door','at the bus stop'],
+  ['When did they agree to meet?','after work','before work']
+ ];
+ const sheet=labSheets[3],box=panel('Listen and choose the detail you hear','maya-listen-v7');
+ const list=node('ol','maya-listen-lines'),control=node('div','maya-listen-control');
+ const audio=node('audio');audio.controls=true;audio.preload='metadata';audio.setAttribute('aria-label','Listening audio');
+ const label=node('b','maya-listen-current','Clip 1 of 10'),info=status(),count=node('span','small');
+ info.setAttribute('role','status');
+ const marks=[];let current=0,all=false,checked=false;
+ const speed=button('Speed 1×',()=>{audio.defaultPlaybackRate=audio.playbackRate=audio.defaultPlaybackRate===1?.85:1;speed.textContent=audio.playbackRate===1?'Speed 1×':'Speed 0.85×'});
+ function listen(i,continuous=false){
+  stopAudio();all=continuous;
+  if(current!==i||!audio.getAttribute('src'))audio.src=MAYA_PRACTICE_AUDIO[i];
+  else audio.currentTime=0;
+  current=i;playing=audio;label.textContent='Clip '+(i+1)+' of 10';
+  audio.play().then(paint).catch(()=>{all=false;info.textContent='Playback did not start. Tap Play again.';paint()});
+ }
+ const stop=button('Stop',()=>{all=false;stopAudio();paint()});
+ audio.addEventListener('ended',()=>{if(all&&current<9&&playing===audio&&box.isConnected)listen(current+1,true);else{all=false;paint()}});
+ audio.addEventListener('play',()=>{playing=audio;paint()});audio.addEventListener('pause',paint);
+ audio.src=MAYA_PRACTICE_AUDIO[0];
+ control.append(label,audio,button('Play all',()=>listen(0,true)),stop,speed);box.append(control);
+ data.forEach(([stem,key,distractor],i)=>{
+  const row=node('li'),play=button('Play',()=>listen(i),'maya-listen-play');
+  play.setAttribute('aria-label','Play clip '+(i+1));row.append(play,node('span','maya-listen-stem',stem));
+  const options=node('div','maya-listen-options');
+  const presented=[0,1,1,0,1,0,1,0,0,1][i]?[distractor,key]:[key,distractor];
+  const buttons=presented.map(v=>{const b=button(v,()=>{sheet.answers[i]=v;checked=false;info.textContent='';paint()});options.append(b);return [b,v]});
+  options.setAttribute('role','group');options.setAttribute('aria-label','Question '+(i+1));row.append(options);list.append(row);marks.push([row,play,buttons]);
+ });
+ function paint(){
+  marks.forEach(([row,play,buttons],i)=>{
+   const a=sheet.answers[i];row.classList.toggle('is-playing',i===current&&!audio.paused&&!audio.ended);
+   play.textContent=i===current&&!audio.paused&&!audio.ended?'Replay':'Play';
+   buttons.forEach(([b,v])=>{b.setAttribute('aria-pressed',String(a===v));b.classList.toggle('good',checked&&a===v&&v===data[i][1]);b.classList.toggle('bad',checked&&a===v&&v!==data[i][1])});
+  });count.textContent=Object.values(sheet.answers).filter(Boolean).length+' / 10 answered';
+ }
+ const check=button('Check',()=>{checked=true;info.textContent=data.filter((r,i)=>sheet.answers[i]===r[1]).length+' / 10 correct';paint()},'primary');
+ const transcript=button('Transcript',()=>mayaPopup('Listening transcript','Read after listening.',collBank.map(x=>x[5])));
+ box.append(list,strip(count,button('Reset',()=>{sheet.answers={};checked=false;info.textContent='';paint()}),transcript,check),info);paint();return box;
+}
 function storyVideo(){
  const wrap=node('div','maya-video-pair');
  const clips=[['A · Happy ending','EPgYdtrJj_E',['Who was the man in the road?','Why was he in a hurry?','What had he bought?']],['B · Sad ending','zcBK7qfMTFI',['Who visited Hannah?','What happened to Jamie?','What did the visitor ask about?']]];
@@ -1443,7 +1515,7 @@ function storyVideo(){
     ['Collocations', 'Verb phrases · practice', '', 8],
     ['Phrase Lab', 'Phrase Lab · Choose and fix', '', 10],
 
-    ['Listening + phrases', 'Listen and finish', '', 8],
+    ['Listening + phrases', 'Listen and choose', '', 8],
     ['Video · A/B', 'Two possible endings', 'Predict how the story ends. Then watch the ending you chose.', 6],
     ['New story', 'Tell the story again · Mystery Challenge', 'Look at each picture, predict the story and reveal the ending only after your own version.', 7],
   );
@@ -1542,6 +1614,10 @@ if (location.hash === '#verbs' && document.body.classList.contains('revision-par
 if (location.hash === '#complete' && document.body.classList.contains('revision-part')) {
  const completeStage=stages.findIndex(x=>x[0]==='Phrase Lab');
  if(completeStage>=0)state.current=completeStage;
+}
+if (location.hash === '#listening' && document.body.classList.contains('revision-part')) {
+ const listeningStage=stages.findIndex(x=>x[0]==='Listening + phrases');
+ if(listeningStage>=0)state.current=listeningStage;
 }
 startLesson();
 </script>
