@@ -115,7 +115,7 @@ ol.hunt{padding-left:2.1em}
 .listenread .own-track{font-size:13px;color:#405a73}.own-track summary{cursor:pointer}.own-track input{display:block;max-width:100%;margin-top:5px}
 @media(min-width:950px) and (max-width:1320px){.steps{gap:3px}.steps i{width:7px}}
 @media(max-width:680px){.acts:has(.listenread [data-transcript]:not([hidden])){grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(115px,1fr) minmax(160px,1fr)}}
-</style><style>.jboard{gap:5px}.jboard>b{font-size:clamp(10px,1vw,14px);padding:5px 3px;display:grid;place-items:center}.jboard button{min-height:34px;padding:4px 0;font-size:clamp(15px,1.55vw,24px)}.act.panel:has(.jboard) .pbody{gap:6px}</style><style>.reading-modes{flex:none;gap:6px;flex-wrap:wrap;margin-bottom:2px}.reading-modes .ghost{min-height:33px;padding:4px 11px;font-size:15px}.reading-modes .on{background:#ffdb55;border-color:#c49b15}.act.panel:has(.reading-modes){padding-top:6px}</style></head>
+</style><style>.jboard{gap:5px}.jboard>b{font-size:clamp(10px,1vw,14px);padding:5px 3px;display:grid;place-items:center}.jboard button{min-height:34px;padding:4px 0;font-size:clamp(15px,1.55vw,24px)}.act.panel:has(.jboard) .pbody{gap:6px}</style><style>.reading-modes{flex:none;gap:6px;flex-wrap:wrap;margin-bottom:2px}.reading-modes .ghost{min-height:33px;padding:4px 11px;font-size:15px}.reading-modes .on{background:#ffdb55;border-color:#c49b15}.act.panel:has(.reading-modes){padding-top:6px}</style><style>.prefix-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px;margin:6px 0}.prefix-row{display:flex;align-items:center;gap:5px;line-height:1.15;min-width:0}.prefix-row select{font:inherit;padding:3px;color:inherit;background:#f0f7fb;border:1px solid #a9bfd5;border-radius:6px}.prefix-row b{overflow-wrap:anywhere}.prefix-key{min-width:.7em;color:#3b536b}.prefix-row .prefix-ok{border-color:#23744f;background:#d9f4e3}.prefix-row .prefix-wrong{border-color:#9c452c;background:#ffe8de}.prefix-practice details{margin-top:5px}.prefix-practice p{margin:4px 0}@media(max-width:420px){.prefix-grid{gap:4px}.prefix-row{font-size:.86em}}</style></head>
 <body>
 <script src="../card-audio.js?v=20261118a"></script>
 <script src="skills.js?v=20261104a"></script>
@@ -412,7 +412,7 @@ function audioDB(){return new Promise((resolve,reject)=>{const rq=indexedDB.open
 function applyTrack(n,blob){if(localAudio[n])URL.revokeObjectURL(localAudio[n]);localAudio[n]=URL.createObjectURL(blob);document.querySelectorAll('audio[data-track="'+n+'"]').forEach(el=>{el.src=localAudio[n];el.load();const status=el.parentElement.querySelector('.trackstatus');if(status)status.textContent='Original recording loaded.'})}
 async function rememberTrack(n,file){applyTrack(n,file);try{const db=await audioDB();const tx=db.transaction('tracks','readwrite');tx.objectStore('tracks').put(file,String(n));tx.oncomplete=()=>db.close()}catch(e){}}
 async function restoreTracks(){try{const db=await audioDB();const tx=db.transaction('tracks','readonly');[22,23].forEach(n=>{const req=tx.objectStore('tracks').get(String(n));req.onsuccess=()=>{if(req.result&&!localAudio[n])applyTrack(n,req.result)}});tx.oncomplete=()=>db.close()}catch(e){}}
-function audioOriginal(n){return '<div class="original-track"><b>Original Student’s Book · Track '+n+'</b><audio data-track="'+n+'" controls preload="none" src="'+Lesson.esc(localAudio[n]||originalAudio[n])+'"></audio><small class="trackstatus" aria-live="polite">'+(localAudio[n]?'Original recording loaded.':'If the online recording is unavailable, choose your MP3 once.')+'</small><label>Choose Track '+n+' MP3 <input type="file" accept=".mp3,audio/mpeg" data-trackfile="'+n+'"></label></div>'}
+function audioOriginal(n){return '<div class="original-track"><b>Original Student’s Book · Track '+n+'</b><audio data-track="'+n+'" controls preload="metadata" src="'+Lesson.esc(localAudio[n]||originalAudio[n])+'"></audio><small class="trackstatus" aria-live="polite">'+(localAudio[n]?'Original recording loaded.':'If the online recording is unavailable, choose your MP3 once.')+'</small><label>Choose Track '+n+' MP3 <input type="file" accept=".mp3,audio/mpeg" data-trackfile="'+n+'"></label></div>'}
 document.addEventListener('change',e=>{const n=Number(e.target.dataset.trackfile);if((n===22||n===23)&&e.target.files&&e.target.files[0])rememberTrack(n,e.target.files[0])});
 document.addEventListener('error',e=>{if(e.target.matches&&e.target.matches('audio[data-track]')){const status=e.target.parentElement.querySelector('.trackstatus');if(status)status.textContent='Recording not available online. Choose the original MP3 below.'}},true);
 
@@ -485,7 +485,31 @@ document.addEventListener('change',e=>{if(e.target.matches('.own-track [data-tra
 }});
 Lesson.ACT.original23={view(){return audioOriginal(23)}};
 const prefixWords=['uncomfortable','incorrect','informal','unhappy','illegal','illogical','unofficial','impolite','impossible','irregular','irresponsible','unusual','invisible'];
-STEPS.push({stage:'Vocabulary',title:'Negative prefixes · SB p.35 ex.2a, 2c',hint:'Next textbook section. Listen to Track 23 and identify the prefix. Listen again and repeat. Is the prefix stressed?',cols:'1fr 1fr',acts:[{type:'original23',title:'Original recording · Track 23'},{type:'read',title:'Check after listening',html:'<details><summary>Reveal the words after listening</summary><p>'+prefixWords.join(' · ')+'</p><p>Stress the original word, not the negative prefix.</p></details>'}]});
+const prefixPairs=[['comfortable','un'],['correct','in'],['happy','un'],['legal','il'],['logical','il'],['polite','im'],['possible','im'],['regular','ir'],['responsible','ir'],['visible','in']];
+const prefixOptions=['un','in','il','im','ir'];
+const prefixState=Array(prefixPairs.length).fill('');
+let prefixChecked=false;
+function prefixFeedback(){
+ const box=document.querySelector('#prefixCheck');if(!box)return;
+ let correct=0, filled=0;
+ document.querySelectorAll('[data-prefix-answer]').forEach(sel=>{
+  const i=+sel.dataset.prefixAnswer, match=sel.value===prefixPairs[i][1], tip=sel.closest('.prefix-row').querySelector('.prefix-key');
+  if(sel.value)filled++;if(match)correct++;
+  tip.textContent=prefixChecked?(match?'✓':sel.value?'↺':'—'):'';
+  sel.classList.toggle('prefix-ok',prefixChecked&&match);sel.classList.toggle('prefix-wrong',prefixChecked&&!match&&!!sel.value);
+ });
+ document.querySelector('#prefixScore').textContent=prefixChecked?correct+' / 10 correct'+(filled<10?' · '+(10-filled)+' to finish':''):'';
+}
+document.addEventListener('change',e=>{if(e.target.matches('[data-prefix-answer]')){prefixState[+e.target.dataset.prefixAnswer]=e.target.value;prefixChecked=false;prefixFeedback()}});
+document.addEventListener('click',e=>{if(e.target.id==='prefixCheck'){prefixChecked=true;prefixFeedback()}if(e.target.id==='next'&&document.querySelector('#stage')?.textContent.endsWith('Wrap-up')){prefixState.fill('');prefixChecked=false}},true);
+const prefixPractice={view(){return '<div class="page prefix-practice"><p>Choose the missing prefix. Say the complete word.</p><div class="prefix-grid">'+prefixPairs.map(([root],i)=>'<label class="prefix-row"><select aria-label="Prefix for '+root+'" data-prefix-answer="'+i+'"><option value="">—</option>'+prefixOptions.map(p=>'<option value="'+p+'"'+(prefixState[i]===p?' selected':'')+'>'+p+'-</option>').join('')+'</select><b>'+root+'</b><span class="prefix-key" aria-hidden="true">'+(!prefixChecked?'':prefixState[i]===prefixPairs[i][1]?'✓':prefixState[i]?'↺':'—')+'</span></label>').join('')+'</div><div class="row"><button id="prefixCheck" type="button" class="primary">Check all</button><span id="prefixScore" aria-live="polite">'+(prefixChecked?prefixState.filter((v,i)=>v===prefixPairs[i][1]).length+' / 10 correct':'')+'</span></div><details><summary>Show the full words</summary><p>'+prefixPairs.map(([w,p])=>p+w).join(' · ')+'</p></details></div>'}};
+Lesson.ACT.prefixPractice=prefixPractice;
+STEPS.push({stage:'Vocabulary',title:'Negative prefixes · SB p.35 ex.2a, 2c',hint:'First listen without the word list. Then complete the prefixes and listen again. Which syllable is stressed?',cols:'0.92fr 1.08fr',acts:[{type:'read',title:'Listen · Track 23',html:''},{type:'prefixPractice',title:'Ten prefixes · check yourself'}]});
+STEPS[STEPS.length-1].acts[0]={type:'original23',title:'Listen · Track 23'};
+STEPS.push({stage:'Wrap-up',title:'Exit Ticket · What did English gain?',hint:'Close the notes. Speak for one minute, then check what you remembered.',cols:'1fr 1fr',acts:[
+{type:'read',title:'1 · Three things to remember',html:'<div class="page"><ol><li><b>Word-building:</b> What two words make <i>hangry</i>? What does it mean?</li><li><b>Grammar:</b> Fix: <i>There are a few furniture items and many advice in the article.</i> Change only the part that is wrong.</li><li><b>Pronunciation:</b> Turn <i>possible</i> into its opposite. Say both words and mark the stressed syllable.</li></ol><details><summary>Check your answers</summary><p>1. <b>hungry + angry:</b> angry because you are hungry.<br>2. <b>much advice / a lot of advice</b>, not <i>many advice</i>.<br>3. <b>POSS</b>ible → im<b>POSS</b>ible.</p></details></div>'},
+{type:'read',title:'2 · One-minute takeaway',html:'<div class="page"><p><b>How do new words enter English?</b> Explain one way and give an example. Use a word from this lesson and one quantifier.</p><p><b>Start:</b> <i>One way English changes is … . For example, … . A lot of / a few … .</i></p><details><summary>One possible answer</summary><p>English sometimes combines parts of two words. For example, <i>brunch</i> combines <i>breakfast</i> and <i>lunch</i>. A lot of people use the word for a late morning meal.</p></details><p><b>Before you leave:</b> Name one thing you can explain now and one thing you want to practise again.</p></div>'}]});
+
 restoreTracks();
 
 /* Gabi continuation: original enrichment, no textbook steps removed. */
