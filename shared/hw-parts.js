@@ -13,7 +13,7 @@
      P.isSent(id)  – задание закрыто;  P.refresh() – обновить кнопку;  P.bar(()=>id текущего задания) – готовая панель с кнопкой. */
 window.HWParts=(function(){
   const DB='https://lzxcmrlubhjfdhtqvqzt.supabase.co',KEY='sb_publishable_PmyZRwzWne8lqprej4XJQA_XiujtjEI';
-  const H={'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'};
+  const H={'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Content-Profile':'public'};
   const PRE='hw-parts:';
   const now=()=>new Date().toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
   const L={

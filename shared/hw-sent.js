@@ -4,7 +4,7 @@
             HWSent.badge(student,page) -> HTML «Готово» или '' ; HWSent.isSent(student,page) */
 window.HWSent=(function(){
   const DB='https://lzxcmrlubhjfdhtqvqzt.supabase.co',KEY='sb_publishable_PmyZRwzWne8lqprej4XJQA_XiujtjEI';
-  const H={'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'};
+  const H={'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Content-Profile':'public'};
   const now=()=>new Date().toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
   const SK=(s,p)=>'hw-sent:'+s+':'+p;
   const get=(s,p)=>{try{return JSON.parse(localStorage.getItem(SK(s,p))||'null')}catch(e){return null}};

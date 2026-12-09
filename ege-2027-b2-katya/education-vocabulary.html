@@ -74,7 +74,7 @@ legend{font-size:clamp(18px,2.5vw,23px);font-weight:650;margin-bottom:5px}
 </div>
 </section>
 </main>
-<script src="send.js?v=20261115b"></script>
+<script src="send.js?v=20261209-sendfix"></script>
 <script>
 (() => {
 'use strict';
@@ -251,7 +251,7 @@ function renderSummary() {
   [...get('steps').children].forEach((button, i) => button.classList.toggle('answered', picked(i)));
   get('check').hidden = locked();
   get('submit').hidden = !locked() && !checked;
-  get('recovery').hidden = !(count() === questions.length && (checked || submitted()?.pending));
+  get('recovery').hidden = !(count() === questions.length && submitted()?.pending);
   get('status').textContent = locked() && count() === questions.length
     ? 'Score: ' + score() + ' / ' + questions.length + '. Open each question to review it.'
     : locked() ? 'This assignment has already been submitted.'

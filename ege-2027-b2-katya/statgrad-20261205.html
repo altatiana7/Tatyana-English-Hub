@@ -138,7 +138,7 @@ function updateNavigation(){
  function rows(){return all.map(n=>({question:displayName(n),chosen:answerText(n),correct:data.keys[n],is_correct:score(n)===max(n),score:score(n),max_score:max(n)})).concat([{question:'Writing 37',chosen:state.drafts['37']||'',correct:'Проверяет учитель',is_correct:false,manual_review:true}])}
  function payload(){const t=totals();return {p_test_id:config.id,p_test_title:config.title,p_score:t.score,p_max_score:t.max,p_answers:{responses:Object.fromEntries(all.map(n=>[displayName(n),answerText(n)]).concat([['Writing 37',state.drafts['37']||'']])),score:t.score,max_score:t.max,details:rows(),_at:new Date().toLocaleString('ru-RU')},p_details:rows()}}
  let busy=false;
- const headers={apikey:config.key,Authorization:'Bearer '+config.key,'Content-Type':'application/json'};
+ const headers={apikey:config.key,Authorization:'Bearer '+config.key,'Content-Type':'application/json','Content-Profile':'public'};
  const rpc=(name,body)=>fetch(config.url+'/rest/v1/rpc/'+name,{method:'POST',headers,body:JSON.stringify(body)});
  function markDone(t){if(config.arina){try{localStorage.setItem('arinaTask:'+config.id,JSON.stringify({done:{answers:state.answers,score:t.score,total:t.max,date:new Date().toLocaleDateString('ru-RU'),pending:false,code:''}}))}catch{}}}
  function status(){return teacher?'Режим учителя · отправка отключена.':state.sent?'Отправлено учителю.':busy?'Отправка…':state.pending?'Не подтверждено сервером. Ответы сохранены, повторите отправку.':'Ответы сохранены в этом браузере.'}

@@ -22,7 +22,7 @@
                HWLock.refresh() – перерисовать вручную. */
 window.HWLock=(function(){
   const DB='https://lzxcmrlubhjfdhtqvqzt.supabase.co',KEY='sb_publishable_PmyZRwzWne8lqprej4XJQA_XiujtjEI';
-  const H={'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'};
+  const H={'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Content-Profile':'public'};
   const LS=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
   const isTeacher=()=>!!LS('arina-teacher-code');
 
