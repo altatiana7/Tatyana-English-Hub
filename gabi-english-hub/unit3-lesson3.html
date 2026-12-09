@@ -183,19 +183,47 @@ Lesson.ACT.media={
    <div class="row">${a.items.length>1?a.items.map((x,k)=>`<button class="ghost${k===s.k&&!s.hide?' on':''}" data-mk="${k}">${Lesson.esc(x.label)}</button>`).join(''):''}<button class="ghost${s.hide?' on':''}" data-mhide>${s.hide?'Show the video':'Hide the video'}</button></div></div>`},
  click(a,s,d){if(d.mk!==undefined){s.k=+d.mk;s.hide=false;return Lesson.redraw()}if(d.mhide!==undefined){s.hide=!s.hide;return Lesson.redraw()}}};
 Lesson.ACT.read={view(a){return a.html}};
-/* Advice for learning English: Gabi says the missing word from memory, a tap on the gap shows it; then listen and check */
-let ADV_ON=false;
-document.addEventListener('click',e=>{if(e.target.closest('#steps,#prev,#next,.home')&&ADV_ON){ADV_ON=false;CardAudio.stop()}},true);
+/* Gabi · listening and checking are independent. */
+const advPlayer=new Audio();
+advPlayer.preload='none';
+let advPart=0,advMode='ready',advSession=0;
+function advPaint(){
+ const root=document.querySelector('.adv');if(!root)return;
+ const play=root.querySelector('[data-aplay]'),reset=root.querySelector('[data-areset]'),status=root.querySelector('.adv-status');
+ play.textContent=advMode==='playing'?'Pause':advMode==='paused'?'Resume':advMode==='ended'?'Play again':'Play audio';
+ reset.disabled=advMode==='ready';
+ status.textContent=advMode==='error'?'Audio could not play. Tap Play audio to retry.':advMode==='ended'?'Finished. When you are ready, check your answers.':advMode==='ready'?'Answers stay hidden while you listen.':(advMode==='paused'?'Paused · ':'Playing · ')+(advPart+1)+' / '+ADV_SPOKEN.length;
+}
+function advReset(){++advSession;advPlayer.pause();advPlayer.removeAttribute('src');advPlayer.load();advPart=0;advMode='ready';advPaint()}
+function advPlay(load){
+ if(load)advPlayer.src=clip(ADV_SPOKEN[advPart]);
+ const token=++advSession;
+ advMode='playing';advPaint();
+ advPlayer.play().catch(()=>{if(token===advSession&&advMode==='playing'){advMode='error';advPaint()}});
+}
+advPlayer.addEventListener('ended',()=>{if(advMode!=='playing')return;if(advPart+1<ADV_SPOKEN.length){++advPart;advPlay(true)}else{advMode='ended';advPaint()}});
+advPlayer.addEventListener('error',()=>{if(advMode==='playing'){advMode='error';advPaint()}});
+document.addEventListener('click',e=>{if(e.target.closest('#steps,#prev,#next,.home')&&advMode!=='ready')advReset()},true);
+window.addEventListener('pagehide',advReset);
 Lesson.ACT.advice={
  init(a,s){s.open={}},
  view(a,s){const L='abcdefg';
-  const body=ADV.map((x,i)=>`${Lesson.esc(x[0])} <button class="ag${s.open[i]?' open':''}" data-ag="${i}">${s.open[i]?Lesson.esc(x[1]):'('+L[i]+')'}</button>`).join(' ')+' '+Lesson.esc(ADV_TAIL);
+  const body=ADV.map((x,i)=>`${Lesson.esc(x[0])} <button type="button" class="ag${s.open[i]?' open':''}" aria-label="${s.open[i]?'Hide':'Show'} answer ${L[i]}" data-ag="${i}">${s.open[i]?Lesson.esc(x[1]):'('+L[i]+')'}</button>`).join(' ')+' '+Lesson.esc(ADV_TAIL);
+  const label=advMode==='playing'?'Pause':advMode==='paused'?'Resume':advMode==='ended'?'Play again':'Play audio';
   return `<div class="adv"><div class="page"><h5>ADVICE FOR LEARNING ENGLISH</h5><p>${body}</p></div>
-   <div class="row"><button class="main" data-aplay>${ADV_ON?'Stop':'Listen and check'}</button>${ADV_ON?'<span class="eq"><i></i><i></i><i></i></span>':''}<button class="ghost" data-aall>${Object.keys(s.open).length===ADV.length?'Hide the words':'Show all the words'}</button></div></div>`},
+   <div class="row"><button type="button" class="main" data-aplay>${label}</button><button type="button" class="ghost" data-areset ${advMode==='ready'?'disabled':''}>Back to start</button><button type="button" class="ghost" data-aall>${Object.keys(s.open).length===ADV.length?'Hide answers':'Check answers'}</button></div><p class="muted adv-status" aria-live="polite">${advMode==='ready'?'Answers stay hidden while you listen.':advMode==='ended'?'Finished. When you are ready, check your answers.':advMode==='paused'?'Paused. Resume when you are ready.':advMode==='error'?'Audio could not play. Tap Play audio to retry.':'Playing · '+(advPart+1)+' / '+ADV_SPOKEN.length}</p></div>`},
  click(a,s,d){
   if(d.ag!==undefined){const i=+d.ag;if(s.open[i])delete s.open[i];else s.open[i]=1;return Lesson.redraw()}
   if(d.aall!==undefined){if(Object.keys(s.open).length===ADV.length)s.open={};else ADV.forEach((x,i)=>s.open[i]=1);return Lesson.redraw()}
-  if(d.aplay!==undefined){if(ADV_ON){ADV_ON=false;CardAudio.stop();return Lesson.redraw()}ADV_ON=true;ADV.forEach((x,i)=>s.open[i]=1);Lesson.redraw();CardAudio.sayList(ADV_SPOKEN,null,()=>{ADV_ON=false;Lesson.redraw()});return}}};
+  if(d.areset!==undefined){advReset();return}
+  if(d.aplay!==undefined){
+   if(advMode==='playing'){++advSession;advPlayer.pause();advMode='paused';advPaint();return}
+   if(advMode==='paused'){advPlay(false);return}
+   if(advMode==='ended')advPart=0;
+   CardAudio.stop();advPlay(true);
+  }
+ }};
+
 /* true or false: Gabi decides first (no feedback), watches the video, then checks */
 Lesson.ACT.tf={
  init(a,s){s.v={};s.checked=false;s.p=0},
@@ -220,7 +248,7 @@ const SIGNS_HTML=`<div class="signs">${SIGNS.map(x=>`<div><small>${x[1].toUpperC
 const SG=['Exit','Departures','Arrivals','Baggage','Customs','Toilets','Information'];
 const sq=(sign,city,a,o,why)=>({q:city+' airport: '+sign,html:`<span style="font-size:.8em;color:#566b84">${city} airport</span><br><b style="font-family:Montserrat,sans-serif;letter-spacing:.04em">${sign}</b>`,o,a,why});
 const STEPS=[
-{stage:'Check-in',title:'Advice for learning English',hint:'Say the missing word in each gap. Be careful: noun, verb or adjective? <small>Tap a gap to see the word, then listen and check. Then the Speed Game: 15 seconds for each question.</small>',cols:'1.3fr 1fr',
+{stage:'Check-in',title:'Advice for learning English',hint:'Say the missing word in each gap. Be careful: noun, verb or adjective? <small>Listen with the gaps hidden. When you are ready, use Check answers or tap one gap. Then try the Speed Game: 15 seconds per question.</small>',cols:'1.3fr 1fr',
  acts:[
  {type:'advice',title:'Advice · from memory'},
  {type:'bomb',speed:true,secs:15,label:'Homework check',title:'Speed Game · word forms',items:[

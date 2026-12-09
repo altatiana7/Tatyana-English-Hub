@@ -157,7 +157,18 @@ button{font:inherit}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .dock.mod{justify-content:start}.dock.mod .tile{flex-direction:column;align-items:stretch;gap:4px;padding:5px 5px 7px;min-height:0;border-radius:14px}.dock.mod .th{width:100%;height:clamp(44px,7.5vh,70px);align-self:auto;border-radius:9px}.dock.mod .th.num{display:grid;place-items:center;background:linear-gradient(135deg,#1787cf,#0a315f)}.dock.mod .th.num u{text-decoration:none;color:#ffd23f;font:800 26px/1 Montserrat,sans-serif}.dock.mod .tile b{font-size:clamp(11.5px,.9vw,13.5px);line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.dock.mod .tile small{font-size:clamp(8px,.6vw,10px);letter-spacing:.1em}
 </style>
-<style>.sidebar a.hwBtn{display:flex;align-items:center;min-height:38px;margin:0 0 10px;padding:0 10px;border-radius:12px;background:linear-gradient(135deg,#15845b,#2fae7a);color:#fff;font:800 13px Arial,sans-serif;letter-spacing:.04em;text-decoration:none;box-shadow:0 6px 14px rgba(21,132,91,.25)}.sidebar a.hwBtn:hover{filter:brightness(1.07)}.sidebar a.olympiadBtn{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:38px;margin:-4px 0 10px;padding:0 10px;border-radius:12px;background:linear-gradient(135deg,#5c50b5,#8072d4);color:white;font:800 clamp(11px,.79vw,13px) Arial,sans-serif;letter-spacing:.025em;text-decoration:none;box-shadow:0 5px 14px rgba(73,61,149,.20)}.sidebar a.olympiadBtn:hover,.sidebar a.olympiadBtn:focus-visible{filter:brightness(1.08);outline:2px solid #b6aff2;outline-offset:2px}.olympiadBtn small{font-size:10px;letter-spacing:.04em;opacity:.9}.hwBtn .hwNew{margin-left:auto;white-space:nowrap;background:#e8a317;color:#fff;border-radius:999px;padding:1px 8px;font-size:11px;letter-spacing:0}</style>
+<style>.sidebar a.hwBtn{display:flex;align-items:center;min-height:38px;margin:0 0 10px;padding:0 10px;border-radius:12px;background:linear-gradient(135deg,#15845b,#2fae7a);color:#fff;font:800 13px Arial,sans-serif;letter-spacing:.04em;text-decoration:none;box-shadow:0 6px 14px rgba(21,132,91,.25)}.sidebar a.hwBtn:hover{filter:brightness(1.07)}.sidebar a.olympiadBtn{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:38px;margin:-4px 0 10px;padding:0 10px;border-radius:12px;background:linear-gradient(135deg,#5c50b5,#8072d4);color:white;font:800 clamp(11px,.79vw,13px) Arial,sans-serif;letter-spacing:.025em;text-decoration:none;box-shadow:0 5px 14px rgba(73,61,149,.20)}.sidebar a.olympiadBtn:hover,.sidebar a.olympiadBtn:focus-visible{filter:brightness(1.08);outline:2px solid #b6aff2;outline-offset:2px}.olympiadBtn small{font-size:10px;letter-spacing:.04em;opacity:.9}.hwBtn .hwNew{margin-left:auto;white-space:nowrap;background:#e8a317;color:#fff;border-radius:999px;padding:1px 8px;font-size:11px;letter-spacing:0}
+/* Lessons remain the primary navigation. */
+.sidebar a.hwBtn,.sidebar a.olympiadBtn{min-height:31px;margin:0 0 5px;padding:4px 8px;line-height:1.15;border-radius:9px;letter-spacing:0}
+.sidebar a.hwBtn{font-size:11px}
+.sidebar a.olympiadBtn{font-size:10px;gap:4px}
+.sidebar a.olympiadBtn small{font-size:9px;letter-spacing:0;white-space:nowrap;flex-shrink:0}
+.sidebar a.olympiadBtn:last-of-type{margin-bottom:10px}
+.sidebar .moduleBtn{min-height:43px}
+.sidebar .moduleBtn .name{font-size:clamp(12px,1vw,15px);line-height:1.13}
+.sidebar .lessonBtn{font-size:clamp(12px,.95vw,14px);line-height:1.2;padding:8px;min-height:38px;overflow-wrap:anywhere}
+.dock.mod .tile b{font-size:clamp(13px,1.05vw,16px)}
+</style>
 <style>.tile .th.num{display:grid;place-items:center;background:linear-gradient(135deg,#1787cf,#0a315f)}.tile .th.num u{text-decoration:none;color:#ffd23f;font:800 30px/1 Arial,sans-serif}.dock.mod{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;padding-top:8px}</style>
 <style>
 .hero .wuBtn{position:absolute;top:clamp(150px,27vh,230px);right:clamp(150px,13.5vw,230px);pointer-events:auto;display:flex;align-items:center;gap:10px;min-height:clamp(46px,7vh,60px);padding:0 clamp(16px,1.8vw,26px) 0 clamp(8px,.8vw,12px);border:0;border-radius:999px;background:linear-gradient(135deg,#d98a1c,#f0b23f);color:#fff;font:900 clamp(15px,1.35vw,20px) Arial,sans-serif;letter-spacing:.08em;cursor:pointer;box-shadow:0 10px 26px rgba(0,25,60,.35),0 4px 0 #b06d12;transition:transform .14s ease}
@@ -200,7 +211,7 @@ button{font:inherit}
     <div class="brand"><b>GABI</b><span>GATEWAY B1 + FOCUS 2</span></div>
     <a class="hwBtn" id="hwBtn" href="../gabi-homework/teacher-check.html?v=20261109">HOMEWORK GABI</a>
     <a class="olympiadBtn" href="culture-archive/"><span>СТРАНОВЕДЕНИЕ</span><small>ВсОШ 7–8 ↗</small></a>
-    <a class="olympiadBtn" href="municipal-olympiad-review.html" style="background:linear-gradient(135deg,#147c77,#239d92);margin:0 0 10px" title="Разбор муниципальной олимпиады · Reading · Use of English · Writing · Gateway B1"><span>РАЗБОР ОЛИМПИАДЫ</span><small>2026–27 ↗</small></a>
+    <a class="olympiadBtn" href="municipal-olympiad-review.html" style="background:linear-gradient(135deg,#147c77,#239d92)" title="Разбор муниципальной олимпиады · Reading · Use of English · Writing · Gateway B1"><span>РАЗБОР ОЛИМПИАДЫ</span><small>2026–27 ↗</small></a>
     <a class="olympiadBtn" id="olympiadBtn" href="olympiad-lab/?v=20261122-formats-v3-refresh" target="_blank" rel="noopener noreferrer" title="Олимпиадный тренажёр: Speaking · Writing · Culture"><span>ОЛИМПИАДЫ</span><small>LAB 03 ↗</small></a>
     <div id="moduleNav"></div>
   </aside>
@@ -352,7 +363,7 @@ function openLesson(n,i){
   if(n===2 && i===4){ gabiOpenTask('unit2-lesson5.html?v=20261109-c'); return; }
   if(n===3 && i===0){ gabiOpenTask('unit3-lesson1.html?v=20261115-d'); return; }
   if(n===3 && i===1){ gabiOpenTask('unit3-lesson2.html?v=20261209-wrapup'); return; }
-  if(n===3 && i===2){ gabiOpenTask('unit3-lesson3.html?v=20261119-a'); return; }
+  if(n===3 && i===2){ gabiOpenTask('unit3-lesson3.html?v=20261209-listen'); return; }
   const m=modules[n-1];
   document.getElementById('crumb').textContent='MODULE '+n+' · '+m.title.toUpperCase();
   document.getElementById('lessonHeading').textContent=m.lessons[i].title;
