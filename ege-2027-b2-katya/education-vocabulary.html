@@ -67,6 +67,11 @@ legend{font-size:clamp(18px,2.5vw,23px);font-weight:650;margin-bottom:5px}
 <button type="button" class="accent" id="check">Check answers</button><span id="submit"></span>
 </div>
 <p id="status" role="status"></p><p id="feedback"></p>
+<div id="recovery" hidden lang="ru" style="margin-top:8px">
+<button type="button" id="recover">Скопировать код работы</button>
+<p id="recover-note" role="status" style="margin:5px 0">Код содержит сохранённые ответы. Отправь его только учителю.</p>
+<textarea id="recover-code" aria-label="Код работы" rows="3" readonly hidden style="width:100%;font-size:16px"></textarea>
+</div>
 </section>
 </main>
 <script src="send.js?v=20261115b"></script>
@@ -246,6 +251,7 @@ function renderSummary() {
   [...get('steps').children].forEach((button, i) => button.classList.toggle('answered', picked(i)));
   get('check').hidden = locked();
   get('submit').hidden = !locked() && !checked;
+  get('recovery').hidden = !(count() === questions.length && (checked || submitted()?.pending));
   get('status').textContent = locked() && count() === questions.length
     ? 'Score: ' + score() + ' / ' + questions.length + '. Open each question to review it.'
     : locked() ? 'This assignment has already been submitted.'
@@ -265,9 +271,7 @@ get('check').onclick = () => {
   renderSummary();
 };
 
-if (window.KS) {
-  KS.TITLE[page] = 'Education · Phrasal verbs';
-  const payload = () => ({
+const payload = () => ({
     type: page,
     local: score(),
     max: questions.length,
@@ -275,12 +279,36 @@ if (window.KS) {
       (i + 1) + '. ' + question, choices[answers[i]]
     ]))
   });
+get('recover').onclick = async () => {
+  if (count() !== questions.length) return;
+  const saved = submitted();
+  const data = Object.assign({ title: 'Education · Phrasal verbs' },
+    saved?.pending && Object.keys(saved.data?.responses || {}).length === questions.length ? saved.data : payload());
+  const bytes = new TextEncoder().encode(JSON.stringify(data));
+  const body = btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const field = get('recover-code');
+  field.value = 'KATYA-EGE:educationvocabulary:j' + body;
+  try {
+    await navigator.clipboard.writeText(field.value);
+    field.hidden = true;
+    get('recover-note').textContent = 'Код скопирован. Вставь его в личное сообщение учителю.';
+  } catch {
+    field.hidden = false;
+    field.focus();
+    field.select();
+    get('recover-note').textContent = 'Скопируй выделенный код целиком и отправь учителю.';
+  }
+};
+
+if (window.KS) {
+  KS.TITLE[page] = 'Education · Phrasal verbs';
   get('submit').append(KS.button(page, payload, renderQuiz));
   new MutationObserver(renderQuiz).observe(get('submit'), {childList:true});
 }
 
 renderCard();
 renderQuiz();
+if (new URLSearchParams(location.search).has('recover')) show('quiz');
 })();
 </script>
 </body>
