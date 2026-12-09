@@ -30,10 +30,49 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Prepare site without duplicate Spotlight media
+        shell: bash
+        env:
+          PAGES_SITE: ${{ runner.temp }}/pages-site
+        run: |
+          set -euo pipefail
+          mkdir -p "$PAGES_SITE"
+          rsync -a --exclude='/.git/' --exclude='/.github/' \
+            --exclude='/spotlight-9-brief-check/' \
+            --exclude='/spotlight-10-11-brief-check/' ./ "$PAGES_SITE/"
+
+          write_redirect() {
+            local output="$PAGES_SITE/$1" destination="$2"
+            mkdir -p "$(dirname "$output")"
+            cat > "$output" <<HTML
+          <!doctype html>
+          <html lang="en">
+          <meta charset="utf-8">
+          <meta name="robots" content="noindex,nofollow">
+          <title>Open Spotlight</title>
+          <p><a id="spotlight-redirect" href="$destination">Open Spotlight</a></p>
+          <script>
+            const destination = new URL(document.getElementById('spotlight-redirect').href);
+            destination.search = location.search;
+            destination.hash = location.hash;
+            location.replace(destination);
+          </script>
+          </html>
+          HTML
+          }
+
+          write_redirect spotlight-9-brief-check/index.html /spotlight-hub/spotlight-9-brief-check/
+          write_redirect spotlight-10-11-brief-check/index.html /spotlight-hub/spotlight-10-11-brief-check/
+          write_redirect spotlight-10-11-brief-check/spotlight11-module3-arena.html \
+            /spotlight-hub/spotlight-10-11-brief-check/spotlight11-module3-arena.html
+
+          test -s "$PAGES_SITE/my-hub.html"
+          test -s "$PAGES_SITE/spotlight-9-mystery/index.html"
+          test -z "$(find "$PAGES_SITE/spotlight-9-brief-check" "$PAGES_SITE/spotlight-10-11-brief-check" -type f ! -name "*.html" -print -quit)"
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: ${{ runner.temp }}/pages-site
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
