@@ -209,7 +209,7 @@ button{font:inherit}
 
   <aside class="sidebar" aria-label="Modules">
     <div class="brand"><b>GABI</b><span>GATEWAY B1 + FOCUS 2</span></div>
-    <a class="hwBtn" id="hwBtn" href="../gabi-homework/teacher-check.html?v=20261109">HOMEWORK GABI</a>
+    <a class="hwBtn" id="hwBtn" href="../gabi-homework/teacher-check.html?v=20261209public">HOMEWORK GABI</a>
     <a class="olympiadBtn" href="culture-archive/"><span>СТРАНОВЕДЕНИЕ</span><small>ВсОШ 7–8 ↗</small></a>
     <a class="olympiadBtn" href="municipal-olympiad-review.html" style="background:linear-gradient(135deg,#147c77,#239d92)" title="Разбор муниципальной олимпиады · Reading · Use of English · Writing · Gateway B1"><span>РАЗБОР ОЛИМПИАДЫ</span><small>2026–27 ↗</small></a>
     <a class="olympiadBtn" id="olympiadBtn" href="olympiad-lab/?v=20261122-formats-v3-refresh" target="_blank" rel="noopener noreferrer" title="Олимпиадный тренажёр: Speaking · Writing · Culture"><span>ОЛИМПИАДЫ</span><small>LAB 03 ↗</small></a>
@@ -442,7 +442,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLesson()});
 <script>/* HOMEWORK GABI: число новых присланных работ Габи (из общей базы, без запроса пароля) */
 (function(){const btn=document.getElementById('hwBtn');if(!btn)return;let c='';try{c=localStorage.getItem('arina-teacher-code')||''}catch(e){}if(!c)return;
 const DB='https://lzxcmrlubhjfdhtqvqzt.supabase.co',KEY='sb_publishable_PmyZRwzWne8lqprej4XJQA_XiujtjEI';
-fetch(DB+'/rest/v1/rpc/get_arina_homework',{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_teacher_code:c})})
+fetch(DB+'/rest/v1/rpc/get_arina_homework',{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Content-Profile':'public'},body:JSON.stringify({p_teacher_code:c})})
 .then(r=>r.ok?r.json():[]).then(rows=>{let seen;try{seen=new Set(JSON.parse(localStorage.getItem('hw-seen-keys')||'[]'))}catch(e){seen=new Set()}
  const pages=new Set();(rows||[]).forEach(x=>{const t=String(x&&x.test_id||'');if(t.indexOf('gabi:')===0&&!seen.has(String(x.id||x.created_at)))pages.add(t.slice(5).split('~p')[0])});
  if(pages.size){const s=document.createElement('span');s.className='hwNew';s.textContent=pages.size+' NEW';btn.appendChild(s)}}).catch(()=>{})})();</script>
