@@ -384,7 +384,7 @@ html.teacher-mode #teacherRoot{display:grid!important}
         <button class="t-home" id="tHome">Home</button>
         <div id="tModules"></div><button class="t-covernotes" id="tCoverNotes" aria-label="Teacher Notes">Teacher Notes</button>
       </aside>
-      <main class="t-work"><button class="t-lessons-toggle" id="tLessonsToggle" type="button" aria-expanded="false" aria-controls="tRightLessons">Уроки <span aria-hidden="true">⌄</span></button><div class="t-right-lessons" id="tRightLessons"><div class="t-right-label">KATYA · LESSONS</div><button id="tSubtitle" type="button"><small>TODAY · LESSON 10</small><strong>The Subtitle That Changed the Scene</strong><span>K-drama · subtitles · B2 →</span></button><button id="tFameCulture" type="button"><small>LESSON 9</small><strong>Beyond the Perfect Image</strong><span>K-pop · Culture Shock · B2–C1 →</span></button><button id="tAiCheat" type="button"><small>NEW LESSON · KOREA</small><strong>AI Exam Cheat Confesses</strong><span>Suneung · AI cheating · Headlines · B2 →</span></button><button id="tSeries" type="button"><small>NEW SERIES · MODULE 2</small><strong>Status Update</strong><span>5 lessons · Generations · Money · Likes →</span></button><button id="tPrevLesson" type="button"><small>PREVIOUS LESSON</small><strong>Gen Z & Money</strong><span>Generations · Money · Conditionals →</span></button><button id="tCurrentLesson" type="button"><small>TODAY'S LESSON</small><strong>Are We Addicted to Being Seen?</strong><span>The Attention Trap · B2+ →</span></button><button id="tKorea" type="button"><small>PREVIOUS LESSON · KOREA</small><strong>The Price of Being Seen</strong><span>Fandom · Money · K-pop · B2 →</span></button><button id="tSuneung" type="button"><small>LESSON 7 · KOREA</small><strong>The Hardest Exam in Korea</strong><span>Suneung · Pressure · Rituals · B2 →</span></button></div><button class="t-board-fullscreen" id="tBoardFullscreen">На весь экран</button>
+      <main class="t-work"><button class="t-lessons-toggle" id="tLessonsToggle" type="button" aria-expanded="false" aria-controls="tRightLessons">Уроки · Module 3 <span aria-hidden="true">⌄</span></button><div class="t-right-lessons" id="tRightLessons" role="region" aria-label="Module 3 — порядок уроков"></div><button class="t-board-fullscreen" id="tBoardFullscreen">На весь экран</button>
         <section class="t-cover"><img class="t-art" id="tArt" alt="Katya English Hub — Small steps. Big progress."></section><section class="t-module-dialog" id="tModuleDialog" role="dialog" aria-modal="true" aria-labelledby="tModuleTitle" hidden><h2 id="tModuleTitle"></h2><p>Материалы этого модуля пока не добавлены.</p><button id="tModuleClose">Назад</button></section>
         <section class="t-view" id="tView">
           <div class="t-top">
@@ -421,52 +421,63 @@ html.teacher-mode #teacherRoot{display:grid!important}
       const message=document.createElement('p');message.textContent='Обложка не загрузилась. Обновите страницу.';message.style.cssText='position:absolute;left:25%;top:40%';root.appendChild(message);
     });
 
+    const SERIES={id:'status-update',title:'Status Update · series',url:'series-status-update.html?v=20261020'};
+    // Existing lesson IDs are retained so saved Teacher Notes keep the same keys.
+    const recentLessons=[
+      {id:'genz-money',title:'Gen Z & Money',url:'lesson3-money-generations.html'},
+      {id:'m1l4',title:'The Attention Trap',url:'lesson5-attention-trap.html?v=20261029-bright'},
+      {id:'m1l6',title:'The Price of Being Seen',url:'lesson6-korea-being-seen.html?v=20261102-k5'},
+      {id:'m1l7',title:'The Hardest Exam in Korea',url:'lesson7-suneung-korea.html?v=20261108-s5'},
+      {id:'m1l8',title:'AI Exam Cheat Confesses',url:'lesson8-ai-exam-cheating.html?v=20261120a'},
+      {id:'m1l9',title:'Beyond the Perfect Image',url:'lesson9-fame-culture.html?v=katya-style2'},
+      {id:'m1l10',title:'The Subtitle That Changed the Scene',url:'lesson10-subtitle.html'}
+    ];
     const course=[
       {module:'Module 1',lessons:[
         {id:'m1l1',title:'Lesson 1 · Elections in Russia',url:'../kate-english-hub/extra-practice-elections-russia.html'},
         {id:'m1l2',title:'Lesson 2 · Generations',url:'../kate-english-hub/homework-lesson2-generations.html'},
-        {id:'m1l3',title:'Lesson 3 · Useful Tools',url:'../kate-english-hub/useful-tools-false-synonyms.html'},
-        {id:'m1l4',title:'Lesson 5 · The Attention Trap',url:'lesson5-attention-trap.html?v=20261029-bright'},
-        {id:'m1l6',title:'Lesson 6 · Social media: Korea and teens',url:'lesson6-korea-being-seen.html?v=20261102-k5'},
-        {id:'m1l7',title:'Lesson 7 · Suneung: the hardest exam in Korea',url:'lesson7-suneung-korea.html?v=20261108-s5'},
-        {id:'m1l8',title:'Lesson 8 · AI cheating before the Suneung',url:'lesson8-ai-exam-cheating.html?v=20261120a'},
-        {id:'m1l9',title:'Lesson 9 · Beyond the Perfect Image',url:'lesson9-fame-culture.html?v=katya-style2'},
-        {id:'m1l10',title:'Lesson 10 · The Subtitle That Changed the Scene',url:'lesson10-subtitle.html'}
+        {id:'m1l3',title:'Lesson 3 · Useful Tools',url:'../kate-english-hub/useful-tools-false-synonyms.html'}
       ]},
-      ...Array.from({length:7},(_,i)=>({module:'Module '+(i+2),lessons:[
-        {id:'m'+(i+2)+'l1',title:'Lesson 1',url:''},
-        {id:'m'+(i+2)+'l2',title:'Lesson 2',url:''},
-        {id:'m'+(i+2)+'l3',title:'Lesson 3',url:''}
-      ]}))
+      {module:'Module 2',lessons:[SERIES]},
+      {module:'Module 3',lessons:recentLessons},
+      ...Array.from({length:5},(_,i)=>({module:'Module '+(i+4),lessons:[]}))
     ];
 
-    const SERIES={id:'status-update',title:'Status Update · series',url:'series-status-update.html?v=20261020'};
-    document.getElementById('tSeries').onclick=()=>openLesson(1,SERIES);
-    document.getElementById('tCurrentLesson').onclick=()=>openLesson(0,course[0].lessons[3]);
-    document.getElementById('tKorea').onclick=()=>openLesson(0,course[0].lessons[4]);
-    document.getElementById('tSuneung').onclick=()=>openLesson(0,course[0].lessons[5]);
-    document.getElementById('tSubtitle').onclick=()=>openLesson(0,course[0].lessons.find(x=>x.id==='m1l10'));
-    document.getElementById('tFameCulture').onclick=()=>openLesson(0,{id:'m1l9',title:'Beyond the Perfect Image',url:'lesson9-fame-culture.html?v=katya-style2'});
-    document.getElementById('tAiCheat').onclick=()=>openLesson(0,course[0].lessons[6]);
-    document.getElementById('tPrevLesson').onclick=()=>openLesson(0,{id:'genz-money',title:'Gen Z & Money',url:'lesson3-money-generations.html'});
     let current='';
+    let module3Button=null;
     const lessonsToggle=document.getElementById('tLessonsToggle');
     const lessonsPanel=document.getElementById('tRightLessons');
-    lessonsToggle.onclick=()=>{
-      const opened=lessonsPanel.classList.toggle('is-open');
+    const rightLabel=document.createElement('div');rightLabel.className='t-right-label';rightLabel.textContent='MODULE 3 · ПОРЯДОК УРОКОВ';lessonsPanel.appendChild(rightLabel);
+    course[2].lessons.forEach((l,i)=>{
+      const b=document.createElement('button');b.type='button';b.dataset.id=l.id;
+      const number=document.createElement('small');number.textContent=String(i+1).padStart(2,'0');
+      const title=document.createElement('strong');title.textContent=l.title;
+      b.append(number,title);b.onclick=()=>openLesson(2,l);lessonsPanel.appendChild(b);
+    });
+    function setLessonsOpen(opened){
+      lessonsPanel.classList.toggle('is-open',opened);
       lessonsToggle.setAttribute('aria-expanded',String(opened));
       lessonsToggle.querySelector('span').textContent=opened?'⌃':'⌄';
-    };
+      if(module3Button){
+        module3Button.classList.toggle('open',opened);
+        module3Button.setAttribute('aria-expanded',String(opened));
+      }
+    }
+    function toggleLessons(){
+      document.getElementById('tModuleDialog').hidden=true;
+      setLessonsOpen(!lessonsPanel.classList.contains('is-open'));
+    }
+    lessonsToggle.onclick=toggleLessons;
     const modules=document.getElementById('tModules');
     course.forEach((m,mi)=>{
       const wrap=document.createElement('div');wrap.className='t-modwrap';
       const mb=document.createElement('button');mb.className='t-module';
       mb.innerHTML='<span>'+m.module+'</span><span>›</span>';
-      mb.setAttribute('aria-label',m.module);if(mi===0)mb.setAttribute('aria-expanded','false');
+      mb.setAttribute('aria-label',m.module);if(mi===0||mi===2)mb.setAttribute('aria-expanded','false');if(mi===2){module3Button=mb;mb.setAttribute('aria-controls','tRightLessons');}
       mb.style.top=([18.5,42.5,48.8,55.1,61.4,67.7,74,80.3][mi])+'%';
       const list=document.createElement('div');list.className='t-lessons';
-      mb.onclick=()=>{if(mi===1){openLesson(1,SERIES);return;}if(mi===0){document.getElementById('tModuleDialog').hidden=true;const expanded=list.classList.toggle('open');mb.classList.toggle('open',expanded);mb.setAttribute('aria-expanded',String(expanded));return;}document.getElementById('tModuleTitle').textContent=m.module;document.getElementById('tModuleDialog').hidden=false;document.getElementById('tModuleClose').focus()};
-      m.lessons.forEach(l=>{
+      mb.onclick=()=>{if(mi===1){openLesson(1,SERIES);return;}if(mi===2){toggleLessons();if(lessonsPanel.classList.contains('is-open'))lessonsPanel.querySelector('button').focus();return;}if(mi===0){document.getElementById('tModuleDialog').hidden=true;const expanded=list.classList.toggle('open');mb.classList.toggle('open',expanded);mb.setAttribute('aria-expanded',String(expanded));return;}document.getElementById('tModuleTitle').textContent=m.module;document.getElementById('tModuleDialog').hidden=false;document.getElementById('tModuleClose').focus()};
+      if(mi===0)m.lessons.forEach(l=>{
         const b=document.createElement('button');
         b.className='t-lesson'+(!l.url?' empty':'');
         b.textContent=l.title;
@@ -488,14 +499,14 @@ html.teacher-mode #teacherRoot{display:grid!important}
       document.getElementById('tNotesTitle').textContent=l.title+' · Notes';
       document.getElementById('tNoteText').value=localStorage.getItem('katya_teacher_'+l.id)||'';
       document.getElementById('tNotes').classList.remove('on');
-      document.getElementById('tView').classList.add('on');lessonsPanel.classList.remove('is-open');lessonsToggle.setAttribute('aria-expanded','false');lessonsToggle.querySelector('span').textContent='⌄';document.getElementById('tRightLessons').style.display='none';lessonsToggle.style.display='none';
+      document.getElementById('tView').classList.add('on');setLessonsOpen(false);document.getElementById('tRightLessons').style.display='none';lessonsToggle.style.display='none';
       try{if(!document.fullscreenElement&&root.requestFullscreen)root.requestFullscreen().catch(()=>{})}catch(e){}
       const fr=document.getElementById('tFrame'), ph=document.getElementById('tPlaceholder');
       if(l.url){ph.classList.remove('on');fr.style.display='block';fr.src=l.url}
       else{fr.src='about:blank';fr.style.display='none';document.getElementById('tPhTitle').textContent=course[mi].module+' · '+l.title;ph.classList.add('on')}
     }
     function goHome(){
-      document.getElementById('tView').classList.remove('on');document.getElementById('tRightLessons').style.display='';lessonsPanel.classList.remove('is-open');lessonsToggle.style.display='';
+      document.getElementById('tView').classList.remove('on');document.getElementById('tRightLessons').style.display='';setLessonsOpen(false);lessonsToggle.style.display='';
       document.getElementById('tFrame').src='about:blank';
       document.getElementById('tNotes').classList.remove('on');
       document.querySelectorAll('#teacherRoot .t-lesson').forEach(x=>x.classList.remove('active'));
@@ -510,7 +521,12 @@ html.teacher-mode #teacherRoot{display:grid!important}
     document.getElementById('tCoverNotes').onclick=()=>{current='general';document.getElementById('tNotesTitle').textContent='Teacher Notes';document.getElementById('tNoteText').value=localStorage.getItem('katya_teacher_general')||'';notes.classList.add('on');document.getElementById('tNoteText').focus()};
     document.addEventListener('keydown',e=>{if(e.key==='Escape'){notes.classList.remove('on');document.getElementById('tModuleDialog').hidden=true;goHome()}});
     document.getElementById('tHome').onclick=goHome;
-    document.getElementById('tBack').onclick=goHome;
+    document.getElementById('tBack').onclick=()=>{
+      const previous=current;
+      goHome();
+      const lastButton=[...lessonsPanel.querySelectorAll('button')].find(b=>b.dataset.id===previous);
+      if(lastButton){setLessonsOpen(true);lastButton.focus();}
+    };
     document.getElementById('tNotesBtn').onclick=()=>document.getElementById('tNotes').classList.toggle('on');
     document.getElementById('tSave').onclick=()=>{if(current)localStorage.setItem('katya_teacher_'+current,document.getElementById('tNoteText').value)};
     document.getElementById('tClear').onclick=()=>{if(current){document.getElementById('tNoteText').value='';localStorage.removeItem('katya_teacher_'+current)}};
@@ -596,7 +612,11 @@ html.teacher-mode #teacherRoot{display:grid!important}
  #teacherRoot .t-right-lessons{right:9px;top:calc(19% + 50px);width:min(240px,48vw)}
 }
 
-#teacherRoot .t-right-lessons{max-height:calc(77% - 12px);overflow-y:auto;align-content:start;overscroll-behavior:contain}
+#teacherRoot .t-right-lessons{max-height:calc(77% - 12px);overflow-y:auto;align-content:start;overscroll-behavior:contain;gap:5px}
+#teacherRoot .t-right-lessons button{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;gap:6px;padding:8px 10px;border-radius:11px}
+#teacherRoot .t-right-lessons strong{font-size:15px;line-height:1.15}
+#teacherRoot .t-right-label{font-size:10px;letter-spacing:.07em;padding:4px 3px}
+@media(max-width:760px){#teacherRoot .t-right-lessons{width:min(270px,56vw)}#teacherRoot .t-right-lessons strong{font-size:13px}}
 </style></head>
 <body>
 <div class="app">
