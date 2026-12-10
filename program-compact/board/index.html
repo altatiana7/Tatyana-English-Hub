@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program · Arina EGE - Teacher</title>
+<link rel="stylesheet" href="engine.css?v=20261210compact">
+<style>
+ body{font-size:17px}
+ .wrap{display:grid;grid-template-columns:300px 1fr;gap:14px;padding:12px 16px 16px;max-width:1380px;margin:0 auto}
+ .tl{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:4px;max-height:calc(100vh - 76px);overflow:auto}
+ .tl button{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:center;text-align:left;border:0;background:transparent;border-radius:9px;padding:6px 8px}
+ .tl button:hover{background:#f2f5fa}
+ .tl button.on{background:#e7eefb}
+ .tl .no{font:700 13px/1 "Segoe UI",Arial,sans-serif;width:28px;height:28px;border-radius:7px;display:grid;place-items:center;background:#e8edf5;color:var(--blue)}
+ .tl button.check .no{background:#fbe6e3;color:var(--red)}
+ .tl button.now .no{background:var(--blue);color:#fff}
+ .tl button.past{opacity:.6}
+ .tl b{display:block;font-size:15.5px;line-height:1.2}
+ .tl small{color:var(--muted);font-size:13px}
+ .rt{display:flex;flex-direction:column;gap:12px;min-width:0}
+ .next{display:flex;align-items:center;gap:14px;background:var(--blue);color:#fff;border-radius:12px;padding:12px 16px}
+ .next small{display:block;opacity:.8;font:600 12px/1.2 "Segoe UI",Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+ .next b{font-size:20px}
+ .next .sp{flex:1}
+ .next a,.next button{background:#fff;color:var(--blue);border:0;border-radius:9px;padding:9px 14px;font:700 15px/1 "Segoe UI",Arial,sans-serif;text-decoration:none}
+ .bk{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+ .bkH{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+ .bkH h1{font-size:24px}
+ .bkH span{color:var(--muted)}
+ .bkH .sp{flex:1}
+ .info{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 12px}
+ .info div{background:#f5f7fb;border-radius:9px;padding:7px 10px;font-size:14.5px}
+ .info i{display:block;font:700 11px/1.2 "Segoe UI",Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);font-style:normal;margin-bottom:2px}
+ .ls{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+ .lc{position:relative;border:1px solid var(--line);border-left:6px solid #c9d3e3;border-radius:11px;padding:8px 10px;background:#fff;text-align:left;display:flex;flex-direction:column;gap:2px;min-height:0}
+ .lc .d{font:700 13px/1.2 "Segoe UI",Arial,sans-serif;color:var(--blue);letter-spacing:.03em}
+ .lc b{font-size:17px}
+ .lc p{font-size:13.5px;color:var(--muted);line-height:1.3;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ .lc.ready{border-left-color:var(--blue);cursor:pointer}
+ .lc.ready:hover{box-shadow:0 6px 16px rgba(20,35,55,.08)}
+ .lc .st{position:absolute;right:10px;top:9px;font:700 11px/1 "Segoe UI",Arial,sans-serif;border-radius:5px;padding:4px 7px;background:#eef1f6;color:var(--muted)}
+ .lc.ready .st{background:#e2ecfb;color:var(--blue)}
+ .lc.today{outline:3px solid var(--red);outline-offset:-1px}
+ .lc.today .st{background:var(--red);color:#fff}
+ .lc.past{opacity:.6}.lc.selected-lesson{outline:2px solid #17634D;outline-offset:-1px;opacity:1}.tc>summary{min-height:44px}
+ .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+ .ruleBox{display:none;margin-top:12px;background:#f5f7fb;border-radius:10px;padding:10px 14px;font-size:15px}
+ .ruleBox.on{display:block}
+ .ruleBox ul{margin:4px 0 8px 18px}
+ .ruleBox table{border-collapse:collapse;font-size:14.5px}
+ .ruleBox td{padding:3px 10px 3px 0;border-bottom:1px solid #e3e8f0}
+ @media (max-height:640px){.tl{max-height:calc(100vh - 70px)}.info{margin:8px 0}.lc{min-height:96px}}
+
+ .tc{margin:12px 0;border:1px solid #d5e5e1;border-radius:12px;background:#f3f8f6;color:#203833}
+ .tc>summary{padding:10px 14px;font-weight:750;cursor:pointer;color:#075e58}
+ .tcBody{padding:0 14px 12px}
+ .tcBody p{margin:5px 0 9px;font-size:15px;line-height:1.45}
+ .tcPages{display:flex;gap:5px;flex-wrap:wrap;margin:5px 0 0}
+ .tcPages button{padding:6px 9px;font-size:14px;border:1px solid #b7d9cf;background:#fff;color:#0b5b4d;border-radius:8px;font-weight:650;cursor:pointer}
+ .tcPages button:hover{background:#d9ece6}
+ .tcChapters{align-items:center;margin:2px 0 8px}
+ .tcPages button.tcOpen{background:#e8f3ef;border-color:#0b5b4d}
+ .tcLabel{font:700 12px/1.2 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#075e58}
+ .tcUnit,.tcLesson{border-top:1px solid #d5e5e1;padding:8px 0}
+ .tcUnit>summary,.tcLesson>summary{cursor:pointer;font-weight:720;font-size:16px}
+ .tcLesson[open]>summary{color:#075e58}
+ .tcBody h3{font-size:17px;margin:14px 0 6px}
+
+ .wrap{grid-template-columns:188px minmax(0,1fr);gap:10px;width:100%;max-width:1660px}
+ .pTop{width:calc(100% - 32px);max-width:1628px}
+ .tl{position:sticky;top:10px;align-self:start;padding:5px;gap:2px;max-height:calc(100dvh - 26px)}
+ .tl button{grid-template-columns:22px minmax(0,1fr);gap:5px;padding:4px 5px}
+ .tl b{font-size:13px;overflow-wrap:anywhere}
+ .tl small{font-size:11px}
+ .tl .no{width:21px;height:21px;font-size:10px}
+ .tl button.past,.lc.past{opacity:1}
+ .rt{gap:9px}
+ .next{padding:9px 13px}
+ .bk{padding:12px}
+ .planbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0}
+ .planmeta{font-size:13px;color:var(--muted)}
+ .planfilter{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+ .planfilter button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+ .plan-group{margin:12px 0 16px}
+ .plan-group h2{margin:0 0 7px;font-size:19px}
+ .plan-group h2 button{font:inherit;background:none;border:0;padding:0;color:var(--blue);cursor:pointer;text-align:left}
+ .plan-group h2 small{font-size:12px;color:var(--muted);margin-left:7px}
+ .ls{gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .lc .d{font-size:11.5px;letter-spacing:.02em}
+ .lc.ready:hover .lc-label{color:#17634D}
+ .lc{padding:7px 8px;min-height:0}
+ .lc .d{font-size:12px}
+ .lc .lc-head{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
+ .lc .lc-label{font-size:17px}
+ .lc p{font-size:14px;line-height:1.28;margin:0}
+ .lc.done{background:#edf7ef;border-left-color:#2d7750}
+ .lessonMark{position:relative;z-index:1;display:inline-flex;align-items:center;gap:4px;padding:3px 4px;font:700 12px/1.1 system-ui,sans-serif;cursor:pointer}
+ .lessonMark input{margin:0;width:17px;height:17px;accent-color:#216d49;cursor:pointer}
+ .lessonLink{color:inherit;text-decoration:underline;text-underline-offset:2px}
+ .lesson-today{font:700 11px/1.1 system-ui,sans-serif;color:var(--red)}
+ .planinfo>summary{cursor:pointer;color:var(--blue);font:700 13px/1.2 system-ui,sans-serif}
+ button:focus-visible,input:focus-visible,.lessonLink:focus-visible{outline:2px solid #17634d;outline-offset:3px}
+ @media(min-width:1180px){.ls{grid-template-columns:repeat(4,minmax(0,1fr))}}
+ @media(max-width:940px){.ls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ @media(max-width:650px){.wrap{grid-template-columns:minmax(0,1fr);padding:8px}.pTop{width:calc(100% - 16px)}.tl{position:static;flex-direction:row;overflow-x:auto;max-height:none}.tl button{flex:0 0 auto;min-width:100px;max-width:145px}.tl small{display:none}.ls,.info{grid-template-columns:minmax(0,1fr)}.next{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header class="pTop"><span class="pTag">Teacher</span><div class="pTitle">Arina EGE · Program <span>· подготовка к ЕГЭ 2027 · цель 78</span></div><span class="sp"></span>
+ <button class="pBtn" id="rules">Правила и баллы</button>
+ <a class="pBtn" href="https://claude.ai/artifact/BKWYtAxXpkVcRpMeB6EdDa" target="_blank" rel="noopener">Печатная версия</a>
+ <a class="pBtn" href="../index.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 7.5 8 2l6 5.5M3.5 6.5V14h9V6.5"/></svg> Dashboard</a></header>
+<div class="wrap"><nav class="tl" id="tl" aria-label="Разделы учебной программы"></nav><section class="rt"><div class="next" id="next"></div><div class="bk" id="bk"></div></section></div>
+<link rel="stylesheet" href="topic-core/viewer.css?v=1">
+<script src="topic-core/vocab.js?v=1"></script>
+<script src="topic-core/viewer.js?v=20261210compact"></script>
+<script src="data/program.js?v=20261210education"></script>
+<script>
+(function(){
+'use strict';
+const P=window.PROGRAM,$=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const d0=s=>{const p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])};
+const now=new Date();now.setHours(0,0,0,0);
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=iso(now);
+const ru=s=>d0(s).toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'long'});
+const all=[];P.blocks.forEach(b=>b.lessons.forEach(l=>all.push(Object.assign({block:b},l))));
+const nextL=all.find(l=>l.date>=today)||all[all.length-1];
+const curBlock=P.blocks.find(b=>today>=b.start&&today<=b.end)||nextL.block;
+const planKey='arina-teacher-program:completed:v1';
+let marked={},filter='all',saveNotice='';
+try{const v=JSON.parse(localStorage.getItem(planKey)||'{}');if(v&&typeof v==='object'&&!Array.isArray(v))marked=v}catch{}
+const lessonKey=(b,l)=>l.id||[b.id,l.date,l.label].join('|');
+const isDone=(b,l)=>Object.hasOwn(marked,lessonKey(b,l))&&marked[lessonKey(b,l)]===true;
+const qsLesson=new URLSearchParams(location.search).get('lesson');
+let sel=location.hash==='#all'?null:P.blocks.find(b=>b.id===location.hash.slice(1))||(qsLesson?P.blocks.find(b=>b.lessons.some(l=>l.id===qsLesson)):null)||null;
+function pickBlock(id){sel=P.blocks.find(b=>b.id===id)||null;history.replaceState(null,'','#'+(sel?.id||'all'));tl();block();window.scrollTo(0,0)}
+function summaryCount(xs){return xs.filter(l=>isDone(l.block,l)).length+' / '+xs.length+' пройдено'}
+function noteText(){return saveNotice||'Отметки сохраняются в этом браузере.'}
+function lessonURL(l){return l.page||(l.id==='diag-1'?'diagnostic-2026-11-23.html':l.id==='diag-2'?'diagnostic-2026-11-25.html':l.id?'lesson.html?id='+l.id+'&v='+(l.id.startsWith('edu-')?'20261210board':'20261118a'):'')}
+function lessonCard(b,l){
+ const key=lessonKey(b,l), done=isDone(b,l),url=lessonURL(l);
+ return `<article class="lc${url?' ready':''}${done?' done':''}${l.date===today?' today':''}${l.id&&l.id===qsLesson?' selected-lesson':''}"${url?` data-open="${esc(url)}"`:''}><div class="lc-head"><span class="d">${esc(ru(l.date))} ${l.date===today?'<span class="lesson-today">· сегодня</span>':''}</span><label class="lessonMark"><input type="checkbox" data-mark="${esc(key)}" aria-label="Пройдено: ${esc(b.title)} · ${esc(l.label)} · ${esc(ru(l.date))}" ${done?'checked':''}><span>${done?'Пройдено':'Отметить'}</span></label></div><b class="lc-label">${url?`<a class="lessonLink" href="${esc(url)}">${esc(l.label)}</a>`:esc(l.label)}</b><p>${esc(l.plan)}</p></article>`;
+}
+function planBar(xs){
+ const opts=[['all','Все'],['todo','Не отмечены'],['done','Пройдены']];
+ return `<div class="planbar"><div><strong id="planCount" aria-live="polite">${summaryCount(xs)}</strong><div class="planmeta" id="planNotice">${esc(noteText())}</div></div><div class="planfilter" aria-label="Фильтр уроков">${opts.map(([id,label])=>`<button type="button" class="pBtn" data-filter="${id}" aria-pressed="${id===filter}">${label}</button>`).join('')}</div></div>`;
+}
+function filtered(b){return b.lessons.filter(l=>filter==='all'||isDone(b,l)===(filter==='done'))}
+function groupCards(b){const list=filtered(b);return list.length?`<div class="ls">${list.map(l=>lessonCard(b,l)).join('')}</div>`:'<p class="planmeta">Нет уроков с этой отметкой.</p>'}
+function ruleHTML(){return `<div class="ruleBox" id="rb"><b>Правила программы</b><ul>${P.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul><b>Где баллы</b><table>${P.points.map(r=>`<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td></tr>`).join('')}</table></div>`}
+function showAll(){const groups=P.blocks.filter(b=>filtered(b).length);$('#bk').innerHTML=`<div class="bkH"><h1>Все уроки</h1></div>${planBar(all)}${groups.length?groups.map(b=>`<section class="plan-group"><h2><button type="button" data-block="${esc(b.id)}">${esc(b.full||b.title)}</button><small>${esc(b.dates)}</small></h2>${groupCards(b)}</section>`).join(''):'<p class="planmeta">Нет уроков с этой отметкой.</p>'}${ruleHTML()}`}
+
+function tl(){
+ $('#tl').innerHTML=`<button type="button" class="${sel?'':'on'}" data-id="all"><span class="no">≡</span><span><b>Все уроки</b><small>Вся программа</small></span></button>`+P.blocks.map(b=>{const st=b.end<today?'past':(b===curBlock?'now':'');
+  return `<button class="${b.kind==='check'?'check ':''}${st}${b===sel?' on':''}" data-id="${b.id}"><span class="no">${b.n||'—'}</span><span><b>${esc(b.title)}</b><small>${esc(b.dates)}${b.letters?' · '+esc(b.letters):''}</small></span></button>`}).join('');
+ document.querySelectorAll('#tl button').forEach(x=>x.onclick=()=>{pickBlock(x.dataset.id)});
+}
+function next(){
+ const l=nextL,isT=l.date===today;
+ const dd=new Date(now); dd.setDate(dd.getDate()+1);
+ const tomorrow=iso(dd);
+ const isTomorrow=l.date===tomorrow;
+ $('#next').innerHTML=`<div><small>${isT?'Сегодня':(isTomorrow?'Завтра':'Ближайший урок')} · ${esc(ru(l.date))}</small><b>${esc(l.block.title)} · ${esc(l.label)}</b></div><span class="sp"></span>${l.id?`<a href="${l.page|| (l.id==='diag-1'?'diagnostic-2026-11-23.html?v=20261122a':l.id==='diag-2'?'diagnostic-2026-11-25.html':'lesson.html?id='+l.id+'&v='+(l.id.startsWith('edu-')?'20261210board':'20261122a'))}">Открыть урок</a>`:`<button id="nb">План</button>`}`;
+ const nb=document.getElementById('nb');if(nb)nb.onclick=()=>pickBlock(l.block.id);
+}
+
+const topicCore={"chapters":[["Family",[3,7,10,14,20,22,null,25,27]],["Appearance and character",[27,29,32,36,37,39,41,43,45]],["Youth and social life",[45,49,58,62,70,71,72,74,77]],["Health",[77,79,82,85,88,89,91,92,94]],["Education",[94,97,101,104,107,108,110,112,114]],["Career and work",[114,116,120,123,128,129,131,134,135]],["Shopping",[135,138,142,144,147,149,151,153,155]],["Foreign languages",[156,159,164,168,176,178,180,182,184]],["Sport and physical activity",[184,186,188,190,194,196,200,202,203]],["Business communication",[203,205,207,209,214,216,219,220,221]],["Travel and tourism",[221,223,225,226,229,230,233,235,236]],["Nature and environment",[236,238,240,241,243,244,246,247,248]],["Mass media",[248,250,251,253,255,256,258,259,260]],["Science and technology",[260,261,263,264,266,267,269,270,271]],["Problems of modern civilisation",[271,273,274,275,277,278,279,280,281]],["Countries, culture and history",[281,283,284,286,288,289,290,291,292]],["Outstanding people",[292,293,294,296,297,298,299,301,302]]],"blocks":{"edu":["E H",[["E21","Лексика школы перед чтением 11. Текст книги — на понимание и пересказ."],["E45","Фразовые глаголы и сочетаемость перед do / make. Устное 2 — вопросы о языковых курсах. Аргументы о школьной форме со стр. PDF 108–109 можно перенести в обсуждение плюсов и минусов для устного 4."],["E3H3","Гнёзда слов Education и Foreign Languages — разобрать части речи и орфографию. Практика 19–29 — по исходному плану ФИПИ."],["E4H46","Лексические ловушки и связный текст 30–36 по языкам. Для эссе взять тренировку «проблема и решение»."],["E5H5","Вопросы о курсе и проект об изучении языков — перед устным комплектом EXPERT."],["E6H67","Аргументы о школьной форме перенести в подготовку к письму/эссе. Само письмо 37 — в существующем тренажёре. Topic Break — для повторения."]]],"work":["F J",[["F124J6","Работа и выбор профессии: текст, коллокации, лексика 30–36. Письмо 37 — деловое общение по ситуации из книги."],["F634J6","Карьерные проблемы и решения для эссе. Словообразовательные гнёзда и лексические пары — к уроку."],["F3J3","Повторить словообразовательные семьи перед 19–29 ФИПИ."],["J14F45","Выделить опорные связи в тексте о деловом общении. Задание для устного — сравнить варианты работы."],["F5J5","Речевые опоры по работе и деловому общению перед EXPERT."],["F67J67","Выбрать эссе о карьере или деловом общении. Миссия из книги — на повторение лексики."]]],"food":["D",[["D12345","Лексика питания и здоровья, словообразовательные семьи и лексический разбор. Для устного 4 — занятия на улице и в зале."],["D46","Здоровые привычки и аргументы для эссе. Отработать фразовые глаголы и предлоги из лексического раздела."],["D3","Словообразовательные гнёзда перед грамматикой ФИПИ. Письмо о питании — из исходной домашней работы."],["D124","Текст, тематическая лексика и 30–36. Устное 2 — по действующему материалу урока."],["D57","Речевые опоры о физической активности. Topic Break — после комплекта EXPERT."]]],"hobby":["I",[["I12","Разогрев по спорту и активному досугу. Из текста выделить главную мысль каждого абзаца перед чтением 10."],["I146","Текст о спорте — для поиска доказательств перед 12–18. Из письма 37 составить три прямых вопроса."],["I3","Разбор гнёзд слов перед 19–29 ФИПИ."],["I36","Подготовить вступление к спортивному проекту и проверить словообразовательные семьи."],["I5","Объявление, интервью и сравнение видов спорта перед EXPERT."],["I67","Полное эссе на тему спорта. Topic Break — после мини-теста."]]],"money":["G",[["G126","Лексика покупок и аргументы для описания данных. Текст книги — для поиска смысловых связей перед чтением 11."],["G456","Коллокации, фразовые глаголы и устное 4 о способах покупок. Использовать диаграмму 38.2."],["G3","Словообразовательные гнёзда перед заданиями ФИПИ на условные предложения."],["G1356","Найти доказательства в тексте о покупках и сформулировать сравнения по диаграмме."],["G24","Торговая лексика и 30–36. Письмо 37 и устное 2 — по исходным материалам Fashion."],["G567","Сравнить способы покупок, написать 38.2. Topic Break — на закрепление."]]],"people":["A B C",[["B1236C6","Внешность и характер. Личное письмо 37 о персонаже или дружбе."],["A1456C145","Текст о взаимоотношениях, коллокации, устное о друзьях. Отработать проблему и решение для 38."],["A3B3C3","Разобрать тематические семьи слов перед заданиями 19–29 ФИПИ."],["C1245","Лексика молодёжи, волонтёрства и социальных связей. Выделить главные мысли перед чтением 10."],["A5B5C5","Устные опоры: семья, люди как пример для подражания, дружба. Затем комплект EXPERT."],["A6B7C7","Эссе о семейном общении и повторение лексики через задания Topic Break."]]],"media":["M",[["M1346","Лексические ловушки и словообразование. Таблица 38.1 о способах получения новостей."],["M1245","Объяснить ответ цитатой из текста. Материал о новостях — для устного разогрева; письмо 37 взять из урока."],["M3","Семьи слов о медиа перед 19–29 ФИПИ."],["M456","30–36, проект о новостях и абзац о проблеме и решении для 38.1."],["M57","Лексика для устного комплекта EXPERT. Topic Break — короткое повторение."]]],"science":["N",[["N1236","Цифровые навыки, технологии и словообразовательные семьи. Диаграмма 38.2."],["N1345","Лексика и 30–36. Текст — для поиска доказательств и связей; устные опоры перед фото-проектом из урока."],["N3","Тематические гнёзда слов перед заданиями ФИПИ на пассив и модальные."],["N156","Разобрать логику текста перед чтением 11. Диаграмма — для устного пересказа сравнения и эссе."],["N5","Устные опоры и текст для домашнего чтения вслух перед EXPERT."],["N67","Полное 38.2 и повторение тематических слов в Topic Break."]]],"russia":["P Q",[["P14Q146","Текст о культуре или выдающихся людях, 30–36. Письмо 37 — из главы о выдающихся людях."],["P256","Лексика о культурном наследии и таблица 38.1. Устное 2 — по действующему уроку."],["P3Q3","Гнёзда слов перед тренировкой 19–29 ФИПИ."],["P14Q135","Работа со связями текста и лексикой. Подготовить аргументы к устному фото-проекту по материалам курса."],["P5Q5","Интервью по истории, культуре и выдающимся людям перед Russian Core."],["Q267P7","Письмо 37, лексика и Topic Break о культуре или выдающихся людях."]]],"env":["L O",[["L125O6","Тематическое чтение для поиска связей. Экологический фото-проект и письмо 37 о современных проблемах."],["L6O125","Проблема и решение по 38.1, затем подтверждение ответа фрагментом текста и устная аргументация."],["L3O3","Лексический повтор и семьи слов перед 19–29 ФИПИ."],["L34O34","Словообразование и сочетаемость по экологии и общественным проблемам; аудио по исходному плану."],["L567O57","Фото-проект и устные опоры перед EXPERT. На дом полное эссе 38.1; Topic Break на закрепление."]]],"travel":["K",[["K12","Транспорт и виды путешествий: лексика и главные мысли абзацев перед заданием 10."],["K234","Лексика аэропорта, фразовые глаголы и гнёзда слов перед заданием ФИПИ."],["K3","Словообразовательные гнёзда для повторения перед 19–29 ФИПИ."],["K156","Письмо 37, устные опоры и работа с главными мыслями текста."],["K46","30–36, письмо 37 и 38.1 — для разбора после письменного Exam Set."],["K57","Устные опоры на повторение после Exam Set; Topic Break — домашнее закрепление."]]]}};
+const coreParts=['Чтение и идеи','Лексика','Семьи слов','Лексическая практика','Говорение','Письмо','Topic Break','Ключи'];
+const coreLesson=new URLSearchParams(location.search).get('lesson');
+function corePage(id, part, label){
+ return `<button type="button" data-core-id="${id}" data-core-part="${part}">${esc(label)}</button>`;
+}
+function coreUnitButton(id, label){
+ return `<button type="button" class="tcOpen" data-core-id="${id}" data-core-part="0">${esc(label)}</button>`;
+}
+function coreHTML(block){
+ const entry=topicCore.blocks[block.id];
+ if(!entry)return '';
+ const [ids, assignments]=entry;
+ const chapter=id=>topicCore.chapters[id.charCodeAt(0)-65];
+ const unitIds=ids.split(' ').filter(Boolean);
+ // Каждый материал — одна кнопка. Главы, которые нужны нескольким блокам,
+ // открываем здесь же, без второго списка «все материалы глав».
+ const chaptersButtons=unitIds.map(id=>{
+  const unit=chapter(id);
+  const total=unit[1].filter(Boolean).length;
+  return coreUnitButton(id, unit[0]+' · '+total+' материалов');
+ }).join('');
+ const lessons=block.lessons.map((lesson,i)=>{
+  const [refs,note]=assignments[i]||['',''];
+  const seen=new Set();
+  const pages=(refs.match(/[A-Q][1-8]+/g)||[]).flatMap(ref=>{
+   const unit=chapter(ref[0]);
+   return [...ref.slice(1)].map(n=>{
+    const index=Number(n)-1;
+    const key=ref[0]+':'+index;
+    if(seen.has(key)||!unit[1][index])return '';
+    seen.add(key);
+    return corePage(ref[0],index,unit[0]+' · '+coreParts[index]);
+   }).filter(Boolean);
+  }).join('');
+  const focus=coreLesson&&coreLesson===lesson.id;
+  return `<details class="tcLesson"${focus?' open data-focus':''}><summary>${esc(ru(lesson.date))} · ${esc(lesson.label)}</summary><p>${esc(note)}</p><div class="tcPages">${pages}</div></details>`;
+ }).join('');
+ return `<details class="tc" id="topic-core"><summary>TOPIC CORE · учебные материалы по урокам</summary>
+ <div class="tcBody"><p>TOPIC CORE · @kate.ege. Выбери урок. Материалы урока открываются на одном экране: все карточки части сразу, без перелистывания. Ключи доступны отдельно. Черновики сохраняются в этом браузере.</p>
+ <div class="tcPages tcChapters"><span class="tcLabel">Вся глава целиком:</span>${chaptersButtons}</div>
+ <h3>По урокам</h3>${lessons}
+ <p>Гнёзда слов из книги используй для разбора. Экзаменационные 19–29 и аудирование выполняй по источникам основного плана. Тексты «Чтение и идеи» подходят для разбора и пересказа. Формат 10, 11 и 12–18 отрабатывается в заданиях курса.</p></div></details>`;
+}
+function bindCore(){
+ document.querySelectorAll('[data-core-id]').forEach(button=>{
+  button.onclick=()=>window.openArinaTopicCore(button.dataset.coreId,Number(button.dataset.corePart));
+ });
+}
+function block(){
+ if(!sel)return showAll();
+ const b=sel;
+ const info=b.kind==='check'?[['Материал',b.src]]:[['Папка Крыловой',b.folder],['Грамматика · суббота',b.grammar],['Навык блока',b.skill],['EXPERT · тема',b.expert],['Громова 2026',b.gromova],['ЕГЭ PPT',b.ppt]];
+ $('#bk').innerHTML=`<div class="bkH"><h1>${b.n?b.n+'. ':''}${esc(b.full||b.title)}</h1><span>${esc(b.dates)}${b.letters?' · темы ФИПИ '+esc(b.letters):''}${b.write?' · письмо '+esc(b.write):''}</span><span class="sp"></span></div>
+ ${planBar(all.filter(l=>l.block===b))}
+ ${groupCards(b)}
+ <details class="planinfo"><summary>План и источники блока</summary><div class="info">${info.map(x=>`<div><i>${esc(x[0])}</i>${esc(x[1])}</div>`).join('')}</div></details>
+ <div class="tools"${b.id==='edu'?' aria-label="Материалы Education"':''}>${b.id==='edu'?'<a class="pBtn" href="lesson.html?id=edu-5&amp;v=20261210board">9 декабря · Speaking 1–4</a><a class="pBtn" href="education-error-training.html">Тренировка по ошибкам СтатГрада</a><button type="button" class="pBtn" id="eduCoreJump">TOPIC CORE · Education</button>':''}${b.cheatsheet?`<a class="pBtn" href="${esc(b.cheatsheet)}">Cheatsheet блока</a>`:''}</div>
+ ${coreHTML(b)}
+ ${ruleHTML()}`;
+ bindCore();
+ const coreJump=document.getElementById('eduCoreJump');
+ if(coreJump)coreJump.onclick=()=>window.openArinaTopicCore('E',0);
+ }
+$('#bk').addEventListener('click',e=>{
+ const f=e.target.closest('[data-filter]');if(f){filter=f.dataset.filter;block();document.querySelector('[data-filter="'+filter+'"]')?.focus();return}
+ const b=e.target.closest('[data-block]');if(b){pickBlock(b.dataset.block);return}
+ if(e.target.closest('a,button,input,label,summary'))return;
+ const card=e.target.closest('.lc[data-open]');if(card)location.href=card.dataset.open;
+});
+$('#bk').addEventListener('change',e=>{
+ const cb=e.target.closest('input[data-mark]');if(!cb)return;
+ if(cb.checked)marked[cb.dataset.mark]=true;else delete marked[cb.dataset.mark];
+ try{localStorage.setItem(planKey,JSON.stringify(marked));saveNotice=''}catch{saveNotice='Не удалось сохранить в этом браузере. Отметки пока видны только на странице.'}
+ cb.closest('.lc').classList.toggle('done',cb.checked);
+ cb.parentElement.querySelector('span').textContent=cb.checked?'Пройдено':'Отметить';
+ $('#planCount').textContent=summaryCount(sel?all.filter(l=>l.block===sel):all);
+ $('#planNotice').textContent=noteText();
+ if(filter==='todo'&&cb.checked||filter==='done'&&!cb.checked)block();
+});
+window.addEventListener('storage',e=>{if(e.key!==planKey)return;try{marked=JSON.parse(e.newValue||'{}')||{};block()}catch{}});
+$('#rules').onclick=()=>{const r=document.getElementById('rb');if(r)r.classList.toggle('on')};
+tl();next();block();
+scrollTo(0,0);
+})();
+</script>
+</body>
+</html>
