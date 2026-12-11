@@ -1,0 +1,122 @@
+diff --git a/program/index.html b/program/index.html
+index 4fc89b8..f3fc5c9 100644
+--- a/program/index.html
++++ b/program/index.html
+@@ -4,7 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Program · Arina EGE - Teacher</title>
+-<link rel="stylesheet" href="engine.css?v=20261118a">
++<link rel="stylesheet" href="engine.css?v=20261210compact">
+ <style>
+  body{font-size:17px}
+  .wrap{display:grid;grid-template-columns:300px 1fr;gap:14px;padding:12px 16px 16px;max-width:1380px;margin:0 auto}
+@@ -33,10 +33,10 @@
+  .info div{background:#f5f7fb;border-radius:9px;padding:7px 10px;font-size:14.5px}
+  .info i{display:block;font:700 11px/1.2 "Segoe UI",Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);font-style:normal;margin-bottom:2px}
+  .ls{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+- .lc{position:relative;border:1px solid var(--line);border-left:6px solid #c9d3e3;border-radius:11px;padding:9px 12px;background:#fff;text-align:left;display:flex;flex-direction:column;gap:3px;min-height:112px}
++ .lc{position:relative;border:1px solid var(--line);border-left:6px solid #c9d3e3;border-radius:11px;padding:8px 10px;background:#fff;text-align:left;display:flex;flex-direction:column;gap:2px;min-height:0}
+  .lc .d{font:700 13px/1.2 "Segoe UI",Arial,sans-serif;color:var(--blue);letter-spacing:.03em}
+- .lc b{font-size:18px}
+- .lc p{font-size:14.5px;color:var(--muted);line-height:1.35}
++ .lc b{font-size:17px}
++ .lc p{font-size:13.5px;color:var(--muted);line-height:1.3;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .lc.ready{border-left-color:var(--blue);cursor:pointer}
+  .lc.ready:hover{box-shadow:0 6px 16px rgba(20,35,55,.08)}
+  .lc .st{position:absolute;right:10px;top:9px;font:700 11px/1 "Segoe UI",Arial,sans-serif;border-radius:5px;padding:4px 7px;background:#eef1f6;color:var(--muted)}
+@@ -57,6 +57,11 @@
+  .tcBody{padding:0 14px 12px}
+  .tcBody p{margin:5px 0 9px;font-size:15px;line-height:1.45}
+  .tcPages{display:flex;gap:5px;flex-wrap:wrap;margin:5px 0 0}
++ .tcPages button{padding:6px 9px;font-size:14px;border:1px solid #b7d9cf;background:#fff;color:#0b5b4d;border-radius:8px;font-weight:650;cursor:pointer}
++ .tcPages button:hover{background:#d9ece6}
++ .tcChapters{align-items:center;margin:2px 0 8px}
++ .tcPages button.tcOpen{background:#e8f3ef;border-color:#0b5b4d}
++ .tcLabel{font:700 12px/1.2 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#075e58}
+  .tcUnit,.tcLesson{border-top:1px solid #d5e5e1;padding:8px 0}
+  .tcUnit>summary,.tcLesson>summary{cursor:pointer;font-weight:720;font-size:16px}
+  .tcLesson[open]>summary{color:#075e58}
+@@ -81,8 +86,10 @@
+  .plan-group h2{margin:0 0 7px;font-size:19px}
+  .plan-group h2 button{font:inherit;background:none;border:0;padding:0;color:var(--blue);cursor:pointer;text-align:left}
+  .plan-group h2 small{font-size:12px;color:var(--muted);margin-left:7px}
+- .ls{gap:7px;grid-template-columns:repeat(3,minmax(0,1fr))}
+- .lc{padding:8px 9px;min-height:0}
++ .ls{gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}
++ .lc .d{font-size:11.5px;letter-spacing:.02em}
++ .lc.ready:hover .lc-label{color:#17634D}
++ .lc{padding:7px 8px;min-height:0}
+  .lc .d{font-size:12px}
+  .lc .lc-head{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
+  .lc .lc-label{font-size:17px}
+@@ -94,7 +101,7 @@
+  .lesson-today{font:700 11px/1.1 system-ui,sans-serif;color:var(--red)}
+  .planinfo>summary{cursor:pointer;color:var(--blue);font:700 13px/1.2 system-ui,sans-serif}
+  button:focus-visible,input:focus-visible,.lessonLink:focus-visible{outline:2px solid #17634d;outline-offset:3px}
+- @media(min-width:1450px){.ls{grid-template-columns:repeat(4,minmax(0,1fr))}}
++ @media(min-width:1180px){.ls{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  @media(max-width:940px){.ls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:650px){.wrap{grid-template-columns:minmax(0,1fr);padding:8px}.pTop{width:calc(100% - 16px)}.tl{position:static;flex-direction:row;overflow-x:auto;max-height:none}.tl button{flex:0 0 auto;min-width:100px;max-width:145px}.tl small{display:none}.ls,.info{grid-template-columns:minmax(0,1fr)}.next{flex-wrap:wrap}}
+ </style>
+@@ -107,7 +114,7 @@
+ <div class="wrap"><nav class="tl" id="tl" aria-label="Разделы учебной программы"></nav><section class="rt"><div class="next" id="next"></div><div class="bk" id="bk"></div></section></div>
+ <link rel="stylesheet" href="topic-core/viewer.css?v=1">
+ <script src="topic-core/vocab.js?v=1"></script>
+-<script src="topic-core/viewer.js?v=20261209workspace"></script>
++<script src="topic-core/viewer.js?v=20261210compact"></script>
+ <script src="data/program.js?v=20261210education"></script>
+ <script>
+ (function(){
+@@ -166,30 +173,42 @@ const coreLesson=new URLSearchParams(location.search).get('lesson');
+ function corePage(id, part, label){
+  return `<button type="button" data-core-id="${id}" data-core-part="${part}">${esc(label)}</button>`;
+ }
++function coreUnitButton(id, label){
++ return `<button type="button" class="tcOpen" data-core-id="${id}" data-core-part="0">${esc(label)}</button>`;
++}
+ function coreHTML(block){
+  const entry=topicCore.blocks[block.id];
+  if(!entry)return '';
+  const [ids, assignments]=entry;
+  const chapter=id=>topicCore.chapters[id.charCodeAt(0)-65];
+- const units=ids.split(' ').map(id=>{
++ const unitIds=ids.split(' ').filter(Boolean);
++ // Каждый материал — одна кнопка. Главы, которые нужны нескольким блокам,
++ // открываем здесь же, без второго списка «все материалы глав».
++ const chaptersButtons=unitIds.map(id=>{
+   const unit=chapter(id);
+-  const parts=coreParts.map((label,i)=>{return unit[1][i]?corePage(id,i,label):''}).join('');
+-  const extra=corePage(id,8,'Тренировка лексики');
+-  return `<details class="tcUnit"><summary>${esc(unit[0])}</summary><div class="tcPages">${parts}${extra}</div></details>`;
++  const total=unit[1].filter(Boolean).length;
++  return coreUnitButton(id, unit[0]+' · '+total+' материалов');
+  }).join('');
+  const lessons=block.lessons.map((lesson,i)=>{
+-  const [refs,note]=assignments[i];
+-  const pages=refs.match(/[A-Q][1-8]+/g).flatMap(ref=>{
++  const [refs,note]=assignments[i]||['',''];
++  const seen=new Set();
++  const pages=(refs.match(/[A-Q][1-8]+/g)||[]).flatMap(ref=>{
+    const unit=chapter(ref[0]);
+-   return [...ref.slice(1)].map(n=>{const index=Number(n)-1;return corePage(ref[0],index,unit[0]+' · '+coreParts[index])});
++   return [...ref.slice(1)].map(n=>{
++    const index=Number(n)-1;
++    const key=ref[0]+':'+index;
++    if(seen.has(key)||!unit[1][index])return '';
++    seen.add(key);
++    return corePage(ref[0],index,unit[0]+' · '+coreParts[index]);
++   }).filter(Boolean);
+   }).join('');
+   const focus=coreLesson&&coreLesson===lesson.id;
+   return `<details class="tcLesson"${focus?' open data-focus':''}><summary>${esc(ru(lesson.date))} · ${esc(lesson.label)}</summary><p>${esc(note)}</p><div class="tcPages">${pages}</div></details>`;
+  }).join('');
+  return `<details class="tc" id="topic-core"><summary>TOPIC CORE · учебные материалы по урокам</summary>
+- <div class="tcBody"><p>TOPIC CORE · @kate.ege. Выбери урок или главу. Каждый раздел открывается на отдельном рабочем экране с навигацией, карточками и заданиями. Ключи доступны отдельно. Черновики сохраняются в этом браузере.</p>
++ <div class="tcBody"><p>TOPIC CORE · @kate.ege. Выбери урок. Материалы урока открываются на одном экране: все карточки части сразу, без перелистывания. Ключи доступны отдельно. Черновики сохраняются в этом браузере.</p>
++ <div class="tcPages tcChapters"><span class="tcLabel">Вся глава целиком:</span>${chaptersButtons}</div>
+  <h3>По урокам</h3>${lessons}
+- <h3>Все материалы глав блока</h3>${units}
+  <p>Гнёзда слов из книги используй для разбора. Экзаменационные 19–29 и аудирование выполняй по источникам основного плана. Тексты «Чтение и идеи» подходят для разбора и пересказа. Формат 10, 11 и 12–18 отрабатывается в заданиях курса.</p></div></details>`;
+ }
+ function bindCore(){
