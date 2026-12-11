@@ -88,13 +88,21 @@ function scores(){const w=id=>{const r=M[id].rows.filter(x=>x.n);return [r.filte
   return [['Vocabulary 30–36 · '+M.v1.title,right(S.v1,M.v1.a),7],['Vocabulary 30–36 · '+M.v2.title,right(S.v2,M.v2.a),7],['Phrasal verbs & linkers',right(S.pv,M.pv.q.map(q=>q[2])),M.pv.q.length],
     ['Reading 12–18 · '+M.r12a.title,right(S.r12a,M.r12a.a),7],['Reading 12–18 · '+M.r12b.title,right(S.r12b,M.r12b.a),7],
     ['Word formation · '+M.wf1.rows[0].h].concat(w('wf1')),['Word formation · '+M.wf2.rows[0].h].concat(w('wf2'))];}
+function detailedReport(){
+ const rows=[];
+ for(const id of ['v1','v2']){const d=M[id];d.a.forEach((k,i)=>rows.push({question:'Vocabulary · '+d.title+' · '+(30+i),chosen:d.o[i][S[id][i]-1]||'',correct:d.o[i][k-1],is_correct:S[id][i]===k}));}
+ for(const id of ['r12a','r12b']){const d=M[id];d.q.forEach((q,i)=>rows.push({question:'Reading · '+d.title+' · '+(12+i)+'. '+q[0],chosen:q[1][S[id][i]-1]||'',correct:q[1][d.a[i]-1],is_correct:S[id][i]===d.a[i]}));}
+ M.pv.q.forEach((q,i)=>rows.push({question:'Phrasal verbs · '+(i+1)+'. '+q[0],chosen:q[1][S.pv[i]-1]||'',correct:q[1][q[2]-1],is_correct:S.pv[i]===q[2]}));
+ for(const id of ['wf1','wf2'])M[id].rows.filter(x=>x.n).forEach(r=>rows.push({question:'Word formation · '+M[id].rows[0].h+' · '+r.n+'. '+r.t+' ('+r.w+')',chosen:S[id][r.n]||'',correct:r.a.join(' / '),is_correct:gOk(id,r)}));
+ return rows;
+}
 function report(){
   if(!T){head(S.sent?'Работа отправлена учителю. Ответы и баллы покажет учитель.':'Проверьте, всё ли сделано, и отправьте работу учителю. Отправить можно один раз: после отправки ответы изменить нельзя.');
     const res=el('div','res'),a=el('div','panel'),b=el('div','panel');a.append(el('h3',null,'Что сделано'));
     STEPS.slice(0,-1).forEach(s=>a.append(el('div','rrow','<span>'+s.label+'</span><span class="note">'+(isDone(s.id)?'готово':'не закончено')+'</span><b>'+(isDone(s.id)?'✓':'—')+'</b>')));
     b.append(el('h3',null,'Как отправить'),el('p',null,'Нажмите «Отправить учителю на проверку» – работа сразу уйдёт учителю. Ничего копировать и пересылать не нужно.'),el('p','note','Учитель получит все ответы.'));
     res.append(a,b);main.append(res);const nav=el('div','navrow');
-    nav.append(KS.button(PG,()=>{const d=JSON.parse(JSON.stringify(S));delete d.sent;delete d.checked;return d;},o=>{SENT=o;S.sent=true;redraw();}));main.append(nav);return;}
+    nav.append(KS.button(PG,()=>{const d=JSON.parse(JSON.stringify(S));delete d.sent;delete d.checked;d.details=detailedReport();return d;},o=>{SENT=o;S.sent=true;redraw();}));main.append(nav);return;}
   if(RV)main.append(KS.reviewBar(RV));
   head(RV?'Работа Кати проверена автоматически.':S.checked?'Работа проверена.':'Нажмите «Проверить работу», чтобы увидеть верные и неверные ответы.');
   const res=el('div','res'),a=el('div','panel'),b=el('div','panel');
