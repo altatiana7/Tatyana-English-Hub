@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Катя ЕГЭ · Отправленные ответы</title>
+<meta name="robots" content="noindex,nofollow"><title>Катя ЕГЭ · Отчёт об ошибках</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f0f3f6;color:#24313d;font:16px/1.45 system-ui,Arial,sans-serif}
 header{position:sticky;top:0;background:#293c52;color:white;padding:9px 18px;display:flex;align-items:center;gap:12px;z-index:2}
@@ -13,11 +13,11 @@ h1{font-size:21px;margin:0 0 4px}h2{font-size:17px;margin:0 0 6px}p{margin:4px 0
 .answer pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:16px/1.5 Georgia,serif}
 details summary{cursor:pointer;font-weight:700}#json{white-space:pre-wrap;overflow-wrap:anywhere;max-height:40vh;overflow:auto;font-size:12px}
 @media(max-width:650px){header{flex-wrap:wrap}header strong{flex-basis:100%}main{padding:8px}}
-</style></head><body>
-<header><strong>Катя ЕГЭ · полученные ответы</strong><button id="copy">Копировать</button><button id="save">Сохранить JSON</button><button id="back">Закрыть</button></header>
-<main><article><h1 id="title">Ответы ученицы</h1><p class="meta" id="meta"></p></article><article><h2>Ответы по заданиям</h2><div id="answers" class="answers"></div></article>
+ .report-row{border-left:4px solid #aeb8c3;background:#f8fafb;padding:12px;border-radius:8px;margin:6px 0}.report-row.bad{border-color:#b74747;background:#fff2f2}.report-row.good{border-color:#278165;background:#edf8f2}.report-row p{white-space:pre-wrap}.wrong{color:#982d2d}.right{color:#176348}#filters{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.report-row b{display:block}button[aria-pressed=true]{background:#293c52;color:white}</style></head><body>
+<header><strong>Катя ЕГЭ · проверка домашней работы</strong><button id="copy">Копировать отчёт</button><button id="save">Сохранить JSON</button><button id="back">Закрыть</button></header>
+<main><article><h1 id="title">Ответы ученицы</h1><p class="meta" id="meta"></p></article><article><h2 id="score">Отчёт</h2><p id="note"></p><div id="filters"></div><div id="report"></div></article><article><details><summary>Все исходные ответы</summary><div id="answers" class="answers"></div></details></article>
 <article><details><summary>Исходные данные работы</summary><pre id="json"></pre></details></article></main>
-<script>
+<script src="../shared/katya-grade.js?v=20261211"></script><script>
 (function(){
   const store=sessionStorage.getItem('katya-review');
   let rec=null;try{rec=store?JSON.parse(store):null}catch(e){}
@@ -45,8 +45,24 @@ details summary{cursor:pointer;font-weight:700}#json{white-space:pre-wrap;overfl
     add(path,v);count++;
   };
   walk(data,'',0);
+  const rows=window.KatyaGrade?.grade(data)||[];
+  const known=rows.filter(x=>typeof x.is_correct==='boolean'),bad=known.filter(x=>!x.is_correct),unknown=rows.filter(x=>typeof x.is_correct!=='boolean');
+  const writing=Array.isArray(data.w)?data.w:[];
+  const score=document.getElementById('score'),note=document.getElementById('note'),out=document.getElementById('report'),filters=document.getElementById('filters');
+  score.textContent=known.length?'Проверено '+(known.length-bad.length)+' / '+known.length+' · ошибок '+bad.length:'Автоматической оценки нет';
+  note.textContent=(unknown.length?'Ответов без проверенного ключа: '+unknown.length+'. ':'')+(writing.length?'Письма и эссе требуют экспертной проверки. ':'')+(!rows.length&&!writing.length?'Откройте исходные ответы или исходное задание.':'');
+  function addText(el,tag,t,cl){const n=document.createElement(tag);n.textContent=t;if(cl)n.className=cl;el.append(n);}
+  function render(mode){out.replaceChildren();[...filters.children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+    const selected=mode==='bad'?bad:mode==='unknown'?unknown:rows;
+    for(const row of selected){const el=document.createElement('div');el.className='report-row '+(row.is_correct===false?'bad':row.is_correct===true?'good':'');addText(el,'b',row.question||'Задание');addText(el,'p','Ответ: '+String(row.chosen??'—'),row.is_correct===false?'wrong':'');if(row.correct!=null)addText(el,'p','Ключ: '+String(row.correct),'right');else addText(el,'p','Нужна ручная проверка');if(row.explanation)addText(el,'p',row.explanation);out.append(el);}
+    if(mode!=='bad')writing.forEach((v,i)=>{const el=document.createElement('div');el.className='report-row';addText(el,'b',(i<3?'Письмо ':'Проект ')+(i%3+1)+' · ручная проверка');addText(el,'p',String(v||'—'));out.append(el);});
+    if(!out.children.length)addText(out,'p',mode==='bad'?'Ошибок по проверенным ключам нет.':'Нет данных в этом разделе.');
+  }
+  for(const [mode,label] of [['bad','Ошибки ('+bad.length+')'],['all','Все ответы'],['unknown','Ручная проверка']]){const b=document.createElement('button');b.type='button';b.dataset.mode=mode;b.textContent=label;b.onclick=()=>render(mode);filters.append(b);}
+  render(bad.length?'bad':'all');
+  const reportText=['КАТЯ ЕГЭ · '+page,'Отправлено: '+(data._at||'—'),score.textContent,note.textContent,...bad.map(r=>r.question+'\nОтвет: '+r.chosen+'\nКлюч: '+r.correct+(r.explanation?'\n'+r.explanation:'')),...unknown.map(r=>r.question+'\nОтвет: '+r.chosen+' · ручная проверка'),...writing.map((v,i)=>'Writing '+(i+1)+' · ручная проверка\n'+v)].join('\n\n');
   if(count===0)add('Ответы','Данные работы пусты');
-  document.getElementById('copy').onclick=()=>{if(navigator.clipboard){navigator.clipboard.writeText(pretty).catch(()=>{});}else{alert('Откройте исходные данные и скопируйте текст вручную.');}};
+  document.getElementById('copy').onclick=()=>{if(navigator.clipboard){navigator.clipboard.writeText(reportText).catch(()=>{});}else{alert('Откройте исходные данные и скопируйте текст вручную.');}};
   document.getElementById('save').onclick=()=>{
     const blob=new Blob([pretty],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob);
     const a=document.createElement('a');a.href=url;a.download='Katya-EGE-'+page.replace(/[^a-z0-9_-]/gi,'-')+'-answers.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
