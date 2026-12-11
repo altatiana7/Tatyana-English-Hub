@@ -74,7 +74,7 @@ legend{font-size:clamp(18px,2.5vw,23px);font-weight:650;margin-bottom:5px}
 </div>
 </section>
 </main>
-<script src="send.js?v=20261209-sendfix"></script>
+<script src="send.js?v=20261211-errors"></script>
 <script>
 (() => {
 'use strict';
@@ -272,6 +272,7 @@ get('check').onclick = () => {
 };
 
 const payload = () => ({
+    details: questions.map(([question,choices,k,explanation],i)=>({question:(i+1)+'. '+question,chosen:choices[answers[i]]??'',correct:choices[k],is_correct:answers[i]===k,explanation})),
     type: page,
     local: score(),
     max: questions.length,
