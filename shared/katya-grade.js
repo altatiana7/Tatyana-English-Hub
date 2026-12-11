@@ -5,7 +5,7 @@ const normalize=v=>String(v??'').trim().toLowerCase().replace(/\s+/g,' ');
 function grade(data){
  const rows=[];
  if(!data||typeof data!=='object')return rows;
- if(Array.isArray(data.details)&&data.details.length)return data.details;
+ if(Array.isArray(data.details)&&data.details.length)return data.details.map(r=>r.manual_review?{...r,correct:null,is_correct:null}:r);
  for(const [question,chosen] of Object.entries(data.responses||{})){
   let correct=null;
   if(data.type==='hw1203reading')correct=KEY.reading.find(r=>r.question===question)?.correct??null;
