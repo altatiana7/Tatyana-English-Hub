@@ -11,8 +11,12 @@ window.KS=(function(){
 
   /* ---------- отправка в базу ---------- */
   async function submit(page,data){
+    const details=Array.isArray(data?.details)?data.details:[];
+    const graded=details.filter(x=>typeof x.is_correct==='boolean');
+    const score=graded.length?graded.filter(x=>x.is_correct).length:(Number.isFinite(data?.local)?data.local:0);
+    const max=graded.length||((Number.isFinite(data?.max)&&data.max>0)?data.max:1);
     const r=await fetch(DB+'/rest/v1/rpc/submit_arina_homework',{method:'POST',headers:H,body:JSON.stringify({
-      p_test_id:PFX+page,p_test_title:'Катя · '+(TITLE[page]||page),p_score:1,p_max_score:1,p_answers:data||{},p_details:[]})});
+      p_test_id:PFX+page,p_test_title:'Катя · '+(TITLE[page]||page),p_score:score,p_max_score:max,p_answers:data||{},p_details:details})});
     if(!r.ok)throw new Error('HTTP '+r.status);return true;}
 
   /* одна попытка: отметка об отправке хранится в браузере ученицы */
@@ -42,7 +46,7 @@ window.KS=(function(){
     const rows=(await r.json()||[]).filter(x=>String(x&&x.test_id||'').indexOf(PFX)===0)
       .map(x=>{const pg=x.test_id.slice(PFX.length),base=pg.split('~p')[0],P=(x.answers||{})._parts;let title=TITLE[base]||x.test_title;
         if(P&&pg!==base)title=(TITLE[base]||base)+' · часть '+P.k+': сделано '+P.all.length+' из '+P.total+(P.final?' · всё отправлено':'');
-        return {id:String(x.id||x.created_at),page:base,title:title,at:x.created_at,data:x.answers||{}};})
+        return {id:String(x.id||x.created_at),page:base,title:title,at:x.created_at,data:Object.assign({},x.answers||{},Array.isArray(x.details)&&x.details.length?{details:x.details}:{})};})
       .sort((a,b)=>new Date(b.at)-new Date(a.at));
     return {rows};}
 
