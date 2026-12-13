@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta name=robots content=noindex,nofollow><title>Vika · Use of English</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f2ef;color:#402638;font:clamp(17px,1.42vw,22px)/1.58 system-ui}header,footer{position:sticky;top:0;background:#482639;color:white;padding:9px 4%;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;z-index:2}footer{bottom:0;top:auto;background:#ede2e5;color:#492639;font-size:16px}a,button{background:white;border:1px solid #dcbfcd;padding:10px 13px;border-radius:12px;color:#693149;text-decoration:none;cursor:pointer;font:600 16px system-ui}button:disabled{opacity:.55}main{max-width:1070px;margin:auto;padding:12px 3%}section{background:#fffdfa;padding:16px 3%;margin:16px 0;border-radius:20px;scroll-margin-top:92px}h1,h2{font:normal 36px Georgia;margin:8px 0}h2{font-size:29px}p{margin:7px 0}.item{padding:9px 0;border-bottom:1px solid #eee2e6}.inline{line-height:2.4}input{font:inherit;color:#432439;width: min(185px,100%);border:0;border-bottom:2px solid #99657d;background:#f9edf2;padding:3px 6px}input.long{width:min(310px,100%)}.ok{background:#d7eddf}.bad{background:#ffd8ce}small{color:#7b3555;font-weight:bold}.bank{background:#e5eee7;padding:10px}.go{background:#803d5b;color:white}nav{display:flex;flex-wrap:wrap;gap:5px}.item,.inline{scroll-margin:130px}#msg{max-width:420px} @media(max-width:600px){header,footer{font-size:14px;padding:6px}button,a{font-size:14px;padding:8px}h1{font-size:30px}}
+</style><header><a id=back href="./">← Homework</a><b>Use of English</b><span id=progress></span></header>
+<main><h1>Memory & evidence</h1><p>One paper · 52 marks. Complete the tasks in order or jump to a section. Your draft is saved on this device.</p><nav id=tabs></nav><div id=paper></div></main>
+<footer><span id=msg role=status></span><button id=mark class=go onclick="finish()">Check & send to teacher</button><button id=review hidden onclick="review()">First error ↑</button></footer>
+<script src="../shared/hw-sent.js?v=2"></script><script>
+const groups=[
+['Word formation','Read the paragraph as a whole. Change each capitalised word to complete the text.',[
+['A student once gave a remarkably ___ account of a lecture.','vivid','VIVIDNESS'],
+['Her ___ that she had heard every detail was absolute.','conviction','CONVINCE'],
+['Yet a recording revealed several ___ in her account.','inaccuracies','INACCURATE'],
+['One example sounded so ___ that none of us questioned it.','convincing','CONVINCE'],
+['We had to consider the ___ that she had supplied it herself.','possibility','POSSIBLE'],
+['What surprised us was how ___ the invented detail fitted the story.','seamlessly','SEAMLESS']]],
+['Gap filling','Complete each sentence with one preposition.',[
+['Her account was at odds ___ the recording.','with'],
+['I have a good memory ___ faces, but names escape me.','for'],
+['We attributed the error ___ a misleading prompt.','to'],
+['The two accounts differed ___ one crucial respect.','in'],
+['The participants were unaware ___ the change.','of'],
+['His argument rests ___ a single assumption.','on|upon'],
+['The researchers drew a distinction ___ recall and recognition.','between']]],
+['Sentence transformation','Keep the meaning and the key word unchanged. Write TWO to FIVE words, including the key word. Use full forms.',[
+['I only noticed the error after I heard the recording.|Only after hearing the recording ___ the error.','did i notice','DID'],
+['Perhaps she misremembered the date.|She ___ the date.','may have misremembered','MAY'],
+['I regret showing him the list.|I ___ him the list.','wish i had not shown','WISH'],
+['The tune reminded me of school.|The tune ___ school.','brought back memories of','BACK'],
+['It is impossible that I saw the original.|I ___ the original.','cannot have seen|could not have seen','HAVE'],
+['We cannot exclude the possibility of bias.|The possibility of bias ___ .','cannot be ruled out','RULED'],
+['I had hardly started when the bell rang.|No ___ than the bell rang.','sooner had i started|sooner had i begun','SOONER'],
+['She suggested a new theory.|She ___ theory.','came up with a new','CAME'],
+['He remembered the name without any difficulty.|He ___ the name.','had no difficulty remembering|had no trouble remembering|had no difficulty recalling|had no trouble recalling','HAD'],
+['We recorded the talk unnecessarily.|We ___ the talk.','need not have recorded','NEED'],
+['I had never heard such a persuasive account before.|It was the ___ ever heard.','most persuasive account i had','MOST']]],
+['Phrasal verbs','Choose one verb and one particle from the banks for each gap. Use each verb once. Enter both words.',[
+['I was too distracted to ___ the instructions.','take in'],
+['A familiar scent can ___ a long-forgotten scene.','bring back'],
+['Could you ___ your notes before the interview to refresh your memory?','go over'],
+['Please ___ your phone in your bag before the trial.','put away'],
+['When the speaker starts repeating herself, I tend to ___ and stop listening.','tune out'],
+['We cannot ___ fatigue as a possible cause.','rule out'],
+['Please ___ the exact words on this blank sheet.','write down'],
+['Do not ___ the two speakers. One was a witness and the other was a reporter.','mix up'],
+['The team will ___ a second experiment under identical conditions.','carry out']]],
+['Country study','Complete each British culture clue with one word. Use the letters provided. Type the whole name.',[
+['The River ___ flows past the Houses of Parliament.','thames','T _ _ M _ _'],
+['The diary of Samuel ___ describes the Great Fire of London.','pepys','P _ P _ _'],
+['The royal residence at the end of The Mall is ___ Palace.','buckingham','B _ _ K _ _ G _ _ _'],
+['The prehistoric stone circle on Salisbury Plain is called ___.','stonehenge','S _ _ N _ H _ _ _ E'],
+['William the ___ won the Battle of Hastings.','conqueror','C _ _ Q _ _ R _ _'],
+['The author of The Time Machine was H. G. ___.','wells','W _ L _ _'],
+['The Scottish poet celebrated at Burns Night suppers is Robert ___.','burns','B _ R _ _'],
+['The Liverpool band whose members included George Harrison was the ___.','beatles','B _ _ T _ _ S'],
+['The Tower of London houses the Crown ___.','jewels','J _ W _ _ S']]]],extra=[
+['Word formation · RELY','The ___ of a witness cannot be judged by confidence alone.','reliability'],
+['Word formation · LEAD','The caption was technically true but deeply ___.','misleading'],
+['Word formation · CONSIST','We spotted several ___ between the accounts.','inconsistencies'],
+['Preposition','Her description was consistent ___ the receipt.','with'],
+['Preposition','A witness may mistake familiarity ___ proof.','for'],
+['Preposition','Their stories diverged ___ several points.','on|at'],
+['Phrasal verb · account / make / look + for / into / out','Can you ___ the discrepancy between the clocks?','account for'],
+['Phrasal verb · account / make / look + for / into / out','The image was too blurred to ___ the initials.','make out'],
+['British culture · J _ R _','In a Crown Court trial, the ___ decides the verdict when the case is tried by twelve citizens.','jury'],
+['British culture · B _ K _ R','Sherlock Holmes lived at 221B ___ Street.','baker']];
+const teacher=location.search.includes('teacher'),id='english-memory-52',key='vika.paper52.'+(teacher?'teacher':'student'),el=x=>document.getElementById(x);
+for(let [j,[hint,q,a]] of extra.entries()){let k=j<3?0:j<6?1:j<8?3:4;groups[k][2].push([q,a,hint.split(' · ')[1]])}
+groups[3][1]='For the first nine sentences use one verb and one particle from the banks. Use each verb once. For the final two, use the smaller bank beside each sentence.';
+let items=[],busy=false,graded=false,failed=false;
+function read(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
+let old=teacher?null:read('hw-sent:vika:'+id),draft=old?.o?.data?.responses||read(key)||[];
+if(teacher){el('back').href='../vika-teacher/';el('back').textContent='← Vika Teacher';el('mark').textContent='Check all 52'}
+groups.forEach(([name,ins,qs],k)=>{
+el('tabs').innerHTML+='<a href="#s'+k+'">'+(k+1)+' · '+name+'</a>';
+let html='<section id=s'+k+'><h2>'+(k+1)+' · '+name+'</h2><p>'+ins+'</p>'+(k===3?'<p class=bank>mix · write · put · rule · bring · carry · take · tune · go<br>out · back · up · out · away · in · over · down · out</p>':'');
+qs.forEach(([q,a,c],j)=>{let n=items.push({q,a,c});let inline=k===0&&j<6;if(k===0&&j===6)html+='<p><b>In the witness interview</b></p>';let tag=inline?'span':'div';html+='<'+tag+' class="'+(inline?'inline':'item')+'"><small>'+n+'</small> '+q.replace('|','<br>').replace('___','<input autocomplete=off spellcheck=false class="'+(k===2?'long':'')+'" id=q'+n+' aria-label="Answer '+n+'">')+' <small>'+(c||'')+'</small> <small id=r'+n+'></small></'+tag+'> '});el('paper').innerHTML+=html+'</section>'});
+let inputs=items.map((_,j)=>el('q'+(j+1)));
+inputs.forEach((f,j)=>{f.value=draft[j]||'';f.oninput=()=>{draft=inputs.map(x=>x.value);try{localStorage.setItem(key,JSON.stringify(draft))}catch{el('msg').textContent='Draft storage unavailable.'}progress()}});
+function progress(){el('progress').textContent=inputs.filter(f=>f.value.trim()).length+' / 52'}
+function evaluate(){let responses=inputs.map(x=>x.value.trim()),score=0;
+let lines=items.map(({q,a,c},j)=>{let correct=a.split('|').includes(responses[j].toLowerCase().replace(/\s+/g,' '));score+=+correct;inputs[j].classList.remove('ok','bad');inputs[j].classList.add(correct?'ok':'bad');el('r'+(j+1)).textContent=correct?'✓':' → '+a.replaceAll('|',' / ');return (j+1)+'. '+q.replace('|',' → ')+' '+(c||'')+'\n'+(responses[j]||'—')+(correct?' ✓':' → '+a)});el('review').hidden=score===52;return {responses,score,text:score+'/52\n\n'+lines.join('\n\n')}}
+function review(){document.querySelector('.bad')?.scrollIntoView({block:'center'})}
+function show(data,pending){graded=true;inputs.forEach(x=>x.readOnly=true);el('mark').disabled=!pending;el('mark').textContent=pending?'Retry sending':'Submitted';el('msg').textContent=data.score+'/52 · '+(pending?'Delivery not confirmed. Reconnect and retry.':'Sent to your teacher.')}
+async function finish(){if(busy)return;
+if(teacher){el('msg').textContent=evaluate().score+'/52 · Teacher practice';return}
+if(!graded){let empty=inputs.find(x=>!x.value.trim());if(empty){empty.focus();el('msg').textContent='Complete all 52 answers first.';return}if(!confirm('Submit all answers? Your work will be locked.'))return}
+if(!window.HWSent){el('msg').textContent='Reconnect and reload to send.';return}
+busy=true;el('mark').disabled=true;let data=evaluate();show(data,true);el('mark').disabled=true;el('msg').textContent='Sending…';try{let r=await HWSent.submit({student:'vika',name:'Вика',page:id,title:'Use of English · '+data.score+'/52',data});show(data,r.pending)}catch{show(data,true)}finally{busy=false}}
+progress();if(old)show(evaluate(),old.pending);
+setInterval(()=>{if(!teacher&&graded&&!busy&&!el('mark').disabled){let r=read('hw-sent:vika:'+id);if(r&&!r.pending)show(r.o.data,false)}},2500);
+</script></html>
