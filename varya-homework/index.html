@@ -150,7 +150,7 @@ function home(){
  view='home';nowTask=taskID;
  const row=record(taskID),n=cnt(row),sent=row.sent,finished=sent||n===40;
  const label=sent?'Submitted':finished?'Check delivery':n?'Continue':'Start homework';
- show(`<div class="assignment-info" lang="ru"><span>${ic('calendar')}Домашка от <time datetime="2026-12-14">14 декабря 2026</time></span><span>${ic('book')}Уроки по понедельникам и пятницам</span></div><section class="hero"><div class="eyebrow"><span class="tag">${ic('book')}Prepare 2</span>Units 7–10</div>
+ show(`<div class="assignment-info" lang="ru"><span>${ic('calendar')}Homework · <time datetime="2026-12-14">14 декабря 2026</time></span><span>${ic('book')}Уроки по понедельникам и пятницам</span></div><section class="hero"><div class="eyebrow"><span class="tag">${ic('book')}Prepare 2</span>Units 7–10</div>
  <h1>The ski trip</h1><p>One attempt. Your answers go to your teacher.</p>
  <div class="row">${btn(label,finished?'report()':'start()','primary',sent?'tick':'arrow')}<div class="label">${ic('clock')}20 min</div></div></section>
  <div class="between zone"><h2>Homework</h2><div class="row">${track(sent?40:n,40)}${sent?'Sent to teacher':n+' of 40 answered'}</div></div>
