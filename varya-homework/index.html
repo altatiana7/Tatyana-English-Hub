@@ -56,6 +56,7 @@ main.wrap:has(.footpair){padding-bottom:10px}
 @media(max-width:900px){.assignment-info{font-size:14px;gap:6px 12px}.assignment-info span{gap:6px}main.wrap:has(>.assignment-info:first-child) .hero{height:266px}}
 @media(max-width:620px){.assignment-info{display:grid;font-size:14px;gap:5px}.assignment-info+.hero{margin-top:10px}main.wrap:has(>.assignment-info:first-child){padding-top:10px}main.wrap:has(>.assignment-info:first-child) .hero{height:clamp(225px,28vh,245px)}.assignment-info svg{width:16px;height:16px}.assignment-info span{gap:6px}main.wrap:has(>.assignment-info:first-child) .tile{height:clamp(132px,15.9vh,145px)}}
 @media(max-width:365px){.assignment-info{font-size:13px}}
+@media(max-width:440px){.assignment-info span:last-child{font-size:13px;line-height:1.4}.assignment-info span:last-child svg{flex-shrink:0}}
 </style></head>
 <body><header class="top"><div class="wrap between" id="top"></div></header>
 <div id="warn" role="status" hidden class="warning">Browser storage is unavailable. Enable storage to save your attempt.</div>
@@ -150,7 +151,7 @@ function home(){
  view='home';nowTask=taskID;
  const row=record(taskID),n=cnt(row),sent=row.sent,finished=sent||n===40;
  const label=sent?'Submitted':finished?'Check delivery':n?'Continue':'Start homework';
- show(`<div class="assignment-info" lang="ru"><span>${ic('calendar')}Homework · <time datetime="2026-12-14">14 декабря 2026</time></span><span>${ic('book')}Уроки по понедельникам и пятницам</span></div><section class="hero"><div class="eyebrow"><span class="tag">${ic('book')}Prepare 2</span>Units 7–10</div>
+ show(`<div class="assignment-info" lang="en-GB"><span>${ic('calendar')}Homework · <time datetime="2026-12-14">14 December 2026</time></span><span>${ic('book')}Lessons on Mondays at 15:00 and Fridays at 14:00</span></div><section class="hero"><div class="eyebrow"><span class="tag">${ic('book')}Prepare 2</span>Units 7–10</div>
  <h1>The ski trip</h1><p>One attempt. Your answers go to your teacher.</p>
  <div class="row">${btn(label,finished?'report()':'start()','primary',sent?'tick':'arrow')}<div class="label">${ic('clock')}20 min</div></div></section>
  <div class="between zone"><h2>Homework</h2><div class="row">${track(sent?40:n,40)}${sent?'Sent to teacher':n+' of 40 answered'}</div></div>
