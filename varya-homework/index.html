@@ -149,7 +149,7 @@ function start(i,id=taskID){
  if(row.a.slice(10*unit,10*unit+10).filter(Boolean).length===10)return report(id);
  if(!cnt(row)){
   view='intro';
-  page('One attempt',`<div class="grid"><section class="panel stack"><div class="stamp">Unit ${unit+7}</div><h2>${units[unit]}</h2><p>Choose an answer, then tap <b>Confirm</b>. You can change your choice until you confirm it. Confirmed answers are final.</p><p class="note">You can pause and come back on this device. Your last answer sends the full set to your teacher automatically.</p><div class="row">${btn('Begin','begin()','primary','arrow')}${btn('Review words','cards()','outline','book')}</div></section><aside class="panel stack"><h3>Four parts · 40 questions</h3>${units.map((u,j)=>`<div class="between"><b>${7+j}. ${u}</b><span>10</span></div>`).join('')}</aside></div>`,0)
+  page('One attempt',`<div class="grid"><section class="panel stack"><div class="stamp">Unit ${unit+7}</div><h2>${units[unit]}</h2><p>Choose an answer, then tap <b>Confirm</b>. You can change your choice until you confirm it. Confirmed answers are final.</p><p class="note" lang="ru">Одна попытка. После подтверждения ответ нельзя изменить. Можно сделать паузу и вернуться в том же браузере. После последнего ответа работа автоматически уйдёт учителю.</p><div class="row">${btn('Begin','begin()','primary','arrow')}${btn('Review words','cards()','outline','book')}</div></section><aside class="panel stack"><h3>Four parts · 40 questions</h3>${units.map((u,j)=>`<div class="between"><b>${7+j}. ${u}</b><span>10</span></div>`).join('')}</aside></div>`,0)
  }else begin()
 }
 async function begin(){
