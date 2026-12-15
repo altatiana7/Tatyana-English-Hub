@@ -84,7 +84,7 @@ h1{font-size:clamp(54px,6.5vw,105px);line-height:.93;letter-spacing:-5px;margin:
 
 <main id="home" class="home">
 <section class="hero"><div class="copy"><div class="eyebrow">YOUR VOICE. YOUR NEXT LEVEL.</div><h1>Brief<br><em>check-in.</em></h1><p class="lead">Tune in. Find your words. Make it click.<br>Choose a practice mode or an interactive lesson.</p></div></section>
-<nav class="navwrap" aria-label="Lesson sections"><div class="navlabel"><span>CHOOSE YOUR FOCUS</span><span>4 SECTIONS</span></div><div class="cards" id="cards"></div><div class="foot"><span>GRADE 9 · ENGLISH</span><span>Independent companion for Spotlight 9</span></div></nav>
+<nav class="navwrap" aria-label="Lesson sections"><div class="navlabel"><span>CHOOSE YOUR FOCUS</span><span>5 SECTIONS</span></div><div class="cards" id="cards"></div><div class="foot"><span>GRADE 9 · ENGLISH</span><span>Independent companion for Spotlight 9</span></div></nav>
 </main>
 
 <section id="stage" class="stage" aria-labelledby="sectionTitle">
@@ -112,7 +112,8 @@ const norm=s=>String(s||'').trim().toLowerCase().replace(/[’‘`]/g,"'").repla
 /* ---------- cover / navigation ---------- */
 $('cards').innerHTML=sections.map((s,i)=>`<button class="card" data-index="${i}"><span class="number">0${i+1} / ${s[1]}</span><span class="arrow">↗</span><strong>${s[0]}</strong></button>`).join('');
 $('cards').insertAdjacentHTML('beforeend','<a class="card mystery-link" href="../spotlight-9-mystery/?v=20261201-quiz"><span class="number">04 / MODULE 3</span><span class="arrow" aria-hidden="true">↗</span><strong>Little Mysteries</strong><span class="detail">Reading · Listening · Vocabulary Quiz</span></a>');
-$$('[data-index]').forEach(b=>b.onclick=()=>{current=+b.dataset.index;currentVariant=2;answers={};checkedSig='';$('sectionTitle').textContent=sections[current][0];$('home').style.display='none';document.body.classList.add('inStage');$('stage').classList.add('active');renderSection()});
+$('cards').insertAdjacentHTML('beforeend','<a class="card mystery-link" href="./tech-arena.html?v=board4" style="background:#263b76;color:white"><span class="number">05 / MODULE 4a–4b</span><span class="arrow" aria-hidden="true">↗</span><strong>Tech Arena</strong><span class="detail">Interactive board · Two teams</span></a>');
+$('[data-index]').forEach(b=>b.onclick=()=>{current=+b.dataset.index;currentVariant=2;answers={};checkedSig='';$('sectionTitle').textContent=sections[current][0];$('home').style.display='none';document.body.classList.add('inStage');$('stage').classList.add('active');renderSection()});
 $('back').onclick=home;
 function home(){closeTasks();$('stageBody').innerHTML='';$('subBar').innerHTML='';document.body.classList.remove('inStage');$('stage').classList.remove('active');$('home').style.display='flex'}
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('overlay').classList.contains('open'))closeTasks();else if($('stage').classList.contains('active'))home()});
