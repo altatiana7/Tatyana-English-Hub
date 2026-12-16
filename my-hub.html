@@ -212,8 +212,8 @@
     <a class="card" id="listening" href="listening/friends-online-4-grade.html" aria-controls="listening-panel" aria-expanded="false" style="background:linear-gradient(135deg,#114969,#177482)">
       <div class="card-body">
         <div class="card-title">Listening</div>
-        <div class="card-sub">Friends Online · 20 аудиоисторий</div>
-        <span class="card-tag">4 Grade</span>
+        <div class="card-sub">Friends Online · Teen Voices</div>
+        <span class="card-tag">4 и 7 класс</span>
       </div>
     </a>
   </div>
@@ -221,8 +221,12 @@
 
 <section id="listening-panel" hidden aria-labelledby="listening-title">
   <div class="listening-bar">
-    <h2 id="listening-title">Listening · 4 Grade</h2>
-    <a href="listening/friends-online-4-grade.html" target="_blank" rel="noopener">Открыть отдельно</a>
+    <h2 id="listening-title">Listening</h2>
+    <div class="listening-courses" role="group" aria-label="Тренажёры аудирования">
+      <button type="button" data-grade="4" aria-pressed="true" aria-controls="listening-frame">4 класс · Friends Online</button>
+      <button type="button" data-grade="7" aria-pressed="false" aria-controls="listening-frame">7 класс · Teen Voices</button>
+    </div>
+    <a id="listening-standalone" href="listening/friends-online-4-grade.html" target="_blank" rel="noopener">Открыть отдельно</a>
   </div>
   <iframe id="listening-frame" title="Friends Online · тренажёр аудирования для 4 класса"></iframe>
 </section>
@@ -231,6 +235,9 @@
   #listening-panel[hidden] {display:none}
   .listening-bar {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 10px;background:#114969;color:#fff}
   .listening-bar h2 {font:700 .93rem var(--font-body)}
+  .listening-courses {display:flex;flex-wrap:wrap;gap:6px}
+  .listening-courses button {cursor:pointer;border:1px solid #90bdc8;border-radius:6px;background:transparent;color:#fff;padding:6px 9px;font:600 .85rem var(--font-body)}
+  .listening-courses button[aria-pressed="true"] {background:#fff;border-color:#fff;color:#114969}
   .listening-bar a {color:#fff;font-size:.81rem}
   #listening-frame {border:0;display:block;width:100%;height:clamp(580px,86vh,900px);background:#eff6fa}
   @media(max-width:630px){#listening-frame{height:clamp(640px,85vh,810px)}}
@@ -240,23 +247,42 @@
     const tab=document.getElementById('listening');
     const panel=document.getElementById('listening-panel');
     const frame=document.getElementById('listening-frame');
-    function openListening(updateHash){
+    const standalone=document.getElementById('listening-standalone');
+    const buttons=[...panel.querySelectorAll('button[data-grade]')];
+    const courses={
+      '4':{src:tab.getAttribute('href'), title:'Friends Online · аудирование для 4 класса', hash:'#listening'},
+      '7':{src:'listening/teen-voices-7-grade.html', title:'Teen Voices · аудирование для 7 класса', hash:'#listening-7'}
+    };
+    let active='4';
+    function selectCourse(grade,updateHash){
+      const course=courses[grade];
+      active=grade;
+      frame.title=course.title;
+      if(frame.getAttribute('src')!==course.src)frame.src=course.src;
+      standalone.href=course.src;
+      buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.grade===grade)));
+      if(updateHash)history.replaceState(null,'',course.hash);
+    }
+    function openListening(grade,updateHash){
       panel.hidden=false;
       tab.setAttribute('aria-expanded','true');
-      if(!frame.getAttribute('src')) frame.src=tab.href;
-      if(updateHash) history.replaceState(null,'','#listening');
+      selectCourse(grade,updateHash);
       requestAnimationFrame(()=>panel.scrollIntoView({block:'start'}));
     }
+    buttons.forEach(button=>button.addEventListener('click',()=>selectCourse(button.dataset.grade,true)));
     tab.addEventListener('click',event=>{
       if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0)return;
       event.preventDefault();
-      if(panel.hidden){openListening(true);return}
+      if(panel.hidden){openListening(active,true);return}
       panel.hidden=true;
       tab.setAttribute('aria-expanded','false');
       frame.removeAttribute('src');
-      if(location.hash==='#listening')history.replaceState(null,'',location.pathname+location.search);
+      if(['#listening','#listening-7'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search);
     });
-    function syncListening(){if(location.hash==='#listening')openListening(false)}
+    function syncListening(){
+      if(location.hash==='#listening-7')openListening('7',false);
+      else if(location.hash==='#listening')openListening('4',false);
+    }
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',syncListening,{once:true});
     else syncListening();
     window.addEventListener('hashchange',syncListening);
