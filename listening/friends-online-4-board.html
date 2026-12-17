@@ -46,7 +46,7 @@ header{background:var(--nav);display:flex;align-items:center;justify-content:spa
 <main><section id="home"><div class="intro"><h1>Выбери друга</h1><p>20 историй. Послушай одну и заполни анкету на английском.</p></div><div class="grid" id="grid"></div></section>
 <section class="detail" id="detail" hidden><div class="top"><button class="btn" id="back">← Все друзья</button><div class="step-controls"><button class="btn" id="prev" aria-label="Предыдущая история">‹</button><span class="counter" id="counter"></span><button class="btn" id="next" aria-label="Следующая история">›</button></div></div>
 <div class="columns"><div class="left"><div class="hero"><div class="mini" id="avatar"></div><div><h2 id="name" tabindex="-1"></h2><p class="helper">Послушай историю. Текст открой для проверки.</p></div></div>
-<div class="actions"><button class="btn primary" id="play">▶ Слушать</button><button class="btn" id="replay">↻ Сначала</button><label><select id="speed" aria-label="Скорость аудио"><option value="1">1×</option><option value="0.85">0,85×</option><option value="0.75">0,75×</option><option value="1.15">1,15×</option></select></label><button class="btn" id="toggle" aria-expanded="false" aria-controls="transcript">Текст</button></div>
+<div class="actions"><button class="btn primary" id="play">▶ Слушать</button><button class="btn" id="replay">↻ Сначала</button><label><select id="speed" aria-label="Скорость аудио"><option value="1">1×</option><option value="0.85" selected>0,85×</option><option value="0.75">0,75×</option><option value="1.15">1,15×</option></select></label><button class="btn" id="toggle" aria-expanded="false" aria-controls="transcript">Текст</button></div>
 <div class="seekline"><progress id="progress" max="1" value="0" aria-label="Ход воспроизведения"></progress><span id="time">0:00</span></div>
 <section class="transcript" id="transcript" hidden lang="en"><h2>Transcript</h2><p id="story"></p></section><audio id="audio" preload="none"></audio><p id="audio-error" class="hint" hidden role="status">Не удалось запустить звук. Нажми «Сначала» или открой текст.</p></div>
 <form class="right" id="form"><h2>Анкета · 8 ответов</h2><div class="field-grid" id="fields" lang="en"></div><div class="bottom"><button class="btn primary" type="submit">Проверить</button><button class="btn" type="button" id="show-all" aria-controls="fields" aria-expanded="false">Показать ответы</button><button class="btn" type="button" id="reset">Очистить</button><span class="result" id="result" aria-live="polite"></span></div></form></div></section></main>
@@ -55,6 +55,9 @@ const {photos,photoIndex,people}={"photos": ["data:image/jpeg;base64,/9j/4AAQSkZ
 const recordings=["friends-online-4-audio/track-01.mp3", "friends-online-4-audio/track-02.mp3", "friends-online-4-audio/track-03.mp3", "friends-online-4-audio/track-04.mp3", "friends-online-4-audio/track-05.mp3", "friends-online-4-audio/track-06.mp3", "friends-online-4-audio/track-07.mp3", "friends-online-4-audio/track-08.mp3", "friends-online-4-audio/track-09.mp3", "friends-online-4-audio/track-10.mp3", "friends-online-4-audio/track-11.mp3", "friends-online-4-audio/track-12.mp3", "friends-online-4-audio/track-13.mp3", "friends-online-4-audio/track-14.mp3", "friends-online-4-audio/track-15.mp3", "friends-online-4-audio/track-16.mp3", "friends-online-4-audio/track-17.mp3", "friends-online-4-audio/track-18.mp3", "friends-online-4-audio/track-19.mp3", "friends-online-4-audio/track-20.mp3"];
 const $=id=>document.getElementById(id), player=$('audio'),answers=people.map(()=>[]);
 let current=0,playingRequest=0;
+function applySpeed(){const rate=Number($('speed').value);player.defaultPlaybackRate=rate;player.playbackRate=rate;}
+if('preservesPitch' in player)player.preservesPitch=true;
+applySpeed();
 people.forEach(([name,_,color],i)=>{
  const b=document.createElement('button');b.type='button';b.className='card';b.style.setProperty('--tint',color);
  b.innerHTML='<span class="story-num" aria-hidden="true">'+String(i+1).padStart(2,'0')+'</span><span class="face"><img src="'+photos[photoIndex[i]]+'" alt=""></span><strong class="nameplate" lang="en">'+name+'</strong>';
@@ -69,7 +72,7 @@ function setTranscript(show){
 function openStory(index){
  if(index<0||index>=people.length)return;
  playingRequest++;player.pause();current=index;const [name,_,color,story,questions]=people[index];
- player.src=recordings[index];player.load();player.playbackRate=Number($('speed').value);
+ player.src=recordings[index];player.load();applySpeed();
  $('home').hidden=true;$('detail').hidden=false;$('name').textContent=name;$('name').lang='en';
  $('avatar').style.setProperty('--tint',color);$('avatar').innerHTML='<img src="'+photos[photoIndex[index]]+'" alt="">';
  $('counter').textContent=(index+1)+' / '+people.length;$('prev').disabled=index===0;$('next').disabled=index===people.length-1;
@@ -121,13 +124,13 @@ async function play(replay=false){
  const id=++playingRequest;
  if(!replay&&!player.paused){player.pause();return}
  if(replay||player.ended)player.currentTime=0;
- player.playbackRate=Number($('speed').value);
+ applySpeed();
  $('audio-error').hidden=true;
  try{await player.play()}catch(e){if(id===playingRequest&&e.name!=='AbortError')$('audio-error').hidden=false}
 }
  for(const evt of ['playing','pause','timeupdate','ended','loadedmetadata','emptied'])player.addEventListener(evt,updatePlayer);
  $('play').onclick=()=>play();$('replay').onclick=()=>play(true);
- $('speed').onchange=()=>{player.playbackRate=Number($('speed').value)};
+ $('speed').onchange=()=>{applySpeed()};
  $('toggle').onclick=()=>setTranscript($('transcript').hidden);
  $('prev').onclick=()=>openStory(current-1);$('next').onclick=()=>openStory(current+1);
  $('back').onclick=()=>{playingRequest++;player.pause();$('detail').hidden=true;$('home').hidden=false;$('grid').children[current]?.focus({preventScroll:true});window.scrollTo(0,0)};
