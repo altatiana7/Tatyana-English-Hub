@@ -1,154 +1,57 @@
-<!doctype html>
-<html lang="ru">
-<head><meta name="robots" content="noindex,nofollow">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,">
-<title>Rita EGE-Homework</title>
-<link rel="stylesheet" href="app.css?v=20261201master">
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Rita · The Modern Mind</title>
 <style>
-.hub2{max-width:none;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:10px;padding:8px 4px;flex:1;min-height:0}
-.hub2 h1{font-size:30px;font-weight:900;margin:4px 0 0;text-align:center}
-.secb{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
-body:not(.teacher) .tonly{display:none!important}body.teacher .sonly{display:none!important}
-.lc.xlock{opacity:.45;pointer-events:none;cursor:not-allowed;border-left-color:#b9c2d6}.lc.xlock i{color:#8a93a3}
-.hwcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.chk textarea{width:100%;box-sizing:border-box;min-height:84px;font:14px/1.35 monospace;padding:8px;border:1px solid var(--line);border-radius:10px}
-.sec{appearance:none;cursor:pointer;text-align:left;background:#fff;border:1px solid var(--line);border-top:6px solid var(--c);border-radius:16px;padding:10px 14px;font:inherit;color:var(--ink);display:flex;flex-direction:column;gap:3px;box-shadow:0 6px 18px rgba(30,64,120,.06)}
-.sec b{font-size:21px;font-weight:900}
-.sec span{font-size:15.5px;color:var(--muted);line-height:1.3}
-.sec:hover{background:#f7f9fd}
-.sec.on{background:color-mix(in srgb,var(--c) 10%,#fff);border-color:var(--c)}
-.pane{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 6px 18px rgba(30,64,120,.06)}
-.pane h2{font-size:22px;margin:0}
-.pane .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.lsn{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.lc{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);background:#f7f9fd;border:1px solid var(--line);border-left:6px solid var(--c,#2855d9);border-radius:12px;padding:12px 14px}
-a.lc:hover{background:#edf4ff}
-.lc b{font-size:19px}.lc span{font-size:15.5px;color:var(--muted);line-height:1.3}
-.lc i{font-style:normal;font-size:13px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--c,#2855d9)}
-.lc.soon{opacity:.6;border-left-color:#b9c2d6}
-.blks{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(9,auto);gap:4px 14px}
-.br{display:grid;grid-template-columns:22px 150px 1fr 108px;cursor:pointer;align-items:center;gap:8px;text-decoration:none;color:var(--ink);background:#f7f9fd;border:1px solid var(--line);border-radius:10px;padding:3px 10px;min-width:0;font-size:14.5px;line-height:1.35}
-.br>*{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.br i{font-style:normal;font-weight:900;color:#2c7f78;text-align:center}
-.br b{font-size:15px}.br span{color:var(--muted)}.br em{font-style:normal;font-size:13px;color:var(--muted)}
-.br.cur{background:#e8f5f2;border-color:#2c7f78}.br.has:hover{background:#dcefea}.br.done{opacity:.6}
-.br.rev i{color:#8f4d7c}
-.bdet{font-size:15px;line-height:1.4;background:#e8f5f2;border-radius:10px;padding:7px 12px;min-height:44px}.bdet i{color:#2c7f78;font-weight:700;font-style:normal}.br em{text-align:right}
-
-.bc{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);background:#f7f9fd;border:1px solid var(--line);border-top:4px solid #2c7f78;border-radius:12px;padding:6px 10px;min-width:0}
-.bc i{font-style:normal;font-size:13px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
-.bc b{font-size:15.5px;line-height:1.2}.bc span{font-size:13.5px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.bc em{font-style:normal;font-size:13px;color:#2c7f78;font-weight:700}
-.bc i{font-size:12px!important}.bc.done{opacity:.6}.bc.rev{border-top-color:#8f4d7c;background:#fbf6fa}.bc.rev em{color:#8f4d7c}
-a.bc.now{background:#e8f5f2;border-color:#2c7f78}a.bc.now:hover{background:#dcefea}
-@media (max-width:900px){.blks{grid-template-columns:1fr 1fr}}
-.dash{display:grid;grid-template-columns:1.9fr 1fr;gap:12px}
-.now,.goal{display:flex;flex-direction:column;justify-content:center}
-.dash>div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:0 6px 18px rgba(30,64,120,.06)}
-.nowh{display:flex;align-items:baseline;gap:12px;margin-bottom:8px}
-.nowh i{font-style:normal;font-size:13px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
-.nowh b{font-size:24px;font-weight:900}
-.nowrow{display:grid;grid-template-columns:168px 1fr;gap:12px}
-.cont{display:flex;flex-direction:column;justify-content:center;gap:6px;text-decoration:none;background:#2855d9;color:#fff;border-radius:14px;padding:12px 16px}
-.cont span{font-size:15px;opacity:.85}.cont b{font-size:21px}
-.cont:hover{background:#1f47bf}
-.qk{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
-.qk .ql{flex:0 0 100%;font-size:13px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin-top:2px}
-.qk a{text-decoration:none;color:#14213d;background:#f3f6fc;border:1px solid #d6dff0;border-radius:10px;padding:5px 10px;font-size:15.5px;font-weight:700;white-space:nowrap}
-.qk a:hover{background:#e6eefc;border-color:#2855d9}
-.goal{gap:6px}
-.goal .nowh{margin-bottom:2px}
-.gl{display:grid;grid-template-columns:175px 1fr 52px;align-items:center;gap:8px;font-size:15px}
-.gl em{height:8px;border-radius:99px;background:#e6ebf4;overflow:hidden}.gl em i{display:block;height:100%;background:#2c7f78;border-radius:99px}
-.gl b{text-align:right;font-size:14.5px}
-.road{grid-column:1/-1;display:grid;grid-template-columns:repeat(9,1fr);gap:6px;padding:8px 10px!important}
-.road div{border-radius:10px;padding:5px 8px;background:#f5f7fb;display:flex;flex-direction:column;gap:2px;min-width:0}
-.road i{font-style:normal;font-size:12.5px;font-weight:800;text-transform:uppercase;color:var(--muted)}
-.road b{font-size:13px;line-height:1.25;font-weight:700}
-.road div.past{opacity:.55}
-.road div.on{background:#2c7f78;color:#fff}.road div.on i{color:#d7efe9}
-@media (max-height:600px){.pane{gap:6px;padding:8px 12px}.pane h2{font-size:18px}.blks{gap:3px 12px}.br{padding:1px 10px;font-size:14px}.br b{font-size:14.5px}.bdet{font-size:14px;padding:5px 10px;min-height:0;line-height:1.3}.sec{padding:7px 12px}.sec b{font-size:19px}.sec span{font-size:14.5px}.dash>div{padding:9px 14px}.nowh b{font-size:21px}.nowh{margin-bottom:5px}.cont b{font-size:19px}.goal{gap:4px}.road b{font-size:13px}}
-@media (max-width:900px){.dash{grid-template-columns:1fr}.nowrow{grid-template-columns:1fr}.road{grid-template-columns:repeat(3,1fr)}}
-.blk{width:100%;border-collapse:collapse;font-size:16px}
-.blk th,.blk td{border-top:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-.blk th{font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;border-top:0}
-.blk td b{font-size:17px}
-.blk tr.now td{background:#eef4ff}
-.blk a{color:#2855d9;font-weight:700}
-@media (max-width:900px){.secb{grid-auto-flow:row;grid-template-columns:1fr 1fr}.lsn,.hwcards{grid-template-columns:1fr 1fr}.steps{grid-template-columns:repeat(3,1fr)}}
-@media (max-height:580px){.kim2 .textbox{font-size:15px;line-height:1.42}.kim2{font-size:14px}.sts{max-height:260px}.sts .sti{padding:5px 7px}.sts .tfn{gap:8px}.sts .tfn button{padding:4px 8px;font-size:15px}}
-@media (max-height:630px){.rbody{display:grid;grid-template-columns:1fr 200px;align-items:start;gap:10px}}
-.hwbar{background:#fff7e0;border:1px solid #e8d48c;border-radius:14px;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.hwbar b{font-size:17px;font-weight:900;color:#6d5500}.hwbar span{font-size:15px;color:#7a6600}.hwbar .hwlist{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
-.hwbar .hwt{font-size:14px;font-weight:700;background:#fff;border:1px solid #d6c97a;border-radius:8px;padding:3px 10px;text-decoration:none;color:#3d3000;white-space:nowrap}
-.hwbar .hwt:hover{background:#fef9e2;border-color:#a89540}
- .qk a{white-space:normal;font-size:13.5px;padding:5px 8px}.qk .ql{margin-top:4px;font-size:12px}.qk a.lock{opacity:.38;pointer-events:none;cursor:not-allowed;background:#f1f3f7;border-color:#ddd;color:#999}
-.qk .nohw{font-size:14px;color:#8a93a3;margin-top:4px}
-/* full-screen task */
-.fsbox{position:fixed;inset:0!important;z-index:100;background:#fff;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden}@media(max-width:650px){.fsbox{inset:9px;border-radius:10px}}
-.fsbox iframe{width:100%;height:100%;border:0;display:block}
-
-.sec.xoff{opacity:.45;cursor:not-allowed;filter:grayscale(.6)}.sec.xoff:hover{background:#fff}
-</style>
-<link rel="stylesheet" href="rita.css?v=8">
-</head>
-<body>
-<header class="bar"><a class="home" href="index.html">ЕГЭ 2027 · Р <span>· английский</span></a></header>
-<main>
-<div class="hub2">
-  <div class="secb" id="secb">
-    <button type="button" class="sec" style="--c:#b0683a" data-p="diag"><b>Диагностика</b><span>Входная диагностика: 8 этапов на занятии</span></button>
-    <button type="button" class="sec on" style="--c:#c28a12" data-p="hw"><b>Домашняя работа</b><span>Задания к следующему занятию</span></button>
-  </div>
-
-  
-
-  
-
-  
-
-  <section class="pane" id="p-diag" hidden>
-    <h2>Входная диагностика на занятии · 8 этапов · 60 минут</h2>
-    <div class="steps">
-      <a class="stepc" style="--c:#4a4f8f" href="lesson1.html?v=40#1"><i>1</i><b>Интервью</b><span>Пять вопросов на слух</span></a>
-      <a class="stepc" style="--c:#2f6f9f" href="lesson1.html?v=40#2"><i>2</i><b>Вопросы</b><span>Четыре вопроса по объявлению</span></a>
-      <a class="stepc" style="--c:#2c7f78" href="lesson1.html?v=40#3"><i>3</i><b>Чтение вслух</b><span>Текст за полторы минуты</span></a>
-      <a class="stepc" style="--c:#4c7f4a" href="lesson1.html?v=40#4"><i>4</i><b>Монолог</b><span>Сообщение по двум фото</span></a>
-      <a class="stepc" style="--c:#a8802a" href="lesson1.html?v=40#5"><i>5</i><b>Аудирование</b><span>True, False, Not stated</span></a>
-      <a class="stepc" style="--c:#b0683a" href="lesson1.html?v=41#6"><i>6</i><b>Грамматика + слово&shy;образование</b><span>Задания 19–29</span></a>
-      <a class="stepc" style="--c:#8f4d7c" href="lesson1.html?v=41#7"><i>7</i><b>Лексика</b><span>Задания 30–36</span></a>
-      <a class="stepc" style="--c:#66549a" href="lesson1.html?v=41#8"><i>8</i><b>Чтение</b><span>Задание 11</span></a>
-    </div>
-    <div class="row">
-      <a class="btn main" href="lesson1.html?v=40" style="text-decoration:none">Открыть диагностику →</a>
-    </div>
-  </section>
-
-  <section class="pane" id="p-hw">
-    <h2>Домашняя работа</h2>
-    <div class="hwcards">
-      <a class="lc" style="--c:#2f8f6b" href="hw1122.html?v=1"><i>Последняя домашняя работа · к 24 ноября</i><b>Лексика · Грамматика 19–24 · Словообразование 25–29 · Чтение 12–18 · Устная 3</b><span>Шесть заданий по блоку 1 «Семья»: 8 коллокаций, пассив и the … the …, словообразование, чтение 12–18 с дистракторами и пять вопросов устной части. Ответы скрыты, в конце — отправка учителю.</span></a>
-
-      <a class="lc" style="--c:#c28a12" href="home1.html?v=41"><i>Диагностика · домашняя часть</i><b>Аудирование, чтение, письмо</b><span>Аудирование 1–9, чтение 10 и 12–18, письмо 37 и 38. В конце – «Отправить учителю на проверку».</span></a>
-    </div>
-  </section>
-
-  
-
-  
-</div>
-</main>
-<script src="mode.js?v=1"></script>
-<script>if(window.TEACHER)document.body.classList.add('teacher');</script>
-<script src="../shared/hw-parts.js?v=20261209public"></script><script src="send.js?v=20261209public"></script>
-<script src="nav.js?v=20261206rita"></script>
-<script src="hub.js?v=20261206clean"></script>
-<script src="../shared/hw-lock.js?v=20261209public"></script><script>
-/* Отправленное закрывается. Всегда открыто: карточки и устная часть (в диагностике – шаги 1–4; в занятии – Words, Collocations, Task 1–4). */
-HWLock.hub([
- {sel:'a[href^="lesson1.html"][href*="#5"],a[href^="lesson1.html"][href*="#6"],a[href^="lesson1.html"][href*="#7"],a[href^="lesson1.html"][href*="#8"]',id:'rita-ege:lesson1',card:'.lc,.stepc',todo:false},
- {sel:'a[href^="home1.html"]',id:'rita-ege:home1',card:'.lc,.stepc'}]);
-</script><script src="../shared/page-label.js?v=20261104"></script>
-</body>
-</html>
+:root{--ink:#30292d;--muted:#6d6666;--bg:#f4efe9;--paper:#fffdf9;--wine:#63394c;--rose:#e9d9dd;--sage:#d6e2d5;--line:#e4dbd2;--gold:#a77c49;--green:#316a50;--red:#a93e50}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Arial,Helvetica,sans-serif;min-height:100dvh}a{color:var(--wine)}button,a.btn{font:inherit;text-decoration:none;cursor:pointer;min-height:44px;border:1px solid var(--line);border-radius:11px;background:var(--paper);color:var(--ink);padding:9px 16px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:normal}button:hover,a.btn:hover{background:#f3e8e9}button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.primary,button.on{color:white;background:var(--wine);border-color:var(--wine)}.primary:hover,button.on:hover{background:#492b38}button:disabled{opacity:.55;cursor:default}.primary:disabled{background:var(--wine)}.ghost{background:transparent!important}
+header{height:auto;min-height:58px;background:var(--paper);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:8px clamp(12px,3vw,34px);gap:10px}.brand{font-family:Georgia,serif;font-size:23px;font-weight:bold;color:var(--wine);white-space:nowrap;letter-spacing:-.7px}.brand span{font:12px Arial,sans-serif;letter-spacing:1px;color:var(--muted);display:block}.header-actions{display:flex;gap:8px;align-items:center}main{max-width:1320px;margin:auto;padding:12px 20px;}.lessonbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.lessonbar small{font-weight:bold;color:var(--wine)}h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;line-height:1.13;color:var(--wine)}h1{font-size:clamp(32px,4vw,48px)}h2{font-size:clamp(25px,3vw,35px)}h3{font-size:19px;line-height:1.2}.lead{color:var(--muted);font-size:16px}.tabs{display:flex;gap:6px;overflow-x:auto;padding:1px 1px 9px;margin:0 -1px}.tabs button{flex:1;min-width:max-content;padding:6px 10px;font-size:14px}.progress{height:5px;background:#e4ddd6;border-radius:20px;overflow:hidden;margin-bottom:10px}.progress i{display:block;height:100%;background:var(--wine);transition:width .2s}.layout{display:grid;grid-template-columns:minmax(0,39%) minmax(0,61%);min-height:0;gap:12px;align-items:stretch}.photo,.panel,.hero,.course{border-radius:16px;overflow:hidden;background:var(--paper);border:1px solid var(--line);min-width:0}.photo{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:230px;background:linear-gradient(145deg,#d9cbc3,#e7d4da)}.photo img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}.photo figcaption{position:relative;background:rgba(255,253,249,.93);padding:7px 12px;color:#40363b;font-size:12px;line-height:1.3}.photo a{color:inherit}.photo:has(img[hidden]){justify-content:center}.panel{padding:clamp(14px,2.1vw,25px);display:flex;flex-direction:column;gap:13px;justify-content:center;min-height:310px}.panel.cream{background:#fcf9f4}.pill{font-size:12px;font-weight:bold;letter-spacing:.08em;color:var(--wine);text-transform:uppercase}.q{font-size:clamp(19px,2.1vw,28px);font-weight:bold;line-height:1.35}.buttons,.nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.buttons button{flex:1;min-width:100px}.choices{display:grid;grid-template-columns:1fr;gap:7px}.choices button{justify-content:flex-start;text-align:left;min-height:46px;font-size:17px}.answer{border-radius:11px;padding:10px 12px;background:var(--sage);color:#284b39;min-height:44px}.answer.bad{background:#f8e2e4;color:#812a38}.choiceRight{border-color:var(--green)!important;background:#dbeadd!important;color:#215437!important}.choiceWrong{border-color:var(--red)!important;background:#f9e1e4!important;color:#8f2f43!important}.result{font:700 40px/1 Georgia,serif;color:var(--wine)}.nav{justify-content:space-between;margin-top:10px}.nav .middle{color:var(--muted);font-size:13px}.cardterm{font-family:Georgia,serif;font-size:clamp(29px,4vw,45px);color:var(--wine)}.cardback{background:#f5ecef;padding:12px 14px;border-radius:12px}.cardback em{display:block;font-size:16px;margin-top:6px}.hero{display:grid;grid-template-columns:1.15fr .85fr;min-height:205px;margin-bottom:12px;align-items:stretch}.hero .copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;padding:20px 24px}.hero .photo{min-height:205px;border:0;border-radius:0;margin:0}.coursegrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.course{display:flex;flex-direction:column}.course img{width:100%;height:120px;object-fit:cover;background:var(--rose)}.course .ct{padding:10px 12px;display:flex;flex-direction:column;gap:6px;flex:1}.course h3{font-family:Georgia,serif;color:var(--wine)}.course a,.course button{font-size:14px;margin-top:auto}.course p{font-size:14px;color:var(--muted)}.mini{font-size:12px;color:var(--muted)}.video{width:100%;aspect-ratio:16/9;min-height:180px;border:0;border-radius:12px;background:#362f32}.videobox{display:flex;flex-direction:column;justify-content:center}.video-placeholder{display:grid;place-items:center;position:relative;overflow:hidden;border-radius:12px;aspect-ratio:16/9;background:#3e3037}.video-placeholder img{width:100%;height:100%;object-fit:cover;opacity:.72}.video-placeholder button{position:absolute;background:var(--paper)}textarea{width:100%;min-height:80px;resize:vertical;font:inherit;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px;color:var(--ink)}.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{padding:4px 8px;border-radius:7px;background:var(--sage);font-size:14px}.twophoto{display:grid;grid-template-rows:1fr 1fr;gap:10px}.twophoto .photo{min-height:112px;margin:0}figure{margin:0}.sources{font-size:12px;color:var(--muted)}.sources a{overflow-wrap:anywhere}.status{font-size:13px;font-weight:bold;color:var(--muted)}.video-list{padding-left:19px;margin:0;font-size:16px}.video-list li{margin:4px 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media(min-width:800px) and (max-height:650px){main{padding:7px 14px}header{min-height:48px;padding:3px 16px}.brand{font-size:20px}.brand span{display:none}.lessonbar{margin-bottom:4px}.tabs{padding-bottom:5px}.tabs button{min-height:44px}.progress{margin-bottom:6px}.panel{min-height:235px;gap:8px;padding:11px 16px}.photo{min-height:235px}.twophoto .photo{min-height:112px}.q{font-size:20px}.answer{padding:6px 9px;font-size:14px}.hero{min-height:158px;margin-bottom:8px}.hero .photo{min-height:158px}.hero .copy{padding:12px 20px;gap:7px}.course img{height:83px}.course .ct{padding:7px 10px;gap:4px}.course h3{font-size:17px}.course p{font-size:13px}.nav{margin-top:5px}h1{font-size:32px}h2{font-size:24px}.video{min-height:0}.video-list{font-size:14px}textarea{min-height:65px}.lead{font-size:14px}.choices button{min-height:44px;font-size:16px}}
+@media(max-width:799px){header{flex-wrap:wrap}.brand{font-size:20px}.header-actions .btn,header button{font-size:13px;padding:7px 11px}main{padding:10px}.layout,.hero{grid-template-columns:1fr}.photo{min-height:205px}.panel{min-height:0;padding:16px}.hero .photo{min-height:170px;grid-row:1}.coursegrid{grid-template-columns:repeat(2,minmax(0,1fr))}.course img{height:100px}.tabs{flex-wrap:nowrap}.tabs button{flex:0 0 auto}.twophoto{grid-template-columns:1fr 1fr;grid-template-rows:1fr;gap:8px}.twophoto .photo{min-height:145px}.lessonbar{align-items:flex-start}h1{font-size:34px}.nav .middle{display:none}.course .ct{padding:8px}.btn,button{padding:7px 12px}.video-list{font-size:15px}.header-actions{margin-left:auto}}
+</style></head>
+<body><header><div class="brand">Rita · The Modern Mind<span>ADVANCED ENGLISH · B2–C1</span></div><div class="header-actions"><button onclick="home()">Course</button><a class="btn ghost" href="ege-archive.html">EGE archive</a></div></header>
+<main id="main"></main>
+<script>
+const D={"photos":[{"n":4350226,"alt":"Woman using a phone and laptop in a café","by":"Ketut Subiyanto"},{"n":3916480,"alt":"Woman reading a book beside a laptop and coffee","by":"Andrea Piacquadio"},{"n":7550825,"alt":"Woman working in a stylish café","by":"Hanna Pad"},{"n":5711939,"alt":"Woman messaging on her phone at a café table","by":"Anna Shvets"},{"n":9490422,"alt":"Woman concentrating on a book in a library","by":"Yaroslav Shuraev"},{"n":6549347,"alt":"Two women studying together in a library","by":"Tima Miroshnichenko"},{"n":8086374,"alt":"Woman studying among books and notes","by":"Ron Lach"},{"n":3747468,"alt":"Woman reading in a sunny library","by":"Polina Zimmerman"}],"cards":[["sustain attention","maintain concentration over time","She struggled to sustain attention during a long meeting."],["cognitive overload","mental demands exceed what you can process","Constant interruptions can lead to cognitive overload."],["instant gratification","immediate pleasure or reward","Scrolling offers instant gratification."],["be prone to distraction","be easily distracted","I'm more prone to distraction when working on several tasks."],["mind wandering","thoughts moving away from the task","Mind wandering can happen during routine activities."],["resist the urge","avoid acting on a strong impulse","I resisted the urge to check every notification."],["get sidetracked","be diverted from the original task","I got sidetracked by an email while planning a lesson."],["zone out","stop paying attention","I tend to zone out when instructions are too long."],["cut down on","reduce the amount of something","She decided to cut down on unnecessary screen time."],["get carried away","become too involved in something","I got carried away watching short videos."],["switch off","stop thinking about work or worries","A walk helps me switch off after work."],["regain focus","restore concentration","She closed unrelated tabs to regain focus."],["filter out","ignore or remove irrelevant information","We have to filter out background noise."],["put off","delay doing something","He put off the difficult task until tomorrow."],["keep track of","monitor or remember information","It's hard to keep track of five conversations at once."],["break the habit","stop a repeated behaviour","She wants to break the habit of checking her phone."]],"vocab":[["When every app sends alerts at once, I experience ___ .","cognitive overload",["instant gratification","mind wandering"]],["I find it challenging to ___ during an hour-long webinar.","sustain attention",["break the habit","resist the urge"]],["Short videos often provide ___ rather than a lasting sense of achievement.","instant gratification",["cognitive overload","sustained attention"]],["When the lesson became too repetitive, my thoughts drifted: that's ___ .","mind wandering",["cognitive overload","instant gratification"]],["I turned my notifications off so I could ___ .","regain focus",["get carried away","put off"]],["She had to ___ to reply to a message during the interview.","resist the urge",["filter out","keep track of"]],["Some people are particularly ___ when they work in noisy places.","prone to distraction",["carried away","able to switch off"]],["I use a planner to ___ deadlines and commitments.","keep track of",["zone out","cut down on"]],["A quiet room helps students ___ irrelevant background noise.","filter out",["put off","get carried away"]],["She checks her phone automatically and wants to ___ .","break the habit",["regain focus","get sidetracked"]]],"phrasal":[["I intended to prepare a lesson, but I ___ by messages from colleagues.","got sidetracked",["switched off","put off"]],["I sometimes ___ halfway through a long presentation.","zone out",["filter out","cut down on"]],["I'm trying to ___ the number of notifications I receive.","cut down on",["get carried away","put off"]],["I only meant to watch one clip, but I ___ and watched ten.","got carried away",["zoned out","filtered out"]],["After a stressful day, I need time to ___ .","switch off",["put off","keep track of"]],["The teacher asked the class to ___ irrelevant details and concentrate on the main idea.","filter out",["put off","get sidetracked"]],["I ___ writing the email because I was nervous about the reply.","put off",["switched off","zoned out"]],["With so many open tabs, it's difficult to ___ what I've already read.","keep track of",["get carried away","zone out"]],["When I lose my place in a text, I pause to ___ .","regain focus",["cut down on","get sidetracked"]],["Don't ___ by a notification while you're explaining the rules.","get sidetracked",["switch off","filter out"]]],"facts":[["A phone notification can disrupt concentration without the owner touching the phone.",true,"A 2015 experiment found that notifications alone could interfere with demanding attention tasks.","https://pubmed.ncbi.nlm.nih.gov/26121498/","Stothart et al. (2015)"],["The claim that the average human attention span is eight seconds is an established scientific fact.",false,"The widely circulated figure lacks solid supporting evidence. Attention also depends on the task.","https://downloads.bbc.co.uk/learningenglish/features/6min/170518_6min_english_attention_span.pdf","BBC Learning English fact-check"],["In a famous experiment, about half the viewers missed a person in a gorilla suit.",true,"While counting basketball passes, many people missed an unexpected figure. This is inattentional blindness.","https://www.smithsonianmag.com/science-nature/but-did-you-see-the-gorilla-the-problem-with-inattentional-blindness-17339778/","Daniel Simons, Smithsonian"],["A University of Illinois experiment found that brief diversions made performance worse during a prolonged attention task.",false,"Brief diversions helped prevent the usual decline in performance over time in that experiment.","https://news.illinois.edu/brief-diversions-vastly-improve-focus-researchers-find/","University of Illinois (2011)"],["One night of restricted sleep can impair sustained attention.",true,"A 2024 review of 44 studies found attention difficulties and slower responses after one night of restricted sleep.","https://pubmed.ncbi.nlm.nih.gov/38759474/","Wüst et al. (2024)"],["Switching between complex tasks generally costs less time than switching between simpler tasks.",false,"Task-switching experiments show that greater complexity generally increases switching costs.","https://www.apa.org/topics/research/multitasking?library=true","American Psychological Association"],["Advance preparation completely eliminated switching costs in experiments by Rogers and Monsell.",false,"Knowing when a switch would happen reduced the extra time, but did not remove the cost entirely.","https://www.apa.org/topics/research/multitasking?library=true","American Psychological Association"],["Research on everyday experiences found that minds wandered almost as often as people focused on the present.",true,"A study sampled people's thoughts during everyday activities and found that mind wandering was remarkably common.","https://pubmed.ncbi.nlm.nih.gov/21071660/","Killingsworth & Gilbert (2010)"],["In one 2026 experiment, smartphone breaks significantly reduced subsequent cognitive performance compared with quiet breaks.",false,"The study did not detect a significant performance difference between the two types of break.","https://pubmed.ncbi.nlm.nih.gov/41762666/","Yildirim & Rummel (2026)"],["Hearing your own name can sometimes draw your attention away from another conversation.",true,"Personally relevant sounds can attract attention despite competing speech: the cocktail party effect.","https://pubmed.ncbi.nlm.nih.gov/7876773/","Wood & Cowan (1995)"]],"warm":[["Compare the two situations. Which environment makes it harder to focus? Give two reasons.",0,1],["What is the difference between taking a real break and getting distracted?",3,7],["How could the woman in the photo redesign her workspace to avoid cognitive overload?",6,2]],"dilemmas":[["The notification dilemma","A colleague sends messages throughout your lesson preparation. You don't want to ignore her, but your work keeps getting interrupted. Suggest two solutions and justify the trade-offs.","resist the urge · regain focus · filter out",0],["The classroom experiment","Your pupils lose focus after ten minutes of explanation. Design a three-step classroom routine that keeps the task challenging without overstimulating them.","sustain attention · get sidetracked · cognitive overload",5],["The career dilemma","You have an important interview tomorrow but keep scrolling instead of preparing. Explain why this happens and propose an achievable first step.","instant gratification · put off · cut down on",3],["The digital detox debate","A friend argues that phones should be banned in all learning environments. Agree or disagree with a balanced argument and a concrete exception.","prone to distraction · switch off · keep track of",4]]};
+const stages=['Warm-up','Vocabulary','Collocations','Phrasal verbs','Fact or Fiction','TED-Ed','Speaking','Recap'];
+const lessonVideos=[
+['The Attention Economy','4 ways to fix your attention span','https://ed.ted.com/lessons/4-ways-to-fix-your-attention-span-shannon-odell',2],
+['The Science of Motivation','Why you feel stuck — and how to get motivated','https://ed.ted.com/lessons/why-you-feel-stuck-and-how-to-get-motivated-shannon-odell',6],
+['The Procrastination Trap','Why you procrastinate even when it feels bad','https://ed.ted.com/lessons/why-you-procrastinate-even-when-it-feels-bad',3],
+['Am I Good Enough?','What is imposter syndrome?','https://ed.ted.com/lessons/what-is-imposter-syndrome-and-how-can-you-combat-it-elizabeth-cox',4]];
+let state={stage:-1,warm:0,card:0,flip:false,v:{i:0,answers:[]},p:{i:0,answers:[]},f:{i:0,answers:[]},speaking:0,notes:{},watched:false,reveal:false,recap:[],done:new Set()};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function imageURL(n){return 'https://images.pexels.com/photos/'+n+'/pexels-photo-'+n+'.jpeg?auto=compress&dpr=1&h=750&w=1260'}
+function photo(i){const x=D.photos[i];return '<figure class="photo"><img src="'+imageURL(x.n)+'" alt="'+esc(x.alt)+'" onerror="this.hidden=true;this.parentElement.querySelector(\'figcaption\').style.margin=\'auto\'"><figcaption>'+esc(x.alt)+' · <a target="_blank" rel="noopener" href="https://www.pexels.com/photo/'+x.n+'/">'+esc(x.by)+' / Pexels</a></figcaption></figure>'}
+function coursePic(i){const x=D.photos[i];return '<img loading="lazy" src="'+imageURL(x.n)+'" alt="'+esc(x.alt)+'" onerror="this.hidden=true">'}
+const btn=(label,action,cls='')=>'<button class="'+cls+'" onclick="'+action+'">'+esc(label)+'</button>';
+function home(){state.stage=-1;render()}
+function go(i){state.stage=Math.max(0,Math.min(stages.length-1,i));render()}
+function complete(){state.done.add(state.stage);if(state.stage<stages.length-1)go(state.stage+1);else home()}
+function render(){
+if(state.stage===-1){
+$('main').innerHTML='<section class="hero"><div class="copy"><div class="pill">Lesson 01 · 60 minutes</div><h1>Who stole your attention?</h1><p class="lead">Discover how attention works and discuss the habits that shape modern life.</p>'+btn('Open lesson','go(0)','primary')+'</div>'+photo(0)+'</section><div class="coursegrid">'+lessonVideos.map((v,i)=>'<article class="course">'+coursePic(v[3])+'<div class="ct"><div class="pill">'+(i===0?'Full lesson':'Video preview')+'</div><h3>'+esc(v[0])+'</h3><p>'+esc(v[1])+'</p>'+(i===0?btn('Start lesson','go(0)','primary'):'<a class="btn" target="_blank" rel="noopener" href="'+v[2]+'">Preview TED-Ed</a>')+'</div></article>').join('')+'</div><p class="mini" style="margin-top:8px">All video previews are official TED-Ed animations. Photos: Pexels (see credits in lesson).</p>';return;}
+const top='<div class="lessonbar"><div><small>01 / The Attention Economy</small><h2>'+stages[state.stage]+'</h2></div><span class="status">'+state.done.size+' / '+stages.length+' sections</span></div><nav class="tabs" aria-label="Lesson sections">'+stages.map((s,i)=>btn((state.done.has(i)?'✓ ':'')+s,'go('+i+')',state.stage===i?'on':'')).join('')+'</nav><div class="progress"><i style="width:'+100*(state.stage+1)/stages.length+'%"></i></div>';
+let content=''; const s=state.stage;
+if(s===0){const w=D.warm[state.warm];content='<div class="layout"><div class="twophoto">'+photo(w[1])+photo(w[2])+'</div><section class="panel"><div class="pill">Visual thinking · '+(state.warm+1)+' / '+D.warm.length+'</div><div class="q">'+esc(w[0])+'</div><p class="lead">Speak for 45–60 seconds. Then compare your ideas with your teacher.</p><div class="buttons">'+btn('Previous picture','warm(-1)')+btn('Next picture','warm(1)','primary')+'</div></section></div>'}
+if(s===1){const c=D.cards[state.card];content='<div class="layout">'+photo(state.card%D.photos.length)+'<section class="panel"><div class="pill">Vocabulary cards · '+(state.card+1)+' / '+D.cards.length+'</div><div class="cardterm">'+esc(c[0])+'</div>'+(state.flip?'<div class="cardback"><b>'+esc(c[1])+'</b><em>'+esc(c[2])+'</em></div>':'<p class="lead">Explain the expression in English. Then check the definition and example.</p>')+'<div class="buttons">'+btn(state.flip?'Hide meaning':'Reveal meaning','flip()','primary')+'</div><div class="buttons">'+btn('Back','moveCard(-1)')+btn(state.card===D.cards.length-1?'Start again':'Next card','moveCard(1)')+'</div></section></div>'}
+if(s===2||s===3){content=renderQuiz(s===2?'v':'p',s===2?D.vocab:D.phrasal)}
+if(s===4){content=renderFacts()}
+if(s===5){content='<div class="layout"><section class="videobox">'+(state.watched?'<iframe class="video" title="TED-Ed video: 4 ways to fix your attention span" src="https://www.youtube-nocookie.com/embed/N2uQWfV6Jr4" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>':'<div class="video-placeholder"><img alt="TED-Ed video preview" src="https://i.ytimg.com/vi/N2uQWfV6Jr4/hqdefault.jpg">'+btn('Play TED-Ed','playVideo()')+'</div>')+'<p class="sources"><a target="_blank" rel="noopener" href="'+lessonVideos[0][2]+'">Open official TED-Ed lesson</a> · <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=N2uQWfV6Jr4">YouTube</a></p></section><section class="panel"><div class="pill">Watch & listen</div><h3>4 ways to fix your attention span</h3><ol class="video-list"><li>Before watching: predict four strategies.</li><li>While watching: note the strategies and their rationale.</li><li>After watching: explain which two would suit an elementary school classroom.</li></ol><textarea aria-label="Video notes" placeholder="My four strategies and reasons..." oninput="note(\'video\',this.value)">'+esc(state.notes.video||'')+'</textarea></section></div>'}
+if(s===6){const x=D.dilemmas[state.speaking];content='<div class="layout">'+photo(x[3])+'<section class="panel"><div class="pill">What would you do? · '+(state.speaking+1)+' / '+D.dilemmas.length+'</div><h3>'+esc(x[0])+'</h3><p class="q" style="font-size:21px">'+esc(x[1])+'</p><div class="chips">'+x[2].split(' · ').map(w=>'<span>'+esc(w)+'</span>').join('')+'</div><div class="buttons">'+btn('Previous case','speak(-1)')+btn('Next case','speak(1)','primary')+'</div></section></div>'}
+if(s===7){content='<div class="layout">'+photo(7)+'<section class="panel"><div class="pill">Consolidate</div><h3>My language upgrade</h3><p class="lead">Speak about your attention habits using at least five target expressions. Then write one change you want to test.</p><div class="chips">'+['sustain attention','resist the urge','get sidetracked','cut down on','regain focus','instant gratification'].map(t=>'<span>'+t+'</span>').join('')+'</div><textarea aria-label="Reflection" placeholder="My takeaway and next step..." oninput="note(\'recap\',this.value)">'+esc(state.notes.recap||'')+'</textarea><p class="status">Vocabulary: '+score('v',D.vocab)+' / 10 · Phrasal verbs: '+score('p',D.phrasal)+' / 10 · Facts: '+factScore()+' / 10</p>'+btn('Finish lesson','complete()','primary')+'</section></div>'}
+$('main').innerHTML=top+content+'<div class="nav">'+btn(state.stage===0?'Back to course':'Previous section',state.stage===0?'home()':'go('+(state.stage-1)+')')+'<span class="middle">Lesson 01 · B2–C1</span>'+btn(state.stage===7?'Finish':'Next section','complete()','primary')+'</div>'; }
+function warm(delta){state.warm=(state.warm+delta+D.warm.length)%D.warm.length;render()}function flip(){state.flip=!state.flip;render()}function moveCard(delta){state.card=(state.card+delta+D.cards.length)%D.cards.length;state.flip=false;render()}function speak(delta){state.speaking=(state.speaking+delta+D.dilemmas.length)%D.dilemmas.length;render()}function note(k,v){state.notes[k]=v}function playVideo(){state.watched=true;render()}
+function opts(row,i){const arr=[row[1],...row[2]];const rotate=i%3;return arr.slice(rotate).concat(arr.slice(0,rotate))}
+function score(k,arr){return state[k].answers.reduce((n,a,i)=>n+(a===arr[i][1]?1:0),0)}
+function answer(k,j){const arr=k==='v'?D.vocab:D.phrasal;const q=state[k];if(q.i>=arr.length||q.answers[q.i]!==undefined)return;q.answers[q.i]=opts(arr[q.i],q.i)[j];render()}
+function next(k){const q=state[k];if(q.answers[q.i]!==undefined){q.i++;render()}}
+function reset(k){state[k]={i:0,answers:[]};render()}
+function renderQuiz(k,arr){const q=state[k],i=q.i;if(i===arr.length){return '<div class="layout">'+photo(5)+'<section class="panel"><div class="pill">Challenge complete</div><div class="result">'+score(k,arr)+' / '+arr.length+'</div><p>Say three sentences about your own habits using the expressions you practised.</p>'+btn('Play again',"reset('"+k+"')")+'<div>'+btn('Continue','complete()','primary')+'</div></section></div>'}
+const row=arr[i],a=q.answers[i],answered=a!==undefined;return '<div class="layout">'+photo((i+2)%D.photos.length)+'<section class="panel"><div class="pill">Choose the best expression · '+(i+1)+' / '+arr.length+' · Score '+score(k,arr)+'</div><div class="q">'+esc(row[0])+'</div><div class="choices">'+opts(row,i).map((w,j)=>'<button '+(answered?'disabled ':'')+'class="'+(answered?(w===row[1]?'choiceRight':w===a?'choiceWrong':''):'')+'" onclick="answer(\''+k+'\','+j+')">'+esc(w)+'</button>').join('')+'</div>'+(answered?'<div class="answer '+(a===row[1]?'':'bad')+'">'+(a===row[1]?'Correct. ':'Try to remember: ')+esc(row[0].replace('___',row[1]))+'</div>'+btn('Next question',"next('"+k+"')",'primary'):'')+'</section></div>'}
+function factScore(){return state.f.answers.reduce((n,a,i)=>n+(a===D.facts[i][1]?1:0),0)}
+function factAnswer(a){const q=state.f;if(q.i>=D.facts.length||q.answers[q.i]!==undefined)return;q.answers[q.i]=a;render()}function factNext(){if(state.f.answers[state.f.i]!==undefined){state.f.i++;render()}}
+function renderFacts(){const q=state.f,i=q.i;if(i===D.facts.length)return '<div class="layout">'+photo(1)+'<section class="panel"><div class="pill">Fact or Fiction · results</div><div class="result">'+factScore()+' / '+D.facts.length+'</div><p>Which fact surprised you most? Explain why.</p>'+btn('Play again',"reset('f')")+btn('Continue','complete()','primary')+'</section></div>';
+const r=D.facts[i],a=q.answers[i],answered=a!==undefined;
+return '<div class="layout">'+photo(i%D.photos.length)+'<section class="panel"><div class="pill">Fact or Fiction · '+(i+1)+' / '+D.facts.length+' · Score '+factScore()+'</div><div class="q">'+esc(r[0])+'</div><div class="buttons">'+[true,false].map(t=>'<button '+(answered?'disabled ':'')+'class="'+(answered?(t===r[1]?'choiceRight':t===a?'choiceWrong':''):'')+'" onclick="factAnswer('+t+')">'+(t?'TRUE':'FALSE')+'</button>').join('')+'</div>'+(answered?'<div class="answer '+(a===r[1]?'':'bad')+'">'+(a===r[1]?'Correct. ':'Not quite. ')+esc(r[2])+'<div class="sources"><a href="'+r[3]+'" target="_blank" rel="noopener">Source: '+esc(r[4])+'</a></div></div>'+btn('Next question','factNext()','primary'):'<p class="lead">Decide whether the claim is supported by evidence. Explain your prediction.</p>')+'</section></div>'}
+render();
+</script></body></html>
