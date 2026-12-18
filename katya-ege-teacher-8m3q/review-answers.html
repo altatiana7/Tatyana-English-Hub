@@ -14,7 +14,7 @@ h1{font-size:21px;margin:0 0 4px}h2{font-size:17px;margin:0 0 6px}p{margin:4px 0
 details summary{cursor:pointer;font-weight:700}#json{white-space:pre-wrap;overflow-wrap:anywhere;max-height:40vh;overflow:auto;font-size:12px}
 @media(max-width:650px){header{flex-wrap:wrap}header strong{flex-basis:100%}main{padding:8px}}
  .report-row{border-left:4px solid #aeb8c3;background:#f8fafb;padding:12px;border-radius:8px;margin:6px 0}.report-row.bad{border-color:#b74747;background:#fff2f2}.report-row.good{border-color:#278165;background:#edf8f2}.report-row p{white-space:pre-wrap}.wrong{color:#982d2d}.right{color:#176348}#filters{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.report-row b{display:block}button[aria-pressed=true]{background:#293c52;color:white}</style></head><body>
-<header><strong>Катя ЕГЭ · проверка домашней работы</strong><button id="copy">Копировать отчёт</button><button id="save">Сохранить JSON</button><button id="back">Закрыть</button></header>
+<header><strong>Катя ЕГЭ · проверка домашней работы</strong><span id="copyStatus" role="status"></span><button id="copy">Копировать отчёт</button><button id="save">Сохранить JSON</button><button id="back">Закрыть</button></header>
 <main><article><h1 id="title">Ответы ученицы</h1><p class="meta" id="meta"></p></article><article><h2 id="score">Отчёт</h2><p id="note"></p><div id="filters"></div><div id="report"></div></article><article><details><summary>Все исходные ответы</summary><div id="answers" class="answers"></div></details></article>
 <article><details><summary>Исходные данные работы</summary><pre id="json"></pre></details></article></main>
 <script src="../shared/katya-grade.js?v=20261211"></script><script>
@@ -45,7 +45,8 @@ details summary{cursor:pointer;font-weight:700}#json{white-space:pre-wrap;overfl
     add(path,v);count++;
   };
   walk(data,'',0);
-  const rows=window.KatyaGrade?.grade(data)||[];
+  const graded=window.KatyaGrade?.grade(data)||[];
+  const rows=graded.length?graded:Array.isArray(data.details)&&data.details.length?data.details:Object.entries(data.responses||{}).map(([question,chosen])=>({question,chosen}));
   const known=rows.filter(x=>typeof x.is_correct==='boolean'),bad=known.filter(x=>!x.is_correct),unknown=rows.filter(x=>typeof x.is_correct!=='boolean');
   const writing=Array.isArray(data.w)?data.w:[];
   const score=document.getElementById('score'),note=document.getElementById('note'),out=document.getElementById('report'),filters=document.getElementById('filters');
@@ -60,9 +61,18 @@ details summary{cursor:pointer;font-weight:700}#json{white-space:pre-wrap;overfl
   }
   for(const [mode,label] of [['bad','Ошибки ('+bad.length+')'],['all','Все ответы'],['unknown','Ручная проверка']]){const b=document.createElement('button');b.type='button';b.dataset.mode=mode;b.textContent=label;b.onclick=()=>render(mode);filters.append(b);}
   render(bad.length?'bad':'all');
-  const reportText=['КАТЯ ЕГЭ · '+page,'Отправлено: '+(data._at||'—'),score.textContent,note.textContent,...bad.map(r=>r.question+'\nОтвет: '+r.chosen+'\nКлюч: '+r.correct+(r.explanation?'\n'+r.explanation:'')),...unknown.map(r=>r.question+'\nОтвет: '+r.chosen+' · ручная проверка'),...writing.map((v,i)=>'Writing '+(i+1)+' · ручная проверка\n'+v)].join('\n\n');
+  const reportText=['КАТЯ ЕГЭ · '+page,'Отправлено: '+(data._at||'—'),score.textContent,note.textContent,...known.map(r=>r.question+'\nОтвет: '+r.chosen+'\nКлюч: '+r.correct+(r.explanation?'\n'+r.explanation:'')),...unknown.map(r=>r.question+'\nОтвет: '+r.chosen+' · ручная проверка'),...writing.map((v,i)=>'Writing '+(i+1)+' · ручная проверка\n'+v)].join('\n\n');
   if(count===0)add('Ответы','Данные работы пусты');
-  document.getElementById('copy').onclick=()=>{if(navigator.clipboard){navigator.clipboard.writeText(reportText).catch(()=>{});}else{alert('Откройте исходные данные и скопируйте текст вручную.');}};
+async function copyReport(value,button,status){
+ try{await navigator.clipboard.writeText(value);status.textContent='Отчёт скопирован.';return}catch{}
+ const box=document.createElement('dialog'), title=document.createElement('h2'), hint=document.createElement('p'), field=document.createElement('textarea'), close=document.createElement('button');
+ title.textContent='Отчёт для копирования';hint.textContent='Текст выделен. Нажмите Ctrl+C (на Mac ⌘C) или выберите «Копировать».';
+ field.value=value;field.readOnly=true;field.setAttribute('aria-label','Текст отчёта');field.style.cssText='display:block;width:100%;height:45vh;box-sizing:border-box;margin-bottom:12px';
+ close.textContent='Закрыть';close.onclick=()=>box.close();box.style.cssText='width:min(720px,90vw);border:1px solid #bdc9d7;border-radius:12px;padding:18px';
+ box.append(title,hint,field,close);document.body.append(box);box.addEventListener('close',()=>{box.remove();button.focus()},{once:true});box.showModal();field.focus();field.select();
+ try{if(document.execCommand('copy')){box.close();status.textContent='Отчёт скопирован.'}}catch{}
+}
+  document.getElementById('copy').onclick=(e)=>copyReport(reportText,e.currentTarget,document.getElementById('copyStatus'));
   document.getElementById('save').onclick=()=>{
     const blob=new Blob([pretty],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob);
     const a=document.createElement('a');a.href=url;a.download='Katya-EGE-'+page.replace(/[^a-z0-9_-]/gi,'-')+'-answers.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
