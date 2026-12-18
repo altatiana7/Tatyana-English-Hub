@@ -13,11 +13,11 @@ h1{font-size:21px;margin:0 0 4px}h2{font-size:17px;margin:0 0 6px}p{margin:4px 0
 .answer pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:16px/1.5 Georgia,serif}
 details summary{cursor:pointer;font-weight:700}#json{white-space:pre-wrap;overflow-wrap:anywhere;max-height:40vh;overflow:auto;font-size:12px}
 @media(max-width:650px){header{flex-wrap:wrap}header strong{flex-basis:100%}main{padding:8px}}
- .report-row{border-left:4px solid #aeb8c3;background:#f8fafb;padding:12px;border-radius:8px;margin:6px 0}.report-row.bad{border-color:#b74747;background:#fff2f2}.report-row.good{border-color:#278165;background:#edf8f2}.report-row p{white-space:pre-wrap}.wrong{color:#982d2d}.right{color:#176348}#filters{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.report-row b{display:block}button[aria-pressed=true]{background:#293c52;color:white}</style></head><body>
+ .report-row{border-left:4px solid #aeb8c3;background:#f8fafb;padding:12px;border-radius:8px;margin:6px 0}.report-row.bad{border-color:#b74747;background:#fff2f2}.report-row.good{border-color:#278165;background:#edf8f2}.report-row p{white-space:pre-wrap}.wrong{color:#982d2d}.right{color:#176348}#filters{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.report-row b{display:block}button[aria-pressed=true]{background:#293c52;color:white}.results{display:block}.list{max-height:48vh;overflow:auto}.sheet{width:100%;border-collapse:collapse;font-size:.94rem}.sheet th,.sheet td{padding:9px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #dfe7ea;overflow-wrap:anywhere}.sheet thead th{background:#e8f1eb;position:sticky;top:0;z-index:1}.sheet tr.is-bad td{background:#fff1f1}.sheet .is-good td{background:#f3faf5}.tablewrap{overflow:auto}.sheet tr.selected td{box-shadow:inset 0 -2px #17634d}.worklist{min-width:660px}.answerlist{min-width:550px}.sheet small{display:block}.sheet td button{white-space:nowrap}.bar button[aria-pressed=true]{background:#17634d;color:white}#work{scroll-margin:12px}</style></head><body>
 <header><strong>Катя ЕГЭ · проверка домашней работы</strong><span id="copyStatus" role="status"></span><button id="copy">Копировать отчёт</button><button id="save">Сохранить JSON</button><button id="back">Закрыть</button></header>
 <main><article><h1 id="title">Ответы ученицы</h1><p class="meta" id="meta"></p></article><article><h2 id="score">Отчёт</h2><p id="note"></p><div id="filters"></div><div id="report"></div></article><article><details><summary>Все исходные ответы</summary><div id="answers" class="answers"></div></details></article>
 <article><details><summary>Исходные данные работы</summary><pre id="json"></pre></details></article></main>
-<script src="../shared/katya-grade.js?v=20261211"></script><script>
+<script src="../shared/katya-grade.js?v=20261219-mixed"></script><script>
 (function(){
   const store=sessionStorage.getItem('katya-review');
   let rec=null;try{rec=store?JSON.parse(store):null}catch(e){}
@@ -45,17 +45,17 @@ details summary{cursor:pointer;font-weight:700}#json{white-space:pre-wrap;overfl
     add(path,v);count++;
   };
   walk(data,'',0);
-  const graded=window.KatyaGrade?.grade(data)||[];
+  const graded=window.KatyaGrade?.grade(data,page)||[];
   const rows=graded.length?graded:Array.isArray(data.details)&&data.details.length?data.details:Object.entries(data.responses||{}).map(([question,chosen])=>({question,chosen}));
   const known=rows.filter(x=>typeof x.is_correct==='boolean'),bad=known.filter(x=>!x.is_correct),unknown=rows.filter(x=>typeof x.is_correct!=='boolean');
   const writing=Array.isArray(data.w)?data.w:[];
   const score=document.getElementById('score'),note=document.getElementById('note'),out=document.getElementById('report'),filters=document.getElementById('filters');
-  score.textContent=known.length?'Проверено '+(known.length-bad.length)+' / '+known.length+' · ошибок '+bad.length:'Автоматической оценки нет';
+  score.textContent=known.length?'Верно '+(known.length-bad.length)+' / '+known.length+' · ошибок '+bad.length:'Автоматической оценки нет';
   note.textContent=(unknown.length?'Ответов без проверенного ключа: '+unknown.length+'. ':'')+(writing.length?'Письма и эссе требуют экспертной проверки. ':'')+(!rows.length&&!writing.length?'Откройте исходные ответы или исходное задание.':'');
   function addText(el,tag,t,cl){const n=document.createElement(tag);n.textContent=t;if(cl)n.className=cl;el.append(n);}
   function render(mode){out.replaceChildren();[...filters.children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
     const selected=mode==='bad'?bad:mode==='unknown'?unknown:rows;
-    for(const row of selected){const el=document.createElement('div');el.className='report-row '+(row.is_correct===false?'bad':row.is_correct===true?'good':'');addText(el,'b',row.question||'Задание');addText(el,'p','Ответ: '+String(row.chosen??'—'),row.is_correct===false?'wrong':'');if(row.correct!=null)addText(el,'p','Ключ: '+String(row.correct),'right');else addText(el,'p','Нужна ручная проверка');if(row.explanation)addText(el,'p',row.explanation);out.append(el);}
+    if(selected.length){const wrap=document.createElement('div');wrap.className='tablewrap';out.append(wrap);const t=document.createElement('table');t.className='sheet answerlist';wrap.append(t);const h=t.createTHead().insertRow();for(const name of ['Задание','Ответ Кати','Правильный ответ','Итог']){const th=document.createElement('th');th.textContent=name;th.scope='col';h.append(th)}const bd=t.createTBody();for(const row of selected){const tr=bd.insertRow();tr.className=row.is_correct===false?'is-bad':row.is_correct===true?'is-good':'';tr.insertCell().textContent=(row.number?'№ '+row.number+' · ':'')+(row.question||'Задание');tr.insertCell().textContent=String(row.chosen??'—');const k=tr.insertCell();k.textContent=String(row.correct??'—');if(row.explanation)addText(k,'small',row.explanation);tr.insertCell().textContent=row.is_correct===false?'✗ Ошибка':row.is_correct===true?'✓ Верно':'Без автопроверки';}}
     if(mode!=='bad')writing.forEach((v,i)=>{const el=document.createElement('div');el.className='report-row';addText(el,'b',(i<3?'Письмо ':'Проект ')+(i%3+1)+' · ручная проверка');addText(el,'p',String(v||'—'));out.append(el);});
     if(!out.children.length)addText(out,'p',mode==='bad'?'Ошибок по проверенным ключам нет.':'Нет данных в этом разделе.');
   }
