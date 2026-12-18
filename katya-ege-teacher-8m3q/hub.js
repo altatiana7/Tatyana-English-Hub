@@ -75,7 +75,7 @@
   const PAGE={'diagnostic-part1':'../ege-2027-b2-katya/diagnostic-part1.html?teacher=1&v=20261126',hw1118:'hw1118.html?v=1','write-hw1113':'write-hw1113.html?v=1','family-week4-homework':'family-week4-review.html?v=20261106','family-hw':'family-hw.html?v=1',mock1:'mock1.html?v=2',home1:'home1.html?v=41',lesson1:'lesson1.html?v=94#9',lessonw1:'lessonw1.html?v=74'};
   function openWork(page,data,raw=false){
     sessionStorage.setItem('katya-review',JSON.stringify({page:page,data:data}));
-    open(raw?'review-answers.html?v=20261218-copy':(PAGE[page]||'review-answers.html?v=20261218-copy'));
+    open(raw?'review-answers.html?v=20261219-table':(PAGE[page]||'review-answers.html?v=20261219-table'));
   }
   let seen={};try{seen=JSON.parse(localStorage.getItem('katya-seen')||'{}');}catch(e){}
   const saveSeen=()=>{try{localStorage.setItem('katya-seen',JSON.stringify(seen));}catch(e){}};
@@ -90,7 +90,7 @@
     box.innerHTML='';
     rows.forEach(r=>{const it=document.createElement('div');it.className='chki'+(seen[r.id]?'':' new');
       const when=new Date(r.at).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
-      it.innerHTML='<div><b></b><span>отправлено '+when+'</span></div>';it.querySelector('b').textContent=r.title;const gr=window.KatyaGrade?.grade(r.data)||[];const known=gr.filter(x=>typeof x.is_correct==='boolean');if(known.length){const n=known.filter(x=>x.is_correct).length;const s=document.createElement('span');s.textContent='Проверено '+n+'/'+known.length+' · ошибок '+(known.length-n)+(gr.length>known.length?' · часть требует ручной проверки':'');it.firstChild.append(s);}
+      it.innerHTML='<div><b></b><span>отправлено '+when+'</span></div>';it.querySelector('b').textContent=r.title;const gr=window.KatyaGrade?.grade(r.data,r.page)||[];const known=gr.filter(x=>typeof x.is_correct==='boolean');if(known.length){const n=known.filter(x=>x.is_correct).length;const s=document.createElement('span');s.textContent='Проверено '+n+'/'+known.length+' · ошибок '+(known.length-n)+(gr.length>known.length?' · часть требует ручной проверки':'');it.firstChild.append(s);}
       const b=document.createElement('button');b.type='button';b.className='btn main';b.textContent=r.data&&r.data.responses?'Ошибки и баллы':r.data&&r.data._parts?'Открыть часть':'Открыть';
       b.onclick=()=>{try{seen[r.id]=1;saveSeen();const payload=Object.assign({_at:when},r.data);openWork(r.page,payload,!!payload._parts||!!payload.responses||!!payload.details);loadChecks(false);}catch(e){msg.textContent=e.message;}};
       it.append(b);
