@@ -1,0 +1,58 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Ответы учеников · Tatyana English Hub</title>
+<style>*,*:before,*:after{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;color:#182b3a;background:#edf3f4;font:16px/1.45 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:16px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}h1{font-size:clamp(23px,4vw,36px);margin:0}h2{font-size:20px;margin:0 0 8px}p{margin:6px 0}.panel{padding:14px;background:white;border:1px solid #cddbe0;border-radius:12px;margin:10px 0}.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}a{color:#145658}button,input,select{font:inherit;border:1px solid #9aafb7;border-radius:8px;padding:7px 10px;background:white;color:inherit}button{cursor:pointer}button.primary{background:#17634d;color:white}button:disabled{opacity:.55}label{display:flex;gap:7px;align-items:center;flex-wrap:wrap}small{color:#4b6170}.results{display:grid;grid-template-columns:minmax(230px,1fr) minmax(0,2fr);gap:12px}.list{max-height:66vh;overflow:auto}.entry{display:block;width:100%;text-align:left;margin-bottom:5px}.entry[aria-current=true]{border-color:#17634d;background:#ecf7f1}.line{white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid #dfe7ea;padding:8px 0}.line b{display:block}.tag{display:block;color:#4b6170;font-size:13px}.manual{color:#81540e}.bad{color:#9e3030}.good{color:#17634d}audio{max-width:100%;width:310px}details{margin-top:12px}summary{cursor:pointer}.reading{width:100%;min-height:650px;border:0;margin-top:8px}@media(max-width:700px){.results{grid-template-columns:1fr}.list{max-height:33vh}main{padding:9px}}</style></head>
+<body><main><header><h1>Ответы учеников</h1><a href="my-hub.html">← Мой хаб</a></header>
+<section class="panel"><form id="login" class="bar"><label>Пароль учителя <input id="pass" type="password" autocomplete="current-password"></label><button class="primary" id="load">Обновить</button><button type="button" id="logout" hidden>Закрыть доступ</button></form><p id="status" role="status">Введите тот же пароль, что в кабинете Кати ЕГЭ.</p></section>
+<section id="results" class="results" hidden><div class="panel"><div class="bar"><label>Ученик <select id="who"></select></label></div><p><small id="count"></small></p><div id="list" class="list"></div></div><article id="work" class="panel" aria-live="polite"><p>Выберите работу слева.</p></article></section>
+<details class="panel" id="reading"><summary>ЕГЭ · чтение по персональным ссылкам</summary><p>Этот отчёт использует свой приватный ключ.</p><a href="ege-trainers/reading-12-18-submit.html?v=reading-9-plus-11#teacher">Открыть отчёт отдельно</a></details>
+<details class="panel"><summary>Не вижу работу</summary><p>Здесь видны работы, полученные сервером. Черновики, сохранённые только на устройстве ученика, сюда не попадают.</p></details>
+</main><script>
+async function copyReport(value,button,status){
+ try{await navigator.clipboard.writeText(value);status.textContent='Отчёт скопирован.';return}catch{}
+ const box=document.createElement('dialog'), title=document.createElement('h2'), hint=document.createElement('p'), field=document.createElement('textarea'), close=document.createElement('button');
+ title.textContent='Отчёт для копирования';hint.textContent='Текст выделен. Нажмите Ctrl+C (на Mac ⌘C) или выберите «Копировать».';
+ field.value=value;field.readOnly=true;field.setAttribute('aria-label','Текст отчёта');field.style.cssText='display:block;width:100%;height:45vh;box-sizing:border-box;margin-bottom:12px';
+ close.textContent='Закрыть';close.onclick=()=>box.close();box.style.cssText='width:min(720px,90vw);border:1px solid #bdc9d7;border-radius:12px;padding:18px';
+ box.append(title,hint,field,close);document.body.append(box);box.addEventListener('close',()=>{box.remove();button.focus()},{once:true});box.showModal();field.focus();field.select();
+ try{if(document.execCommand('copy')){box.close();status.textContent='Отчёт скопирован.'}}catch{}
+}
+const [url,api]=["https://lzxcmrlubhjfdhtqvqzt.supabase.co","sb_publishable_PmyZRwzWne8lqprej4XJQA_XiujtjEI"];
+const $=id=>document.getElementById(id);
+const mk=(tag,text,host,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;if(host)host.append(n);return n};
+const type=r=>{const id=String(r.test_id||''), title=String(r.test_title||'');
+const prefix=[['katya-ege:','Катя ЕГЭ'],['arina:','Арина'],['gabi:','Габи'],['varya:','Варя'],['vika:','Вика'],['timofey:','Тимофей']];
+for(const [p,n] of prefix)if(id.startsWith(p))return n;
+if(/^Арина\s*[·:–—]/i.test(title)||/^(w[1-9](?:l[1-9])?[-:]|rec-w[1-9]|arina[-_])/i.test(id))return 'Арина';
+return 'Другие работы'};
+const val=x=>typeof x==='object'&&x!==null?JSON.stringify(x):String(x??'—');
+const stamp=x=>{const d=new Date(x);return x&&!isNaN(d)?d.toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'}):'Дата не указана'};
+let rows=[],active=null,key='';
+function unpack(x){if(typeof x==='string')try{return JSON.parse(x)}catch{return null}return x}
+function entries(row){const a=unpack(row.answers)||{},det=[unpack(row.details),unpack(a.details)].find(x=>Array.isArray(x)&&x.length);
+if(det)return det.map((x,i)=>({q:x.question??('Задание '+(i+1)),a:x.chosen??x.answer,k:x.correct,g:x.is_correct,audio:x.audio,note:x.explanation}));
+return Object.entries(a.responses||a).filter(([k])=>!['_parts','manual','objective_score','objective_max','details','topic','passage'].includes(k)).map(([q,a])=>({q,a}))}
+function renderWork(r){active=r;const flat=entries(r),host=$('work');host.replaceChildren();
+const title=r.test_title||r.test_id||'Работа';mk('h2',title,host);mk('p',type(r)+' · '+stamp(r.created_at),host,'tag');
+const known=flat.filter(x=>typeof x.g==='boolean');mk('p',known.length?'Проверено '+known.filter(x=>x.g).length+' из '+known.length+' ответов с ключом':'Нет автоматической оценки. Проверьте ответы вручную.',host);
+const bar=mk('div',null,host,'bar'),copy=mk('button','Копировать отчёт',bar),txt=mk('button','Скачать TXT',bar),reportStatus=mk('small','',bar);reportStatus.setAttribute('role','status');
+const report=[title,type(r)+' · '+stamp(r.created_at),...flat.map(x=>val(x.q)+'\nОтвет: '+val(x.a)+(x.k!=null?'\nКлюч: '+val(x.k):'')+(typeof x.g!=='boolean'?'\nРучная проверка':''))].join('\n\n');
+copy.onclick=()=>copyReport(report,copy,reportStatus);txt.onclick=()=>{const u=URL.createObjectURL(new Blob([report],{type:'text/plain;charset=utf-8'}));const a=mk('a');a.href=u;a.download='homework-report.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)};
+for(const x of flat){const el=mk('div',null,host,'line');mk('b',val(x.q),el);mk('div','Ответ: '+val(x.a),el,x.g===false?'bad':x.g===true?'good':'');if(x.k!=null)mk('div','Ключ: '+val(x.k),el);if(typeof x.g!=='boolean')mk('small','Ручная проверка',el,'manual');if(x.note)mk('div',val(x.note),el);
+if(typeof x.audio==='string'&&/^data:audio\/[a-z\d.+-]+(?:;codecs=[a-z\d.+-]+)?;base64,/i.test(x.audio)){const au=mk('audio',null,el);au.src=x.audio;au.controls=true;au.preload='none'}}
+if(!flat.length)mk('p','В этой записи нет отдельных ответов.',host);}
+function filter(){let selected=$('who').value, found=rows.filter(r=>!selected||type(r)===selected),host=$('list');host.replaceChildren();$('count').textContent='Работ: '+found.length;
+found.forEach(r=>{const b=mk('button',null,host,'entry');b.setAttribute('aria-current',String(r===active));mk('b',r.test_title||r.test_id||'Работа',b);mk('span',type(r)+' · '+stamp(r.created_at),b,'tag');b.onclick=()=>{host.querySelector('[aria-current=true]')?.setAttribute('aria-current','false');b.setAttribute('aria-current','true');renderWork(r)}});
+if(!found.includes(active)){$('work').replaceChildren();active=null;mk('p',found.length?'Выберите работу из списка.':'Нет отправленных работ.', $('work'))}}
+function clear(){key='';rows=[];active=null;$('list').replaceChildren();$('work').replaceChildren();$('who').replaceChildren();$('results').hidden=true;$('logout').hidden=true;$('pass').value=''}
+$('logout').onclick=()=>{clear();try{localStorage.removeItem('arina-teacher-code')}catch{}$('reading').open=false;$('reading').querySelector('iframe')?.remove();$('status').textContent='Доступ закрыт.'};
+$('who').onchange=filter;
+$('reading').ontoggle=()=>{if(!$('reading').open||$('reading').querySelector('iframe'))return;const f=mk('iframe',null,$('reading'),'reading');f.title='Отчёт по ЕГЭ чтению';f.src='ege-trainers/reading-12-18-submit.html?v=reading-9-plus-11#teacher'};
+$('login').onsubmit=async e=>{e.preventDefault();const p=$('pass').value.trim()||key;if(!p){$('status').textContent='Введите пароль учителя.';$('pass').focus();return}
+$('load').disabled=true;$('logout').disabled=true;$('status').textContent='Загружаю работы…';
+try{const r=await fetch(url+'/rest/v1/rpc/get_arina_homework',{method:'POST',headers:{apikey:api,Authorization:'Bearer '+api,'Content-Type':'application/json','Content-Profile':'public'},body:JSON.stringify({p_teacher_code:p}),signal:AbortSignal.timeout(15000)});
+if([400,401,403].includes(r.status)){clear();$('status').textContent='Не удалось войти. Проверьте пароль учителя.';return}
+if(!r.ok)throw Error();const d=await r.json();if(!Array.isArray(d))throw Error();const prior=$('who').value;key=p;$('pass').value='';active=null;rows=d.filter(x=>x&&x.test_id).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+$('who').replaceChildren();mk('option','Все ученики',$('who')).value='';for(const n of [...new Set(rows.map(type))].sort((a,b)=>a.localeCompare(b,'ru')))mk('option',n,$('who')).value=n;
+if([...$('who').options].some(o=>o.value===prior))$('who').value=prior;$('results').hidden=false;$('logout').hidden=false;$('status').textContent='Получено с сервера: '+rows.length;filter();
+}catch{$('status').textContent='Не удалось обновить список. Проверьте подключение и повторите.'}finally{$('load').disabled=false;$('logout').disabled=false}};
+try{const saved=localStorage.getItem('arina-teacher-code');if(saved){key=saved;$('login').requestSubmit()}}catch{}
+</script></body></html>
