@@ -1,0 +1,283 @@
+diff --git a/program/index.html b/program/index.html
+index 4fc89b8..f3fc5c9 100644
+--- a/program/index.html
++++ b/program/index.html
+@@ -4,7 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Program · Arina EGE - Teacher</title>
+-<link rel="stylesheet" href="engine.css?v=20261118a">
++<link rel="stylesheet" href="engine.css?v=20261210compact">
+ <style>
+  body{font-size:17px}
+  .wrap{display:grid;grid-template-columns:300px 1fr;gap:14px;padding:12px 16px 16px;max-width:1380px;margin:0 auto}
+@@ -33,10 +33,10 @@
+  .info div{background:#f5f7fb;border-radius:9px;padding:7px 10px;font-size:14.5px}
+  .info i{display:block;font:700 11px/1.2 "Segoe UI",Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);font-style:normal;margin-bottom:2px}
+  .ls{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+- .lc{position:relative;border:1px solid var(--line);border-left:6px solid #c9d3e3;border-radius:11px;padding:9px 12px;background:#fff;text-align:left;display:flex;flex-direction:column;gap:3px;min-height:112px}
++ .lc{position:relative;border:1px solid var(--line);border-left:6px solid #c9d3e3;border-radius:11px;padding:8px 10px;background:#fff;text-align:left;display:flex;flex-direction:column;gap:2px;min-height:0}
+  .lc .d{font:700 13px/1.2 "Segoe UI",Arial,sans-serif;color:var(--blue);letter-spacing:.03em}
+- .lc b{font-size:18px}
+- .lc p{font-size:14.5px;color:var(--muted);line-height:1.35}
++ .lc b{font-size:17px}
++ .lc p{font-size:13.5px;color:var(--muted);line-height:1.3;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .lc.ready{border-left-color:var(--blue);cursor:pointer}
+  .lc.ready:hover{box-shadow:0 6px 16px rgba(20,35,55,.08)}
+  .lc .st{position:absolute;right:10px;top:9px;font:700 11px/1 "Segoe UI",Arial,sans-serif;border-radius:5px;padding:4px 7px;background:#eef1f6;color:var(--muted)}
+@@ -57,6 +57,11 @@
+  .tcBody{padding:0 14px 12px}
+  .tcBody p{margin:5px 0 9px;font-size:15px;line-height:1.45}
+  .tcPages{display:flex;gap:5px;flex-wrap:wrap;margin:5px 0 0}
++ .tcPages button{padding:6px 9px;font-size:14px;border:1px solid #b7d9cf;background:#fff;color:#0b5b4d;border-radius:8px;font-weight:650;cursor:pointer}
++ .tcPages button:hover{background:#d9ece6}
++ .tcChapters{align-items:center;margin:2px 0 8px}
++ .tcPages button.tcOpen{background:#e8f3ef;border-color:#0b5b4d}
++ .tcLabel{font:700 12px/1.2 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#075e58}
+  .tcUnit,.tcLesson{border-top:1px solid #d5e5e1;padding:8px 0}
+  .tcUnit>summary,.tcLesson>summary{cursor:pointer;font-weight:720;font-size:16px}
+  .tcLesson[open]>summary{color:#075e58}
+@@ -81,8 +86,10 @@
+  .plan-group h2{margin:0 0 7px;font-size:19px}
+  .plan-group h2 button{font:inherit;background:none;border:0;padding:0;color:var(--blue);cursor:pointer;text-align:left}
+  .plan-group h2 small{font-size:12px;color:var(--muted);margin-left:7px}
+- .ls{gap:7px;grid-template-columns:repeat(3,minmax(0,1fr))}
+- .lc{padding:8px 9px;min-height:0}
++ .ls{gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}
++ .lc .d{font-size:11.5px;letter-spacing:.02em}
++ .lc.ready:hover .lc-label{color:#17634D}
++ .lc{padding:7px 8px;min-height:0}
+  .lc .d{font-size:12px}
+  .lc .lc-head{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
+  .lc .lc-label{font-size:17px}
+@@ -94,7 +101,7 @@
+  .lesson-today{font:700 11px/1.1 system-ui,sans-serif;color:var(--red)}
+  .planinfo>summary{cursor:pointer;color:var(--blue);font:700 13px/1.2 system-ui,sans-serif}
+  button:focus-visible,input:focus-visible,.lessonLink:focus-visible{outline:2px solid #17634d;outline-offset:3px}
+- @media(min-width:1450px){.ls{grid-template-columns:repeat(4,minmax(0,1fr))}}
++ @media(min-width:1180px){.ls{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  @media(max-width:940px){.ls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:650px){.wrap{grid-template-columns:minmax(0,1fr);padding:8px}.pTop{width:calc(100% - 16px)}.tl{position:static;flex-direction:row;overflow-x:auto;max-height:none}.tl button{flex:0 0 auto;min-width:100px;max-width:145px}.tl small{display:none}.ls,.info{grid-template-columns:minmax(0,1fr)}.next{flex-wrap:wrap}}
+ </style>
+@@ -107,7 +114,7 @@
+ <div class="wrap"><nav class="tl" id="tl" aria-label="Разделы учебной программы"></nav><section class="rt"><div class="next" id="next"></div><div class="bk" id="bk"></div></section></div>
+ <link rel="stylesheet" href="topic-core/viewer.css?v=1">
+ <script src="topic-core/vocab.js?v=1"></script>
+-<script src="topic-core/viewer.js?v=20261209workspace"></script>
++<script src="topic-core/viewer.js?v=20261210compact"></script>
+ <script src="data/program.js?v=20261210education"></script>
+ <script>
+ (function(){
+@@ -166,30 +173,42 @@ const coreLesson=new URLSearchParams(location.search).get('lesson');
+ function corePage(id, part, label){
+  return `<button type="button" data-core-id="${id}" data-core-part="${part}">${esc(label)}</button>`;
+ }
++function coreUnitButton(id, label){
++ return `<button type="button" class="tcOpen" data-core-id="${id}" data-core-part="0">${esc(label)}</button>`;
++}
+ function coreHTML(block){
+  const entry=topicCore.blocks[block.id];
+  if(!entry)return '';
+  const [ids, assignments]=entry;
+  const chapter=id=>topicCore.chapters[id.charCodeAt(0)-65];
+- const units=ids.split(' ').map(id=>{
++ const unitIds=ids.split(' ').filter(Boolean);
++ // Каждый материал — одна кнопка. Главы, которые нужны нескольким блокам,
++ // открываем здесь же, без второго списка «все материалы глав».
++ const chaptersButtons=unitIds.map(id=>{
+   const unit=chapter(id);
+-  const parts=coreParts.map((label,i)=>{return unit[1][i]?corePage(id,i,label):''}).join('');
+-  const extra=corePage(id,8,'Тренировка лексики');
+-  return `<details class="tcUnit"><summary>${esc(unit[0])}</summary><div class="tcPages">${parts}${extra}</div></details>`;
++  const total=unit[1].filter(Boolean).length;
++  return coreUnitButton(id, unit[0]+' · '+total+' материалов');
+  }).join('');
+  const lessons=block.lessons.map((lesson,i)=>{
+-  const [refs,note]=assignments[i];
+-  const pages=refs.match(/[A-Q][1-8]+/g).flatMap(ref=>{
++  const [refs,note]=assignments[i]||['',''];
++  const seen=new Set();
++  const pages=(refs.match(/[A-Q][1-8]+/g)||[]).flatMap(ref=>{
+    const unit=chapter(ref[0]);
+-   return [...ref.slice(1)].map(n=>{const index=Number(n)-1;return corePage(ref[0],index,unit[0]+' · '+coreParts[index])});
++   return [...ref.slice(1)].map(n=>{
++    const index=Number(n)-1;
++    const key=ref[0]+':'+index;
++    if(seen.has(key)||!unit[1][index])return '';
++    seen.add(key);
++    return corePage(ref[0],index,unit[0]+' · '+coreParts[index]);
++   }).filter(Boolean);
+   }).join('');
+   const focus=coreLesson&&coreLesson===lesson.id;
+   return `<details class="tcLesson"${focus?' open data-focus':''}><summary>${esc(ru(lesson.date))} · ${esc(lesson.label)}</summary><p>${esc(note)}</p><div class="tcPages">${pages}</div></details>`;
+  }).join('');
+  return `<details class="tc" id="topic-core"><summary>TOPIC CORE · учебные материалы по урокам</summary>
+- <div class="tcBody"><p>TOPIC CORE · @kate.ege. Выбери урок или главу. Каждый раздел открывается на отдельном рабочем экране с навигацией, карточками и заданиями. Ключи доступны отдельно. Черновики сохраняются в этом браузере.</p>
++ <div class="tcBody"><p>TOPIC CORE · @kate.ege. Выбери урок. Материалы урока открываются на одном экране: все карточки части сразу, без перелистывания. Ключи доступны отдельно. Черновики сохраняются в этом браузере.</p>
++ <div class="tcPages tcChapters"><span class="tcLabel">Вся глава целиком:</span>${chaptersButtons}</div>
+  <h3>По урокам</h3>${lessons}
+- <h3>Все материалы глав блока</h3>${units}
+  <p>Гнёзда слов из книги используй для разбора. Экзаменационные 19–29 и аудирование выполняй по источникам основного плана. Тексты «Чтение и идеи» подходят для разбора и пересказа. Формат 10, 11 и 12–18 отрабатывается в заданиях курса.</p></div></details>`;
+ }
+ function bindCore(){
+diff --git a/program/topic-core/viewer.js b/program/topic-core/viewer.js
+index b4037d6..020dec9 100644
+--- a/program/topic-core/viewer.js
++++ b/program/topic-core/viewer.js
+@@ -26,6 +26,8 @@
+     return chapters.get(id);
+   }
+ 
++  const draftKey = source => 'arina-topic-core:v2:' + flat(source).slice(0, 90);
++
+   function bindAnswer(control, key) {
+     try { control.value = localStorage.getItem(key) || ''; } catch {}
+     control.addEventListener('input', () => {
+@@ -89,10 +91,29 @@
+     return box;
+   }
+ 
+-  function addMaterial(container, items, chapter, part, keyMode = false) {
++  /* Все материалы части на одном экране: сетка, без перелистывания. */
++  const COMMON_MEMO = [
++    '□ Назови три конкретных факта или примера из текста.',
++    '□ Объясни своими словами два ключевых выражения из AT A GLANCE.',
++    '□ Сравни два подхода, категории или персонажа из текста.',
++    '□ Составь три своих предложения с выделенными выражениями.',
++    'Устное 4: 12–15 фраз, не дольше 3 минут. Письмо 38: план из 5 пунктов, 200–250 слов.'
++  ];
++  function memoBox() {
++    const box = element('details', '', 'core-memo');
++    box.append(element('summary', 'Общая памятка к любой теме'));
++    const list = element('div', '', 'core-memo-body');
++    COMMON_MEMO.forEach(line => list.append(element('p', line)));
++    box.append(list);
++    return box;
++  }
++  function materialGrid(items, chapter, part) {
++    const keyMode = part === 7 || part === 9;
++    const grid = element('div', '', 'core-mat-grid');
+     for (const [page, source, images] of items) {
+       const card = element('article', '', 'core-material');
+-      const key = 'arina-topic-core:' + chapter + ':' + page;
++      if (materialIsWide(source)) card.classList.add('core-wide');
++      const key = draftKey(source);
+       if (images.length) {
+         const gallery = element('div', '', 'core-gallery');
+         images.forEach((pic, index) => {
+@@ -105,11 +126,65 @@
+         card.append(gallery);
+       }
+       card.append(formattedText(source, key, !keyMode));
+-      if (!keyMode && (part === 5 || /(?:\bTASK\b|\bEXERCISE\b|\bPRACTICE\b|MISSION|\n\s*1[.)]\s)/i.test(source))) {
+-        card.append(responseBox(key, part === 5));
++      if (!keyMode && source.length > 2600) {
++        card.classList.add('core-long');
++        const more = element('div', '', 'core-more');
++        more.append(button('Развернуть полностью', () => {
++          card.classList.toggle('core-open');
++          more.firstChild.textContent = card.classList.contains('core-open') ? 'Свернуть' : 'Развернуть полностью';
++        }));
++        card.append(more);
+       }
+-      container.append(card);
++      grid.append(card);
+     }
++    return grid;
++  }
++
++  /* --- Компактная выдача: убираем обрывки и дубли страниц внутри части --- */
++  const PAGE_HEADER = /^\s*(?:T\s?O\s?P\s?I\s?C\s*[A-Q]|PA\s*R\s*T\s*0?\d|PART\s*0?\d|TOPIC BREAK)\b/i;
++  const flat = text => text.replace(/\s+/g, ' ').trim();
++  function trimTrailingHeader(text) {
++    const lines = text.split('\n');
++    let guard = 0;
++    while (guard++ < 40) {
++      while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
++      if (lines.length <= 3) break;
++      const last = lines[lines.length - 1].trim();
++      const prev = (lines[lines.length - 2] || '').trim();
++      if (!PAGE_HEADER.test(last)) break;
++      // заголовок раздела, случайно попавший в конец предыдущей страницы
++      lines.pop();
++      if (lines.length && PAGE_HEADER.test((lines[lines.length - 1] || '').trim())) lines.pop();
++      if (!prev) lines.push('');
++    }
++    return lines.join('\n').trim();
++  }
++  function preparePages(items) {
++    const uniq = [];
++    const seen = new Set();
++    for (const item of items || []) {
++      const source = trimTrailingHeader(String(item[1] || ''));
++      if (!source.trim()) continue;
++      const key = flat(source);
++      if (seen.has(key)) continue;      // посимвольный дубль страницы
++      seen.add(key);
++      uniq.push([item[0], source, Array.isArray(item[2]) ? item[2] : []]);
++    }
++    const merged = [];
++    for (const page of uniq) {
++      const prev = merged[merged.length - 1];
++      if (prev && flat(page[1]).length < 200) {   // «Word count: ___» и прочие огрызки
++        prev[1] = prev[1] + '\n\n' + page[1];
++        prev[2] = prev[2].concat(page[2]);
++        continue;
++      }
++      merged.push([page[0], page[1], page[2].slice()]);
++    }
++    return merged;
++  }
++  function materialIsWide(source) {
++    // короткие памятки и списки — в две колонки; тексты и таблицы — на всю ширину
++    return source.length > 900;
+   }
+ 
+   const shuffle = values => {
+@@ -162,7 +237,7 @@
+   }
+ 
+ 
+-  const workspaceStyle = "\nbody.core-workspace-open{margin:0!important;background:#E7EEE8!important;color:#104536}\nbody.core-workspace-open>header:not(.core-workspace),body.core-workspace-open>.wrap{display:none!important}\n.core-workspace{min-height:100dvh;background:#E7EEE8;color:#104536;font:17px/1.48 system-ui,sans-serif}\n.core-workspace *{box-sizing:border-box}\n.core-workspace .core-bar{position:sticky;top:0;z-index:5;min-height:54px;padding:8px clamp(10px,2vw,24px);background:#FDFCF8;gap:12px}\n.core-workspace .core-bar h2{flex:1;font-size:clamp(18px,2.1vw,25px)}\n.core-workspace .core-layout{display:grid;grid-template-columns: minmax(170px,220px) minmax(0,1fr);gap:14px;max-width:1540px;margin:auto;padding:14px 18px;align-items:start}\n.core-workspace .core-tabs{display:grid;gap:6px;position:sticky;top:68px;border:0;padding:8px;background:#FDFCF8;border-radius:12px;align-content:start}\n.core-workspace button{border:1px solid #CDE1D6;border-radius:8px;background:#FDFCF8;color:#17634D;padding:8px 12px;font:650 15px/1.35 system-ui;cursor:pointer}\n.core-workspace button:hover:not(:disabled){background:#CDE1D6}\n.core-workspace button[aria-pressed=true],.core-workspace .core-primary{background:#17634D;color:#fff;border-color:#17634D}\n.core-workspace button:disabled{opacity:.45;cursor:default}\n.core-workspace button:focus-visible,.core-workspace input:focus-visible,.core-workspace textarea:focus-visible{outline:2px solid #C29B49;outline-offset:2px}\n.core-workspace .core-tabs button{text-align:left}\n.core-workspace .core-content{overflow:visible;min-width:0;padding:0}\n.core-workspace .core-section-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px}\n.core-workspace .core-section-head h3{margin:0;font-size:clamp(22px,2.8vw,32px);line-height:1.15}\n.core-workspace .core-muted{font-size:14px;color:#49675b}\n.core-workspace .core-material{background:#FDFCF8;border:1px solid #CDE1D6;border-radius:12px;padding:clamp(12px,2vw,24px);margin:0 0 10px}\n.core-workspace .core-source{font:400 clamp(17px,1.45vw,22px)/1.52 system-ui}\n.core-workspace .core-paragraph{margin:0 0 13px}\n.core-workspace .core-line{min-height:0;margin:3px 0}\n.core-workspace .core-task-line{padding:9px 12px;background:#EDF3EE;border-left:3px solid #C29B49;border-radius:6px;margin:6px 0}\n.core-workspace .core-heading-line{font-weight:750;color:#17634D;margin:16px 0 7px;font-size:1.08em}\n.core-workspace .core-gap{background:#fff;min-width:90px}\n.core-workspace .core-paging{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 14px;flex-wrap:wrap}\n.core-workspace .core-paging span{font-size:14px;color:#49675b}\n.core-workspace .core-card{display:grid;place-items:center;min-height:245px;width:min(760px,100%);margin:12px auto;text-align:center;padding:24px!important;font-size:clamp(24px,3vw,40px)!important;background:#FDFCF8!important;color:#104536!important;border:1px solid #CDE1D6!important}\n.core-workspace .core-card-tools{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}\n.core-workspace .core-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}\n.core-workspace button.core-correct{background:#d9efdf;color:#174e30}\n.core-workspace .core-keys{margin-top:12px}\n.core-workspace .core-keys>summary{cursor:pointer}\n@media(max-width:750px){.core-workspace .core-layout{display:block;padding:8px}.core-workspace .core-tabs{position:static;display:flex;overflow-x:auto;flex-wrap:nowrap;margin-bottom:10px}.core-workspace .core-tabs button{white-space:nowrap;flex:none}.core-workspace .core-choices{grid-template-columns:1fr}.core-workspace .core-card{min-height:190px}.core-workspace .core-bar{gap:6px}.core-workspace .core-bar h2{font-size:17px}}\n";
++  const workspaceStyle = "\nbody.core-workspace-open{margin:0!important;background:#E7EEE8!important;color:#104536}\nbody.core-workspace-open>header:not(.core-workspace),body.core-workspace-open>.wrap{display:none!important}\n.core-workspace{min-height:100dvh;background:#E7EEE8;color:#104536;font:17px/1.48 system-ui,sans-serif}\n.core-workspace *{box-sizing:border-box}\n.core-workspace .core-bar{position:sticky;top:0;z-index:5;min-height:50px;padding:6px clamp(10px,2vw,24px);background:#FDFCF8;gap:12px;border-bottom:1px solid #CDE1D6}\n.core-workspace .core-bar h2{flex:1;font-size:clamp(18px,2.1vw,25px)}\n.core-workspace .core-layout{display:grid;grid-template-columns:minmax(160px,205px) minmax(0,1fr);gap:12px;max-width:1440px;margin:auto;padding:10px 16px 24px;align-items:start}\n.core-workspace .core-tabs{display:grid;gap:5px;position:sticky;top:60px;border:0;padding:6px;background:#FDFCF8;border-radius:12px;align-content:start}\n.core-workspace button{border:1px solid #CDE1D6;border-radius:8px;background:#FDFCF8;color:#17634D;padding:8px 12px;font:650 15px/1.35 system-ui;cursor:pointer}\n.core-workspace button:hover:not(:disabled){background:#CDE1D6}\n.core-workspace button[aria-pressed=true],.core-workspace .core-primary{background:#17634D;color:#fff;border-color:#17634D}\n.core-workspace button:disabled{opacity:.45;cursor:default}\n.core-workspace button:focus-visible,.core-workspace input:focus-visible,.core-workspace textarea:focus-visible{outline:2px solid #C29B49;outline-offset:2px}\n.core-workspace .core-tabs button{text-align:left;padding:7px 9px;font-size:14.5px}\n.core-workspace .core-content{overflow:visible;min-width:0;padding:0}\n.core-workspace .core-section-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px}\n.core-workspace .core-section-head h3{margin:0;font-size:clamp(21px,2.1vw,27px);line-height:1.15}\n.core-workspace .core-muted{font-size:14px;color:#49675b}\n.core-workspace .core-material{background:#FDFCF8;border:1px solid #CDE1D6;border-radius:12px;padding:clamp(12px,1.6vw,18px);margin:0 0 10px}\n.core-workspace .core-source{font:400 clamp(16px,1.15vw,19px)/1.45 system-ui}\n.core-workspace .core-paragraph{margin:0 0 9px}\n.core-workspace .core-line{min-height:0;margin:2px 0}\n.core-workspace .core-task-line{padding:7px 10px;background:#EDF3EE;border-left:3px solid #C29B49;border-radius:6px;margin:5px 0}\n.core-workspace .core-heading-line{font-weight:750;color:#17634D;margin:12px 0 5px;font-size:1.06em}\n.core-workspace .core-gap{background:#fff;min-width:90px}\n.core-workspace .core-paging{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 14px;flex-wrap:wrap}\n.core-workspace .core-paging span{font-size:14px;color:#49675b}\n.core-workspace .core-card{display:grid;place-items:center;min-height:0;width:min(680px,100%);margin:0 auto;text-align:center;padding:22px 18px!important;font-size:clamp(22px,2.6vw,34px)!important;background:#FDFCF8!important;color:#104536!important;border:1px solid #CDE1D6!important}\n.core-workspace .core-card-tools{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}\n.core-workspace .core-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}\n.core-workspace button.core-correct{background:#d9efdf;color:#174e30}\n.core-workspace .core-keys{margin-top:12px}\n.core-workspace .core-keys>summary{cursor:pointer}\n.core-workspace .core-mat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start;max-width:1180px}\n.core-workspace .core-mat-grid .core-material{margin:0;height:auto}\n.core-workspace .core-material.core-wide{grid-column:1/-1}\n.core-workspace .core-material.core-long:not(.core-open) .core-source{max-height:420px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}\n.core-workspace .core-more{margin-top:8px}\n.core-workspace .core-more button{padding:6px 10px;font-size:14px}\n@media(max-width:900px){.core-workspace .core-mat-grid{grid-template-columns:minmax(0,1fr)}}\n.core-workspace .core-draft{max-width:920px;margin-top:10px}\n.core-workspace .core-memo{margin-top:10px;background:#F3F8F6;border:1px solid #CDE1D6;border-radius:10px;padding:8px 12px}\n.core-workspace .core-memo>summary{cursor:pointer;font-weight:700;color:#075e58;font-size:15px}\n.core-workspace .core-memo-body p{margin:6px 0;font-size:15px;line-height:1.4;color:#20463b}\n@media(max-width:750px){.core-workspace .core-layout{display:block;padding:8px}.core-workspace .core-tabs{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:8px}.core-workspace .core-tabs button{white-space:nowrap;flex:none}.core-workspace .core-choices{grid-template-columns:1fr}.core-workspace .core-card{min-height:0}.core-workspace .core-bar{gap:6px}.core-workspace .core-bar h2{font-size:17px}}\n";
+   let activeClose = null;
+   function showCards(container, pairs) {
+     container.replaceChildren();
+@@ -243,18 +318,12 @@
+           if(part===8)showQuiz(activity,pairs);else showCards(activity,pairs);
+           return;
+         }
+-        const items=part===9?data.notes:data.sections[part];
+-        if(!items?.length){content.append(element('p','В этом разделе нет материалов.'));return;}
+-        const page=Math.min(pageState.get(part)||0,items.length-1);
+-        function go(n){pageState.set(part,n);render(part);}
+-        const paging=()=>{const nav=element('div','','core-paging');
+-          const previous=button('← Предыдущая',()=>go(page-1));
+-          const next=button('Следующая →',()=>go(page+1),'core-primary');
+-          previous.disabled=page===0;next.disabled=page===items.length-1;
+-          nav.append(previous,element('span','Материал '+(page+1)+' / '+items.length),next);return nav;};
+-        if(items.length>1)content.append(paging());
+-        addMaterial(content,[items[page]],chapter,part,part===7||part===9);
+-        if(items.length>1)content.append(paging());
++        const items=preparePages(part===9?data.notes:data.sections[part]);
++        if(!items.length){content.append(element('p','В этом разделе нет материалов.'));return;}
++        const count=element('p','Материалов: '+items.length+' · всё на одном экране','core-muted');
++        content.append(count,materialGrid(items,chapter,part));
++        if(part===5){const draft=element('div','','core-material core-draft');draft.append(responseBox('arina-topic-core:v2:writing:'+chapter,true));content.append(draft);}
++        if(part===0||part===1)content.append(memoBox());
+         if(part<7&&data.sections[7]?.length){
+           const keys=element('details','','core-material core-keys');
+           keys.append(element('summary','Ключи и ответы · для преподавателя'));
+@@ -262,7 +331,11 @@
+           content.append(keys);
+         }
+       }
+-      for(const [label,part] of sections){const tab=button(label,()=>render(part));tab.dataset.part=part;tabs.append(tab);}
++      for(const [label,part] of sections){
++        const size=(part===8||part===10)?'':String(preparePages(part===9?data.notes:data.sections[part]).length);
++        const tab=button(size?label+' · '+size:label,()=>render(part));
++        tab.dataset.part=part;tab.title=label;tabs.append(tab);
++      }
+       if(sections.length)render(sections.some(([,part])=>part===requestedPart)?requestedPart:sections[0][1]);
+       else content.replaceChildren(element('p','Нет доступных материалов.'));
+     }catch(error){
