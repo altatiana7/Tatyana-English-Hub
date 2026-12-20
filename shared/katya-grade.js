@@ -14,10 +14,22 @@ function mixed(data,id){
   return {number:n, question:x?.question&& !/^№/.test(x.question)?x.question:'№ '+n+' · '+title,chosen:raw,correct:accepted.join(' / '),is_correct:ok,explanation};
  });
 }
+const DEC20={"r":{"12":["2"],"13":["4"],"14":["1"],"15":["3"],"16":["2"],"17":["4"],"18":["1"]},"g":{"19":["first"],"20":["took"],"21":["would have"],"22":["does not set","doesn't set"],"23":["is called"],"24":["having"]},"w":{"25":["various"],"26":["heavily"],"27":["stressful"],"28":["celebration"],"29":["amazing"]}};
+function dec20(data,id){
+ const k=String(id??'').match(/^(?:katya-ege:)?hw-20261220:(r|g|w)$/)?.[1];
+ if(!k)return null;
+ const supplied=Array.isArray(data.details)?data.details:[];
+ const compact=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/[\s'’]/g,'');
+ return Object.entries(DEC20[k]).map(([n,accepted])=>{
+   const row=supplied.find(x=>String(x.number)===n);
+   const chosen=row?.chosen??'';
+   return {number:Number(n),question:row?.question||'№ '+n,chosen,correct:accepted[0],is_correct:accepted.some(x=>compact(x)===compact(chosen))};
+ });
+}
 function grade(data,id){
  const rows=[];
  if(!data||typeof data!=='object')return rows;
- const checked=mixed(data,id);if(checked)return checked;
+ const checked=dec20(data,id)||mixed(data,id);if(checked)return checked;
  if(Array.isArray(data.details)&&data.details.length)return data.details.map(r=>r.manual_review?{...r,correct:null,is_correct:null}:r);
  for(const [question,chosen] of Object.entries(data.responses||{})){
   let correct=null;
