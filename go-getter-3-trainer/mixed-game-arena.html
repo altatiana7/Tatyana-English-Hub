@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Go Getter 3 · Sonya Game Show</title>
+<style>
+:root{
+  --bg:#F4F1EB; --ink:#22303C; --muted:#6B7480; --card:#FFFFFF; --line:#E2DCD2;
+  --a:#D9604A; --a-soft:#FBE3DC; --b:#24877C; --b-soft:#D7EFEC;
+  --ok:#3E9B5C; --ok-soft:#DDF1E3; --bad:#C8463D; --bad-soft:#F8DEDB;
+  --c1:#E07A5F; --c2:#2A9D8F; --c3:#E3A23B; --c4:#7A6AD8; --c5:#3D7DD6; --c6:#D45D87;
+  --serif: Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--serif);background:var(--bg);color:var(--ink);display:flex;flex-direction:column}
+button{font-family:var(--serif);cursor:pointer;border:none}
+
+/* ---------- top bar ---------- */
+.top{height:52px;flex:0 0 52px;display:flex;align-items:center;gap:14px;padding:0 14px;background:#1F2D3A;color:#fff}
+.tag{font-size:13px;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.14);padding:4px 10px;border-radius:6px}
+.title{font-size:19px;font-weight:bold;white-space:nowrap}
+.title small{font-weight:normal;opacity:.75;font-size:15px;margin-left:6px}
+.spacer{flex:1}
+.homebtn{background:rgba(255,255,255,.14);color:#fff;font-size:15px;padding:7px 14px;border-radius:8px;display:flex;align-items:center;gap:6px}
+.homebtn:hover{background:rgba(255,255,255,.25)}
+.score{display:flex;align-items:center;gap:6px;padding:4px 6px 4px 12px;border-radius:10px;font-size:16px;transition:box-shadow .2s}
+.score.A{background:var(--a)} .score.B{background:var(--b)}
+.score .num{font-size:24px;font-weight:bold;min-width:34px;text-align:center}
+.score .pm{width:26px;height:26px;border-radius:6px;background:rgba(255,255,255,.22);color:#fff;font-size:17px;line-height:26px}
+.score.turn{box-shadow:0 0 0 3px #fff}
+.resetS{background:none;color:#fff;opacity:.6;font-size:13px;text-decoration:underline}
+
+/* ---------- main ---------- */
+main{flex:1;min-height:0;padding:14px 18px 16px;display:flex;flex-direction:column}
+.screen{display:none;flex:1;min-height:0;flex-direction:column}
+.screen.on{display:flex}
+
+/* home */
+.hero{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:12px}
+.hero h1{font-size:30px}
+.hero p{color:var(--muted);font-size:16px;margin-top:2px}
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);gap:12px;max-height:none}
+.tile{border-radius:18px;color:#fff;text-align:left;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:transform .15s, box-shadow .15s;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.tile:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.14)}
+.tile .no{font-size:15px;opacity:.85;letter-spacing:.1em}
+.tile h2{font-size:27px;margin-top:4px}
+.tile p{font-size:15.5px;opacity:.95;line-height:1.35;max-width:85%}
+.tile .meta{font-size:13.5px;background:rgba(255,255,255,.2);padding:4px 10px;border-radius:20px;align-self:flex-start}
+.tile svg{position:absolute;right:-10px;bottom:-10px;width:120px;height:120px;opacity:.22}
+
+/* game frame */
+.ghead{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex:0 0 auto}
+.ghead h2{font-size:26px}
+.chip{font-size:14px;padding:5px 12px;border-radius:20px;background:#fff;border:1px solid var(--line);color:var(--muted)}
+.turnchip{font-size:16px;padding:6px 14px;border-radius:20px;color:#fff;font-weight:bold}
+.turnchip.A{background:var(--a)} .turnchip.B{background:var(--b)}
+.rulesbtn{background:#fff;border:1px solid var(--line);font-size:14px;padding:6px 12px;border-radius:8px;color:var(--muted)}
+.rules{display:none;position:absolute;top:110px;right:24px;width:380px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.15);z-index:20}
+.rules.on{display:block}
+.stage{flex:1;min-height:0;display:flex;gap:16px}
+.panel{background:var(--card);border-radius:18px;border:1px solid var(--line);padding:18px 22px;display:flex;flex-direction:column}
+.btn{padding:10px 20px;border-radius:10px;font-size:17px;background:#1F2D3A;color:#fff}
+.btn.light{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.okb{background:var(--ok)} .btn.badb{background:var(--bad)}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;align-items:center}
+
+/* timer */
+.timer{position:relative;width:86px;height:86px;flex:0 0 86px}
+.timer svg{width:86px;height:86px;transform:rotate(-90deg)}
+.timer .t{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold}
+.timer circle{fill:none;stroke-width:8}
+.timer .bgc{stroke:#ECE6DC} .timer .fg{stroke:#1F2D3A;transition:stroke-dashoffset .25s linear}
+.timer.low .fg{stroke:var(--bad)} .timer.low .t{color:var(--bad)}
+
+/* answers */
+.q{font-size:34px;line-height:1.3;text-align:center;margin:6px 0 22px}
+.q b{color:#1F2D3A;background:#F3EBDD;padding:0 8px;border-radius:6px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.answers.three{grid-template-columns:1fr 1fr 1fr}
+.ans{background:#EEF2F6;border:2px solid #D5DEE7;border-radius:14px;padding:18px 14px;font-size:25px;color:var(--ink);min-height:88px;transition:background .15s}
+.ans:hover:not(:disabled){background:#E1E8F0}
+.ans.ok{background:var(--ok-soft);border-color:var(--ok)}
+.ans.bad{background:var(--bad-soft);border-color:var(--bad)}
+.ans:disabled{cursor:default}
+.feedback{text-align:center;font-size:20px;min-height:30px;margin-top:12px}
+
+/* Know or Go – trapdoor */
+.kog{flex:1;position:relative;overflow:hidden}
+.kog .qcard{transition:transform .7s cubic-bezier(.6,-0.2,.7,1), opacity .7s}
+.kog.drop .qcard{transform:translateY(120%) rotate(6deg);opacity:0}
+.floor{display:flex;height:16px;margin-top:auto}
+.floor span{flex:1;background:repeating-linear-gradient(45deg,#2B3A47 0 10px,#E3A23B 10px 20px);transition:transform .45s;transform-origin:left center}
+.floor span:last-child{transform-origin:right center}
+.kog.drop .floor span:first-child{transform:rotate(80deg)}
+.kog.drop .floor span:last-child{transform:rotate(-80deg)}
+.side{width:230px;flex:0 0 230px;align-items:center;justify-content:flex-start;gap:14px}
+.side .big{font-size:52px;font-weight:bold}
+.side .lbl{color:var(--muted);font-size:15px;text-align:center}
+
+/* Hot Hands */
+.hhgrid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:6px;min-height:0}
+.hh{border-radius:12px;background:#F7F3EC;border:2px solid var(--line);font-size:clamp(12px,1.1vw,17px);line-height:1.15;padding:5px;color:var(--ink);transition:all .12s}
+.hh.sel{background:#1F2D3A;color:#fff;border-color:#1F2D3A}
+.hh.r-ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ink)}
+.hh.r-bad{background:var(--bad-soft);border-color:var(--bad);color:var(--ink);text-decoration:line-through}
+.hh.r-miss{background:#fff;border:2px dashed var(--ok);color:var(--ok)}
+.cat{font-size:26px;text-align:center;margin-bottom:12px}
+.cat span{color:var(--muted);font-size:16px;display:block}
+
+/* Danger Word */
+.dw{flex:1;align-items:center;justify-content:center;text-align:center;gap:16px}
+.dw .word{font-size:62px;font-weight:bold;letter-spacing:.01em}
+.dw .dlabel{font-size:15px;letter-spacing:.15em;text-transform:uppercase;color:var(--bad)}
+.dw .dangers{display:flex;gap:12px;justify-content:center}
+.dw .dangers span{background:var(--bad-soft);color:var(--bad);border:2px solid var(--bad);border-radius:30px;padding:8px 22px;font-size:26px}
+.dw.boom{animation:shake .45s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-12px)}40%{transform:translateX(12px)}60%{transform:translateX(-8px)}80%{transform:translateX(8px)}}
+
+/* Mountain */
+.mtn{flex:1;position:relative;min-height:0}
+.mtn svg{width:100%;height:100%}
+.qside{width:52%;flex:0 0 52%}
+.qside{justify-content:center}
+.qside .q{font-size:30px}
+.qside .ans{font-size:22px;min-height:64px}
+
+/* Tic Tac */
+.ttt{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:10px;aspect-ratio:1/1;height:100%;max-height:100%}
+.cell{border-radius:14px;background:#F7F3EC;border:2px solid var(--line);font-size:21px;color:var(--ink);padding:8px;line-height:1.25;position:relative}
+.cell:hover:not(:disabled){background:#EFE8DC}
+.cell.A{background:var(--a);border-color:var(--a);color:#fff}
+.cell.B{background:var(--b);border-color:var(--b);color:#fff}
+.cell .mark{font-size:62px;font-weight:bold;display:block;line-height:1}
+.cell.win{box-shadow:0 0 0 4px #1F2D3A inset}
+.cell.active{outline:4px solid var(--c3)}
+
+/* Speed */
+.speedtop{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.counter{font-size:20px;color:var(--muted)}
+.counter b{font-size:34px;color:var(--ink)}
+
+/* banner */
+.banner{position:fixed;inset:0;background:rgba(31,45,58,.55);display:none;align-items:center;justify-content:center;z-index:50}
+.banner.on{display:flex}
+.banner .box{background:#fff;border-radius:20px;padding:30px 46px;text-align:center;min-width:420px}
+.banner h3{font-size:36px;margin-bottom:8px}
+.banner p{font-size:20px;color:var(--muted);margin-bottom:18px}
+.confetti{position:fixed;top:-20px;width:10px;height:16px;z-index:60;animation:fall 1.6s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+
+.themes{display:flex;gap:7px;align-items:center;margin-bottom:9px;font-size:15px;flex-wrap:wrap}
+.themes select{max-width:210px;min-width:160px;flex:1;font:inherit;padding:8px 7px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:8px}
+.themes .btn{font-size:14px;padding:8px 10px}
+.themes label{font-weight:bold}
+.themes+.ttt{height:calc(100% - 54px);aspect-ratio:1;max-height:calc(100% - 54px)}
+.questionbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.questionbar .timer{width:65px;height:65px;flex-basis:65px}
+.questionbar .timer svg{width:65px;height:65px}
+.questionbar .timer .t{font-size:22px}
+.hint{text-align:center;color:var(--muted);font-size:16px}
+@media(max-width:900px){.top{gap:7px;padding:0 8px}.title{font-size:15px}.title small{display:none}main{padding:8px}.tile{padding:12px}.tile h2{font-size:20px}.panel{padding:10px}.side{width:170px;flex-basis:170px}.q{font-size:25px}.ans{font-size:18px;padding:10px;min-height:60px}.cell{font-size:15px}.ghead h2{font-size:20px}}
+@media(max-height:650px){.top{height:44px;flex-basis:44px}.ghead{margin-bottom:4px}.panel{padding:10px}.q{font-size:26px;margin:3px 0 10px}.ans{min-height:58px;padding:10px}.grid{gap:8px}.tile{padding:12px}}
+
+/* Verb Pattern Lab — compact board-sized screens */
+.vp-panel{flex:1;min-width:0;gap:10px;justify-content:space-between}
+.vp-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.vp-top strong{font-size:21px}.vp-top .timer{transform:scale(.74);transform-origin:right center;margin:-11px}
+.vp-rule{font-size:16px;color:var(--muted)}
+.vp-columns{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;min-height:0}
+.vp-col{border:2px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;min-height:0}
+.vp-col h3{text-align:center;font-size:23px;margin-bottom:8px}
+.vp-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start;overflow:auto}
+.vp-word{background:#f5f1eb;border:2px solid #dad4cb;border-radius:9px;padding:8px 5px;font-size:19px;min-height:46px}
+.vp-word.chosen{outline:3px solid #e3a23b}.vp-word.correct{background:var(--ok-soft);border-color:var(--ok)}.vp-word.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.vp-choices{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:850px;width:100%;margin:auto}
+.vp-choices .ans{font-size:24px;min-height:75px}
+.vp-result{min-height:29px;text-align:center;font-size:20px}
+.vp-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.vp-tabs{display:flex;gap:7px}.vp-tabs button{padding:9px 13px;border-radius:9px;background:#ede8e0;color:var(--ink);font-size:15px}.vp-tabs button.active{background:#1f2d3a;color:white}
+.vp-note{font-size:16px;color:var(--muted);line-height:1.3}
+@media(max-height:690px){.vp-col{padding:7px}.vp-word{font-size:16px;min-height:37px;padding:5px}.vp-col h3{font-size:19px}.vp-panel{padding:10px}}
+@media(max-width:760px){.vp-choices .ans{font-size:18px}.vp-list{grid-template-columns:1fr}.vp-word{font-size:15px}.vp-tabs button{font-size:12px;padding:6px}.vp-top strong{font-size:17px}}
+/* Board mode: text takes priority over decorative and score elements. */
+:root{--board-font:"Segoe UI",Arial,sans-serif}
+body,button{font-family:var(--board-font)}
+main{padding:10px 16px 12px}
+.stage,.panel,.qcard,.tile,.hhgrid,.vp-panel,.vp-list,.ttt{min-width:0}
+.stage{gap:12px}
+.ghead{gap:9px;margin-bottom:8px;flex-wrap:wrap}
+.ghead h2{font-size:clamp(23px,2.1vw,34px);line-height:1.15}
+#game .ghead h2{color:#22303c!important}
+.panel{padding:clamp(10px,1.3vw,20px)}
+.side{width:clamp(158px,14vw,200px);flex-basis:clamp(158px,14vw,200px);gap:10px}
+.side .big{font-size:clamp(32px,3vw,47px)}
+.side .lbl,.hint,.vp-rule{font-size:clamp(16px,1.45vw,22px);line-height:1.3}
+.timer,.timer svg{width:62px;height:62px;flex-basis:62px}
+.timer .t{font-size:24px}
+.q,.qside .q{font-size:clamp(29px,3vw,49px);line-height:1.16;margin:6px 0 16px;text-wrap:pretty;overflow-wrap:break-word}
+.q b{box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.answers,.answers.three,.vp-choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.answers.three,.vp-choices:has(.ans:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
+.ans,.qside .ans,.vp-choices .ans{font-size:clamp(23px,2.45vw,37px);font-weight:650;line-height:1.18;min-height:62px;padding:10px 14px;overflow-wrap:break-word}
+.qside .answers{grid-template-columns:1fr}
+.feedback,.vp-result{font-size:clamp(18px,1.55vw,24px);line-height:1.25;color:#263742}
+.kog{justify-content:center}
+.kog .qcard{margin-top:0!important}
+.kog.drop .qcard{transform:none;opacity:1}
+.kog .floor{margin-top:18px}
+.cat{font-size:clamp(20px,2.1vw,31px);line-height:1.15;margin-bottom:9px;font-weight:650}
+.hhgrid{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:8px}
+.hh{font-size:clamp(18px,min(1.7vw,3vh),28px);font-weight:650;line-height:1.18;padding:7px 8px;overflow-wrap:break-word}
+.hh:disabled{opacity:1}
+.dw .word{font-size:clamp(36px,6vw,88px);line-height:1.08;overflow-wrap:break-word}
+.dw .dangers{flex-wrap:wrap}
+.dw .dangers span{font-size:clamp(24px,3vw,42px);line-height:1.15;padding:6px 18px}
+.mtn{flex:1;min-width:0}
+.qside{width:59%;flex-basis:59%}
+.tt-board-pane{flex:0 0 36%;min-width:0}
+.themes{font-size:16px;margin-bottom:10px}
+.themes select{min-width:0;max-width:none}
+.themes+.ttt{width:100%;height:auto;max-height:min(65vh,490px);aspect-ratio:1.22}
+.cell{font-size:clamp(17px,1.75vw,29px);font-weight:650;line-height:1.16;min-width:0}
+.vp-panel{justify-content:initial;gap:7px}
+.vp-top strong{font-size:clamp(21px,2.1vw,31px)}
+.vp-top .timer{margin:0;transform:none}
+.vp-tabs{flex-wrap:wrap}
+.vp-tabs button{font-size:clamp(14px,1.3vw,19px);padding:6px 10px}
+.vp-columns{min-height:165px;flex:1 1 235px}
+.vp-col{padding:6px 8px}
+.vp-col h3{font-size:clamp(18px,1.7vw,25px);margin:0 0 5px}
+.vp-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.vp-bank{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));flex:0 0 auto;overflow:visible}
+.vp-word{font-size:clamp(17px,1.65vw,27px);line-height:1.12;font-weight:650;padding:5px 4px;min-height:36px;overflow-wrap:break-word}
+.vp-target{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.vp-bottom{margin-top:auto}
+.vp-choices{margin:2px auto}
+.vp-note{margin-bottom:8px}
+.hero h1{font-size:clamp(27px,3vw,42px);line-height:1.12}
+.tile h2{font-size:clamp(20px,2vw,30px);line-height:1.15}
+.tile p{font-size:clamp(16px,1.5vw,24px);line-height:1.23;max-width:100%}
+.tile{min-height:140px;padding:12px 15px}
+.tile .meta,.tile .no{font-size:clamp(13px,1.1vw,17px)}
+.tile .meta{margin-top:7px}
+.btn{font-size:clamp(15px,1.36vw,21px);line-height:1.15;padding:9px 13px}
+.rules{font-size:19px;max-width:calc(100vw - 28px);top:100px}
+:focus-visible{outline:3px solid #326bbb;outline-offset:3px}
+@media(min-width:1051px) and (max-height:720px){
+ .side{gap:7px}.side .big{font-size:32px}.q,.qside .q{font-size:clamp(30px,2.6vw,43px);margin:5px 0 11px}.ans,.qside .ans,.vp-choices .ans{min-height:51px;font-size:clamp(22px,2vw,34px);padding:7px 10px}
+ .vp-columns{min-height:130px}.vp-word{min-height:33px;padding:3px 4px}.vp-panel{gap:5px}.vp-col h3{margin-bottom:3px}.vp-top .timer,.vp-top .timer svg{height:48px;width:48px}.vp-top .timer .t{font-size:20px}
+}
+@media(max-width:1050px){
+ html,body{height:auto;min-height:100%;overflow:auto}
+ .top{height:auto;flex-basis:auto;min-height:49px;flex-wrap:wrap;padding:6px 9px;gap:6px}
+ .top .spacer{display:none}.top .tag{display:none}
+ .screen{min-height:0}.stage{align-items:flex-start}.panel{height:auto!important}
+ .grid{flex:0 0 auto;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(140px,auto)}
+ .hhgrid{grid-template-rows:none;grid-auto-rows:minmax(83px,auto)}
+ .vp-columns{min-height:170px}.mtn svg{min-height:190px}
+}
+@media(max-width:640px){
+ main{padding:7px}.ghead{gap:6px}.ghead .spacer{display:none}.ghead .chip{flex-basis:100%}.stage{flex-direction:column;align-items:stretch}
+ .side,.qside,.tt-board-pane{width:100%;flex-basis:auto}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.side>*{min-width:0}
+ .grid,.hhgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .tile{padding:10px;overflow-wrap:anywhere}
+ .q,.qside .q{font-size:29px}.ans,.qside .ans,.vp-choices .ans{font-size:21px;padding:7px;min-height:52px}
+ .answers.three,.vp-choices:has(.ans:nth-child(3)){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .banner .box{min-width:0;width:calc(100% - 24px);padding:15px}.banner h3{font-size:27px}
+ .vp-list,.vp-bank{grid-template-columns:repeat(2,minmax(0,1fr))}.vp-columns{flex-basis:auto}.vp-bottom{gap:7px}.vp-tabs button{white-space:normal}
+ .mtn svg{height:180px;min-height:0}.themes+.ttt{max-height:300px}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <span class="tag">Go Getter 3</span>
+  <span class="title">Game Show <small>Go Getter 3 · Jobs & Grammar</small></span>
+  <span class="spacer"></span>
+  <div class="score A" id="sA"><span>Team A</span><span class="num" id="nA">0</span><button class="pm" data-t="0" data-d="-1">−</button><button class="pm" data-t="0" data-d="1">+</button></div>
+  <div class="score B" id="sB"><span>Team B</span><span class="num" id="nB">0</span><button class="pm" data-t="1" data-d="-1">−</button><button class="pm" data-t="1" data-d="1">+</button></div>
+  <button class="resetS" id="resetScores">reset</button>
+  <button class="homebtn" id="homeBtn" style="display:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Home</button>
+</div>
+
+<main>
+  <!-- HOME -->
+  <section class="screen on" id="home">
+    <div class="hero">
+      <div><h1>Sonya’s Game Show: Home, Travel & More</h1><p>Seven interactive challenges · offline · Team A vs Team B</p></div>
+    </div>
+    <div class="grid" id="tiles"></div>
+  </section>
+  <!-- GAME -->
+  <section class="screen" id="game">
+    <div class="ghead">
+      <h2 id="gTitle"></h2>
+      <span class="chip" id="gFocus"></span>
+      <span class="spacer" style="flex:1"></span>
+      <span class="turnchip A" id="turnChip">Team A</span>
+      <button class="rulesbtn" id="rulesBtn">Rules</button>
+    </div>
+    <div class="rules" id="rules"></div>
+    <div class="stage" id="stage"></div>
+  </section>
+</main>
+
+<div class="banner" id="banner"><div class="box"><h3 id="bTitle"></h3><p id="bText"></p><div class="row" style="justify-content:center"><button class="btn" id="bBtn">OK</button></div></div></div>
+
+<script>
+/* ================= DATA ================= */
+const KOG = [["make your bed", "put your blanket and pillows in order", "wash your sheets"], ["load the dishwasher", "put dirty dishes inside the machine", "take clean plates out"], ["take out the rubbish", "carry the waste to the bin", "fold your clothes"], ["vacuum the floor", "clean the floor with a machine", "water your plants"], ["do the washing-up", "wash the dirty dishes", "wash your T-shirt"], ["put away your clothes", "put your clothes back in the wardrobe", "put dirty socks in a machine"], ["a tram", "a city vehicle that runs on rails", "a boat that carries cars"], ["a ferry", "a boat that carries people or cars", "a train that runs underground"], ["the underground", "a train system below street level", "a plane that takes off from water"], ["on foot", "walking", "travelling by bike"], ["patient", "able to wait without getting upset", "always telling people what to do"], ["tidy", "keeping things in their proper places", "leaving things all over the room"], ["helpful", "happy to give someone a hand", "too afraid to speak"], ["a jar", "a container, often made of glass, for jam", "a box for dirty washing"], ["a loaf", "a whole piece of bread before you cut it", "a glass container for honey"], ["a carton", "a light box for milk or juice", "a round piece of bread"], ["a doctor", "helps sick people", "drives a bus"], ["a firefighter", "puts out fires", "cooks in a restaurant"], ["a mechanic", "repairs cars", "teaches maths"], ["a journalist", "writes news stories", "cuts hair"], ["a waiter", "serves food", "flies planes"], ["a dentist", "looks after teeth", "builds houses"]];
+const HH = [{"cat": "Present Simple · choose 8 correct sentences", "ok": ["She works at a hospital.", "He doesn’t play tennis.", "Do you like music?", "My mum goes to work at eight.", "We usually walk to school.", "They are never late.", "She often helps her dad.", "Does he work in a shop?"], "no": ["She work at a hospital.", "He don’t play tennis.", "Does you like music?", "My mum go to work at eight.", "We walk usually to school.", "They never are late.", "She helps often her dad.", "Do he work in a shop?"]}, {"cat": "Past Simple · choose 8 correct sentences", "ok": ["I watched TV yesterday.", "She went to the park last Sunday.", "Did you see the film?", "He didn’t visit his grandma.", "I was at home yesterday.", "They were happy.", "We played football on Friday.", "He had a sandwich yesterday."], "no": ["I watch TV yesterday.", "She goed to the park last Sunday.", "Did you saw the film?", "He didn’t visited his grandma.", "I were at home yesterday.", "They was happy.", "We play football on Friday.", "He haved a sandwich yesterday."]}, {"cat": "Jobs · choose 8 correct job phrases", "ok": ["a doctor works in a hospital", "a chef cooks food", "a pilot flies planes", "a mechanic repairs cars", "a vet helps animals", "a teacher teaches children", "a waiter serves meals", "a firefighter puts out fires"], "no": ["a doctor flies planes", "a chef repairs cars", "a pilot grows vegetables", "a mechanic cuts hair", "a vet teaches maths", "a teacher drives an ambulance", "a waiter builds houses", "a firefighter sells shoes"]}, {"cat": "Time words · choose 8 Past Simple clues", "ok": ["yesterday", "last night", "two days ago", "last summer", "in 2022", "last Monday", "a week ago", "yesterday morning"], "no": ["every day", "usually", "sometimes", "often", "never", "on Mondays", "at weekends", "always"]}, {"cat": "Chores, transport and people · choose 8 correct sentences", "ok": ["He is hanging out the washing.", "She takes the bus on Tuesdays.", "They are waiting for the tram now.", "Tom is good at painting.", "I’m interested in science.", "We need a carton of juice.", "There aren’t any apples left.", "He usually walks to school."], "no": ["She is wash the dishes.", "I goes to school on foot.", "He is good in skating.", "Are there some milk?", "They by bus every day.", "We need a loaf of water.", "She don’t tidy her room.", "He interested at art."]}];
+const DW = [["doctor", ["hospital", "sick"]], ["teacher", ["school", "students"]], ["pilot", ["plane", "fly"]], ["chef", ["food", "cook"]], ["firefighter", ["fire", "water"]], ["vet", ["animals", "pets"]], ["dishwasher", ["plates", "machine"]], ["wardrobe", ["clothes", "bedroom"]], ["washing-up", ["plates", "sink"]], ["rubbish", ["bin", "throw"]], ["underground", ["train", "below"]], ["tram", ["city", "rails"]], ["ferry", ["boat", "water"]], ["bus stop", ["wait", "bus"]], ["patient", ["wait", "calm"]], ["bossy", ["tell", "orders"]], ["helpful", ["help", "kind"]], ["carton", ["milk", "box"]], ["loaf", ["bread", "slice"]], ["jar", ["jam", "glass"]]];
+const MT = [["My sister ___ to school every day.", "walks", "walk", "walked"], ["___ your dad work in an office?", "Does", "Do", "Did"], ["We ___ TV last night.", "watched", "watch", "watches"], ["They ___ to London last summer.", "went", "go", "goed"], ["He ___ like football.", "doesn’t", "don’t", "didn’t yesterday"], ["I ___ my homework yesterday.", "did", "do", "does"], ["Where ___ she work?", "does", "do", "did yesterday"], ["We ___ at the cinema yesterday.", "were", "was", "are"], ["He ___ at home last Sunday.", "was", "were", "is"], ["She ___ up at seven every day.", "gets", "get", "got yesterday"], ["They ___ play computer games yesterday.", "didn’t", "don’t", "doesn’t"], ["___ you see Anna yesterday?", "Did", "Do", "Does"], ["My dad is a chef. He ___ meals.", "cooks", "cook", "cooked yesterday"], ["I ___ breakfast at eight yesterday.", "had", "have", "has"], ["He ___ his bike last weekend.", "rode", "ride", "rided"], ["She ___ the bus every morning.", "takes", "take", "took yesterday"], ["My aunt ___ a nurse.", "is", "are", "am"], ["What ___ he do last weekend?", "did", "does", "do"], ["I ___ a new book last week.", "bought", "buyed", "buy"], ["She ___ to the zoo yesterday.", "didn’t go", "didn’t went", "doesn’t went"], ["My mum ___ on Sundays.", "doesn’t work", "don’t work", "didn’t works"], ["___ they at home yesterday?", "Were", "Was", "Are"], ["He ___ his room last Saturday.", "tidied", "tidys", "tidy"], ["My friend ___ English on Mondays.", "studies", "study", "studied yesterday"]];
+const TTT_THEMES = [{"name": "Chores & daily life", "cats": [{"c": "Warm-up", "q": [["Before dinner, I put plates and forks out. I ___ the table.", "set", "clear", "empty"]]}, {"c": "Detail", "q": [["The cups are clean. Let’s ___ the dishwasher.", "empty", "load", "hang out"]]}, {"c": "Quick choice", "q": [["Please ___ the dog before we leave.", "feed", "iron", "vacuum"]]}, {"c": "Think", "q": [["After the wash, we ___ the clothes outside.", "hang out", "take out", "put away"]]}, {"c": "Watch out", "q": [["His shirt is creased, so he’s going to ___ it.", "iron", "feed", "vacuum"]]}, {"c": "Context", "q": [["She always keeps her desk in order. She’s ___.", "tidy", "messy", "bossy"]]}, {"c": "Meaning", "q": [["Kim tells everyone what to do. She can be ___.", "bossy", "quiet", "patient"]]}, {"c": "Make it fit", "q": [["Dad is good ___ cooking.", "at", "in", "on"]]}, {"c": "Final", "q": [["I’m worried ___ the test.", "about", "at", "of"]]}]}, {"name": "Transport & shopping", "cats": [{"c": "Warm-up", "q": [["We crossed the river on a ___.", "ferry", "tram", "motorbike"]]}, {"c": "Detail", "q": [["The ___ stops right outside school and runs on rails.", "tram", "taxi", "plane"]]}, {"c": "Quick choice", "q": [["My school is close, so I go ___ foot.", "on", "by", "in"]]}, {"c": "Think", "q": [["Please buy a ___ of bread on the way home.", "loaf", "jar", "tin"]]}, {"c": "Watch out", "q": [["We need a ___ of jam for breakfast.", "jar", "loaf", "slice"]]}, {"c": "Context", "q": [["How ___ milk is left?", "much", "many", "any"]]}, {"c": "Meaning", "q": [["There are ___ tomatoes in the fridge.", "some", "much", "a loaf"]]}, {"c": "Make it fit", "q": [["We carry our shopping in a ___.", "bag", "slice", "loaf"]]}, {"c": "Final", "q": [["Is there ___ butter for the rolls?", "any", "many", "a few"]]}]}, {"name": "Now or usually?", "cats": [{"c": "Warm-up", "q": [["Look! Ben ___ the carpet.", "is vacuuming", "vacuums", "vacuum"]]}, {"c": "Detail", "q": [["We ___ the plants every Sunday.", "water", "are watering", "waters"]]}, {"c": "Quick choice", "q": [["Be quiet! Amira ___ to her grandma.", "is talking", "talks", "talk"]]}, {"c": "Think", "q": [["I ___ the answer to this clue.", "know", "am knowing", "knows"]]}, {"c": "Watch out", "q": [["My brother usually ___ by bike.", "goes", "is going", "go"]]}, {"c": "Context", "q": [["Today Ava ___ to school because her bus is late.", "is walking", "walk", "usually walks"]]}, {"c": "Meaning", "q": [["Why ___ the children laughing right now?", "are", "do", "is"]]}, {"c": "Make it fit", "q": [["How often ___ Ruby make her bed?", "does", "is", "do"]]}, {"c": "Final", "q": [["Max ___ watching science videos.", "enjoys", "enjoy", "is enjoy"]]}]}, {"name": "Present Simple", "cats": [{"c": "Warm up", "q": [["My sister ___ to school every day.", "walks", "walk", "walked"], ["___ your dad work in an office?", "Does", "Do", "Did"], ["We ___ TV last night.", "watched", "watch", "watches"]]}, {"c": "Every day", "q": [["They ___ to London last summer.", "went", "go", "goed"], ["He ___ like football.", "doesn’t", "don’t", "didn’t yesterday"], ["I ___ my homework yesterday.", "did", "do", "does"]]}, {"c": "Yesterday", "q": [["She ___ up at seven every day.", "gets", "get", "got yesterday"], ["My dad is a chef. He ___ meals.", "cooks", "cook", "cooked yesterday"], ["She ___ the bus every morning.", "takes", "take", "took yesterday"]]}, {"c": "In a shop", "q": [["My sister ___ to school every day.", "walks", "walk", "walked"], ["___ your dad work in an office?", "Does", "Do", "Did"], ["We ___ TV last night.", "watched", "watch", "watches"]]}, {"c": "At school", "q": [["They ___ to London last summer.", "went", "go", "goed"], ["He ___ like football.", "doesn’t", "don’t", "didn’t yesterday"], ["I ___ my homework yesterday.", "did", "do", "does"]]}, {"c": "At work", "q": [["She ___ up at seven every day.", "gets", "get", "got yesterday"], ["My dad is a chef. He ___ meals.", "cooks", "cook", "cooked yesterday"], ["She ___ the bus every morning.", "takes", "take", "took yesterday"]]}, {"c": "Find the verb", "q": [["My sister ___ to school every day.", "walks", "walk", "walked"], ["___ your dad work in an office?", "Does", "Do", "Did"], ["We ___ TV last night.", "watched", "watch", "watches"]]}, {"c": "Tricky forms", "q": [["They ___ to London last summer.", "went", "go", "goed"], ["He ___ like football.", "doesn’t", "don’t", "didn’t yesterday"], ["I ___ my homework yesterday.", "did", "do", "does"]]}, {"c": "Final square", "q": [["She ___ up at seven every day.", "gets", "get", "got yesterday"], ["My dad is a chef. He ___ meals.", "cooks", "cook", "cooked yesterday"], ["She ___ the bus every morning.", "takes", "take", "took yesterday"]]}]}, {"name": "Past Simple", "cats": [{"c": "Warm up", "q": [["Where ___ she work?", "does", "do", "did yesterday"], ["We ___ at the cinema yesterday.", "were", "was", "are"], ["He ___ at home last Sunday.", "was", "were", "is"]]}, {"c": "Every day", "q": [["They ___ play computer games yesterday.", "didn’t", "don’t", "doesn’t"], ["I ___ breakfast at eight yesterday.", "had", "have", "has"], ["He ___ his bike last weekend.", "rode", "ride", "rided"]]}, {"c": "Yesterday", "q": [["What ___ he do last weekend?", "did", "does", "do"], ["I ___ a new book last week.", "bought", "buyed", "buy"], ["He ___ his room last Saturday.", "tidied", "tidys", "tidy"]]}, {"c": "In a shop", "q": [["Where ___ she work?", "does", "do", "did yesterday"], ["We ___ at the cinema yesterday.", "were", "was", "are"], ["He ___ at home last Sunday.", "was", "were", "is"]]}, {"c": "At school", "q": [["They ___ play computer games yesterday.", "didn’t", "don’t", "doesn’t"], ["I ___ breakfast at eight yesterday.", "had", "have", "has"], ["He ___ his bike last weekend.", "rode", "ride", "rided"]]}, {"c": "At work", "q": [["What ___ he do last weekend?", "did", "does", "do"], ["I ___ a new book last week.", "bought", "buyed", "buy"], ["He ___ his room last Saturday.", "tidied", "tidys", "tidy"]]}, {"c": "Find the verb", "q": [["Where ___ she work?", "does", "do", "did yesterday"], ["We ___ at the cinema yesterday.", "were", "was", "are"], ["He ___ at home last Sunday.", "was", "were", "is"]]}, {"c": "Tricky forms", "q": [["They ___ play computer games yesterday.", "didn’t", "don’t", "doesn’t"], ["I ___ breakfast at eight yesterday.", "had", "have", "has"], ["He ___ his bike last weekend.", "rode", "ride", "rided"]]}, {"c": "Final square", "q": [["What ___ he do last weekend?", "did", "does", "do"], ["I ___ a new book last week.", "bought", "buyed", "buy"], ["He ___ his room last Saturday.", "tidied", "tidys", "tidy"]]}]}, {"name": "Questions & negatives", "cats": [{"c": "Warm up", "q": [["___ your dad work in an office?", "Does", "Do", "Did"], ["He ___ like football.", "doesn’t", "don’t", "didn’t yesterday"], ["Where ___ she work?", "does", "do", "did yesterday"]]}, {"c": "Every day", "q": [["They ___ play computer games yesterday.", "didn’t", "don’t", "doesn’t"], ["___ you see Anna yesterday?", "Did", "Do", "Does"], ["What ___ he do last weekend?", "did", "does", "do"]]}, {"c": "Yesterday", "q": [["She ___ to the zoo yesterday.", "didn’t go", "didn’t went", "doesn’t went"], ["My mum ___ on Sundays.", "doesn’t work", "don’t work", "didn’t works"], ["___ they at home yesterday?", "Were", "Was", "Are"]]}, {"c": "In a shop", "q": [["___ your dad work in an office?", "Does", "Do", "Did"], ["He ___ like football.", "doesn’t", "don’t", "didn’t yesterday"], ["Where ___ she work?", "does", "do", "did yesterday"]]}, {"c": "At school", "q": [["They ___ play computer games yesterday.", "didn’t", "don’t", "doesn’t"], ["___ you see Anna yesterday?", "Did", "Do", "Does"], ["What ___ he do last weekend?", "did", "does", "do"]]}, {"c": "At work", "q": [["She ___ to the zoo yesterday.", "didn’t go", "didn’t went", "doesn’t went"], ["My mum ___ on Sundays.", "doesn’t work", "don’t work", "didn’t works"], ["___ they at home yesterday?", "Were", "Was", "Are"]]}, {"c": "Find the verb", "q": [["___ your dad work in an office?", "Does", "Do", "Did"], ["He ___ like football.", "doesn’t", "don’t", "didn’t yesterday"], ["Where ___ she work?", "does", "do", "did yesterday"]]}, {"c": "Tricky forms", "q": [["They ___ play computer games yesterday.", "didn’t", "don’t", "doesn’t"], ["___ you see Anna yesterday?", "Did", "Do", "Does"], ["What ___ he do last weekend?", "did", "does", "do"]]}, {"c": "Final square", "q": [["She ___ to the zoo yesterday.", "didn’t go", "didn’t went", "doesn’t went"], ["My mum ___ on Sundays.", "doesn’t work", "don’t work", "didn’t works"], ["___ they at home yesterday?", "Were", "Was", "Are"]]}]}, {"name": "Jobs", "cats": [{"c": "Warm up", "q": [["My dad is a chef. He ___ meals.", "cooks", "cook", "cooked yesterday"], ["My aunt ___ a nurse.", "is", "are", "am"], ["My sister ___ to school every day.", "walks", "walk", "walked"]]}, {"c": "Every day", "q": [["They ___ to London last summer.", "went", "go", "goed"], ["He ___ his bike last weekend.", "rode", "ride", "rided"], ["She ___ the bus every morning.", "takes", "take", "took yesterday"]]}, {"c": "Yesterday", "q": [["She ___ up at seven every day.", "gets", "get", "got yesterday"], ["___ your dad work in an office?", "Does", "Do", "Did"], ["Where ___ she work?", "does", "do", "did yesterday"]]}, {"c": "In a shop", "q": [["My dad is a chef. He ___ meals.", "cooks", "cook", "cooked yesterday"], ["My aunt ___ a nurse.", "is", "are", "am"], ["My sister ___ to school every day.", "walks", "walk", "walked"]]}, {"c": "At school", "q": [["They ___ to London last summer.", "went", "go", "goed"], ["He ___ his bike last weekend.", "rode", "ride", "rided"], ["She ___ the bus every morning.", "takes", "take", "took yesterday"]]}, {"c": "At work", "q": [["She ___ up at seven every day.", "gets", "get", "got yesterday"], ["___ your dad work in an office?", "Does", "Do", "Did"], ["Where ___ she work?", "does", "do", "did yesterday"]]}, {"c": "Find the verb", "q": [["My dad is a chef. He ___ meals.", "cooks", "cook", "cooked yesterday"], ["My aunt ___ a nurse.", "is", "are", "am"], ["My sister ___ to school every day.", "walks", "walk", "walked"]]}, {"c": "Tricky forms", "q": [["They ___ to London last summer.", "went", "go", "goed"], ["He ___ his bike last weekend.", "rode", "ride", "rided"], ["She ___ the bus every morning.", "takes", "take", "took yesterday"]]}, {"c": "Final square", "q": [["She ___ up at seven every day.", "gets", "get", "got yesterday"], ["___ your dad work in an office?", "Does", "Do", "Did"], ["Where ___ she work?", "does", "do", "did yesterday"]]}]}];
+const SP = [["My sister ___ to school every day.", "walks", "walk", "walked"], ["___ your dad work in an office?", "Does", "Do", "Did"], ["We ___ TV last night.", "watched", "watch", "watches"], ["They ___ to London last summer.", "went", "go", "goed"], ["He ___ like football.", "doesn’t", "don’t", "didn’t yesterday"], ["I ___ my homework yesterday.", "did", "do", "does"], ["Where ___ she work?", "does", "do", "did yesterday"], ["We ___ at the cinema yesterday.", "were", "was", "are"], ["He ___ at home last Sunday.", "was", "were", "is"], ["She ___ up at seven every day.", "gets", "get", "got yesterday"], ["They ___ play computer games yesterday.", "didn’t", "don’t", "doesn’t"], ["___ you see Anna yesterday?", "Did", "Do", "Does"], ["My dad is a chef. He ___ meals.", "cooks", "cook", "cooked yesterday"], ["I ___ breakfast at eight yesterday.", "had", "have", "has"], ["He ___ his bike last weekend.", "rode", "ride", "rided"], ["She ___ the bus every morning.", "takes", "take", "took yesterday"], ["My aunt ___ a nurse.", "is", "are", "am"], ["What ___ he do last weekend?", "did", "does", "do"], ["I ___ a new book last week.", "bought", "buyed", "buy"], ["She ___ to the zoo yesterday.", "didn’t go", "didn’t went", "doesn’t went"], ["My mum ___ on Sundays.", "doesn’t work", "don’t work", "didn’t works"], ["___ they at home yesterday?", "Were", "Was", "Are"], ["He ___ his room last Saturday.", "tidied", "tidys", "tidy"], ["My friend ___ English on Mondays.", "studies", "study", "studied yesterday"], ["My grandpa ___ a farmer.", "is", "are", "were"], ["She always ___ her teeth.", "brushes", "brush", "brushed yesterday"], ["We ___ to school on foot.", "go", "goes", "went yesterday"], ["He ___ a bike yesterday.", "rode", "rides", "ride"], ["They ___ pizza last night.", "ate", "eat", "eated"], ["My sister ___ her keys yesterday.", "lost", "lose", "losed"], ["___ you at school yesterday?", "Were", "Was", "Did"], ["I ___ at home last night.", "stayed", "stay", "stays"]];
+const VP_SORT = [{"title": "Transport · road or rail?", "left": "ROAD", "right": "RAIL", "items": [["coach", 0], ["underground", 1], ["motorbike", 0], ["tram", 1], ["taxi", 0], ["train", 1]]}, {"title": "Chores · kitchen or laundry?", "left": "KITCHEN", "right": "LAUNDRY", "items": [["empty the dishwasher", 0], ["iron a shirt", 1], ["set the table", 0], ["hang out the washing", 1], ["do the washing-up", 0], ["load the washing machine", 1]]}, {"title": "Time phrases · Present or Past?", "left": "PRESENT · every day", "right": "PAST · yesterday", "items": [["usually", 0], ["every day", 0], ["on Mondays", 0], ["often", 0], ["never", 0], ["at weekends", 0], ["yesterday", 1], ["last week", 1], ["two days ago", 1], ["last night", 1], ["in 2020", 1], ["last Sunday", 1]]}, {"title": "Verb forms · Regular or Irregular?", "left": "REGULAR past (-ed)", "right": "IRREGULAR past", "items": [["worked", 0], ["played", 0], ["watched", 0], ["visited", 0], ["cleaned", 0], ["helped", 0], ["went", 1], ["saw", 1], ["had", 1], ["ate", 1], ["bought", 1], ["took", 1]]}];
+const VP_QUIZ = [["My sister ___ to school every day.", "walks", "walk", "walked", "Look for time expressions and the subject."], ["___ your dad work in an office?", "Does", "Do", "Did", "Look for time expressions and the subject."], ["We ___ TV last night.", "watched", "watch", "watches", "Look for time expressions and the subject."], ["They ___ to London last summer.", "went", "go", "goed", "Look for time expressions and the subject."], ["He ___ like football.", "doesn’t", "don’t", "didn’t yesterday", "Look for time expressions and the subject."], ["I ___ my homework yesterday.", "did", "do", "does", "Look for time expressions and the subject."], ["Where ___ she work?", "does", "do", "did yesterday", "Look for time expressions and the subject."], ["We ___ at the cinema yesterday.", "were", "was", "are", "Look for time expressions and the subject."], ["He ___ at home last Sunday.", "was", "were", "is", "Look for time expressions and the subject."], ["She ___ up at seven every day.", "gets", "get", "got yesterday", "Look for time expressions and the subject."], ["They ___ play computer games yesterday.", "didn’t", "don’t", "doesn’t", "Look for time expressions and the subject."], ["___ you see Anna yesterday?", "Did", "Do", "Does", "Look for time expressions and the subject."], ["My dad is a chef. He ___ meals.", "cooks", "cook", "cooked yesterday", "Look for time expressions and the subject."], ["I ___ breakfast at eight yesterday.", "had", "have", "has", "Look for time expressions and the subject."], ["He ___ his bike last weekend.", "rode", "ride", "rided", "Look for time expressions and the subject."], ["She ___ the bus every morning.", "takes", "take", "took yesterday", "Look for time expressions and the subject."]];
+const VP_MEANING = [["She ___ a doctor.", "is", "are", "One person, now.", "She + is"], ["They ___ in a shop yesterday.", "were", "are", "Past Simple of be.", "They + were"], ["He ___ his friend yesterday.", "saw", "sees", "A finished action in the past.", "see → saw"], ["My mum ___ in a hospital every day.", "works", "worked", "A daily routine.", "she + works"], ["We ___ play tennis last Saturday.", "didn’t", "don’t", "A negative sentence in the past.", "didn’t + base verb"], ["___ she walk to school every day?", "Does", "Did", "A question about a routine.", "Does + she + verb"], ["I ___ TV last night.", "watched", "watch", "A finished action yesterday.", "watch → watched"], ["They ___ football on Fridays.", "play", "played", "A weekly habit.", "they + play"], ["He ___ at work last Monday.", "was", "were", "Past of be with he.", "he + was"], ["Did you ___ to the park?", "go", "went", "After did use the base form.", "Did + go"]];
+const GAMES = [{"id": "kog", "no": "01", "name": "Know or Go", "focus": "Chores · transport · food · people", "meta": "25 sec per question", "color": "var(--c1)", "rules": "Pick the correct meaning of the word or phrase. Correct +1. Teams take turns.", "icon": ""}, {"id": "hh", "no": "02", "name": "Hot Hands", "focus": "Now vs usually · chores · food", "meta": "35 sec per round", "color": "var(--c2)", "rules": "Select the eight correct sentences or phrases. Each correct +1; each wrong −1.", "icon": ""}, {"id": "dw", "no": "03", "name": "Danger Word", "focus": "Describe chores, transport and people", "meta": "25 sec per turn", "color": "var(--c3)", "rules": "Describe the word or phrase without saying its danger words. Your team guesses.", "icon": ""}, {"id": "mt", "no": "04", "name": "Mountain Race", "focus": "Present Simple vs Past Simple", "meta": "25 sec per question", "color": "var(--c4)", "rules": "Choose the correct verb form. Correct answer moves your team up the mountain.", "icon": ""}, {"id": "ttt", "no": "05", "name": "Tic-Tac-Know", "focus": "Seven boards · transport · home · grammar", "meta": "25 sec per square", "color": "var(--c5)", "rules": "Choose a square and answer correctly to claim it. Three in a row wins.", "icon": ""}, {"id": "sp", "no": "06", "name": "Speed Game", "focus": "Fast grammar challenge", "meta": "25 sec per team", "color": "var(--c6)", "rules": "Answer as many grammar questions as possible before the timer finishes.", "icon": ""}, {"id": "vp", "no": "07", "name": "Grammar Practice", "focus": "Sort transport, chores and time phrases", "meta": "25 sec per round", "color": "#476C9B", "rules": "Sort time expressions and verbs, then complete sentences.", "icon": ""}];
+/* ================= CORE ================= */
+const S = {score:[0,0], turn:0};
+const $ = id => document.getElementById(id);
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const TN = t => t===0?"Team A":"Team B";
+let cleanup = [];
+function clearAll(){ cleanup.forEach(f=>f()); cleanup=[]; }
+
+function renderScore(){
+  $("nA").textContent=S.score[0]; $("nB").textContent=S.score[1];
+  $("sA").classList.toggle("turn",S.turn===0 && $("game").classList.contains("on"));
+  $("sB").classList.toggle("turn",S.turn===1 && $("game").classList.contains("on"));
+  const tc=$("turnChip"); tc.textContent=TN(S.turn); tc.className="turnchip "+(S.turn===0?"A":"B");
+}
+function add(t,n){ S.score[t]=Math.max(0,S.score[t]+n); renderScore(); }
+function setTurn(t){ S.turn=t; renderScore(); }
+function nextTurn(){ setTurn(1-S.turn); }
+document.querySelectorAll(".pm").forEach(b=>b.onclick=()=>add(+b.dataset.t,+b.dataset.d));
+$("resetScores").onclick=()=>{S.score=[0,0];renderScore();};
+
+function timer(sec, onEnd){
+  const wrap=document.createElement("div"); wrap.className="timer";
+  const C=2*Math.PI*36;
+  wrap.innerHTML=`<svg viewBox="0 0 86 86"><circle class="bgc" cx="43" cy="43" r="36"/><circle class="fg" cx="43" cy="43" r="36" stroke-dasharray="${C}" stroke-dashoffset="0"/></svg><div class="t">${sec}</div>`;
+  const fg=wrap.querySelector(".fg"), t=wrap.querySelector(".t");
+  let left=sec*1000, id=null, last=0, done=false;
+  function draw(){ const s=Math.ceil(left/1000); t.textContent=s; fg.style.strokeDashoffset=C*(1-left/(sec*1000)); wrap.classList.toggle("low",s<=Math.max(3,Math.round(sec*0.25))); }
+  function tick(){ const now=performance.now(); left-=now-last; last=now; if(left<=0){left=0;draw();stop();if(!done){done=true;onEnd&&onEnd();}return;} draw(); }
+  function start(){ if(id||done) return; last=performance.now(); id=setInterval(tick,100); }
+  function stop(){ if(id){clearInterval(id);id=null;} }
+  function reset(s){ stop(); if(s) sec=s; left=sec*1000; done=false; draw(); }
+  cleanup.push(stop); draw();
+  return {el:wrap,start,stop,reset,get running(){return !!id;}};
+}
+
+function banner(title,text,btn,cb){
+  $("bTitle").textContent=title; $("bText").textContent=text; $("bBtn").textContent=btn||"OK";
+  $("banner").classList.add("on");
+  $("bBtn").onclick=()=>{ $("banner").classList.remove("on"); cb&&cb(); };
+}
+function confetti(){
+  const cols=["#E07A5F","#2A9D8F","#E3A23B","#7A6AD8","#3D7DD6","#D45D87"];
+  for(let i=0;i<60;i++){ const c=document.createElement("div"); c.className="confetti";
+    c.style.left=Math.random()*100+"vw"; c.style.background=cols[i%6]; c.style.animationDelay=(Math.random()*.6)+"s";
+    document.body.appendChild(c); setTimeout(()=>c.remove(),2400); }
+}
+function ansButtons(opts, correct, onPick, cls){
+  const box=document.createElement("div"); box.className="answers"+(cls?" "+cls:"");
+  shuffle(opts).forEach(o=>{ const b=document.createElement("button"); b.className="ans"; b.textContent=o;
+    b.onclick=()=>{ box.querySelectorAll(".ans").forEach(x=>{x.disabled=true; if(x.textContent===correct) x.classList.add("ok");});
+      if(o!==correct) b.classList.add("bad"); onPick(o===correct); };
+    box.appendChild(b); });
+  box.lock=()=>box.querySelectorAll(".ans").forEach(x=>{x.disabled=true; if(x.textContent===correct) x.classList.add("ok");});
+  return box;
+}
+function el(html){ const d=document.createElement("div"); d.innerHTML=html.trim(); return d.firstChild; }
+
+/* ================= HOME ================= */
+function buildHome(){
+  const g=$("tiles");
+  GAMES.forEach(G=>{ const b=document.createElement("button"); b.className="tile"; b.style.background=G.color;
+    b.innerHTML=`<div><div class="no">GAME ${G.no}</div><h2>${G.name}</h2></div><p>${G.focus}</p><span class="meta">${G.meta}</span>${G.icon}`;
+    b.onclick=()=>openGame(G.id); g.appendChild(b); });
+}
+function goHome(){ clearAll(); $("game").classList.remove("on"); $("home").classList.add("on"); $("homeBtn").style.display="none"; $("rules").classList.remove("on"); renderScore(); }
+$("homeBtn").onclick=goHome;
+$("rulesBtn").onclick=()=>$("rules").classList.toggle("on");
+
+function openGame(id){
+  clearAll(); const G=GAMES.find(x=>x.id===id);
+  $("home").classList.remove("on"); $("game").classList.add("on"); $("homeBtn").style.display="flex";
+  $("gTitle").textContent=G.name; $("gTitle").style.color=G.color; $("gFocus").textContent=G.focus;
+  $("rules").textContent=G.rules; $("rules").classList.remove("on");
+  $("turnChip").style.display="";
+  const st=$("stage"); st.innerHTML="";
+  setTurn(0);
+  ({kog:gKOG,hh:gHH,dw:gDW,mt:gMT,ttt:gTTT,sp:gSP,vp:gVP})[id](st);
+}
+
+/* ================= 1. KNOW OR GO ================= */
+function gKOG(st){
+  const items=shuffle(KOG); let i=0;
+  const main=el(`<div class="panel kog" style="flex:1"></div>`);
+  const side=el(`<div class="panel side"><div class="lbl">Question</div><div class="big" id="kNo"></div><div id="kT"></div><button class="btn" id="kNext" style="margin-top:auto;width:100%">Next</button></div>`);
+  st.append(main,side);
+  let T;
+  function show(){
+    const it=items[i]; main.classList.remove("drop");
+    main.innerHTML=`<div class="qcard" style="margin-top:auto"><div class="q">What does <b>${it[0]}</b> mean?</div></div><div class="feedback" id="kFb"></div><div class="floor"><span></span><span></span></div>`;
+    const card=main.querySelector(".qcard");
+    const box=ansButtons([it[1],it[2]], it[1], ok=>{ T.stop(); finish(ok); });
+    card.appendChild(box);
+    side.querySelector("#kNo").textContent=(i+1)+" / "+items.length;
+    const tw=side.querySelector("#kT"); tw.innerHTML="";
+    T=timer(25,()=>{ box.lock(); finish(false,true); }); tw.appendChild(T.el); T.start();
+    side.querySelector("#kNext").disabled=true;
+    function finish(ok,late){
+      const fb=main.querySelector("#kFb");
+      if(ok){ add(S.turn,1); fb.innerHTML=`<span style="color:var(--ok)">Correct! +1 to ${TN(S.turn)}</span>`; }
+      else { fb.innerHTML=`<span style="color:var(--bad)">${late?"Time is up!":"Wrong!"}</span> Answer: <b>${it[1]}</b>`;
+        setTimeout(()=>main.classList.add("drop"),900); }
+      side.querySelector("#kNext").disabled=false;
+    }
+  }
+  side.querySelector("#kNext").onclick=()=>{ i++; if(i>=items.length){ banner("Know or Go — finished!", `Team A: ${S.score[0]} · Team B: ${S.score[1]}`,"Home",goHome); confetti(); return; } nextTurn(); show(); };
+  show();
+}
+
+/* ================= 2. HOT HANDS ================= */
+function gHH(st){
+  const rounds=HH.slice(); let r=0, T, revealed=false;
+  const main=el(`<div class="panel" style="flex:1"></div>`);
+  const side=el(`<div class="panel side"><div class="lbl">Round</div><div class="big" id="hNo"></div><div id="hT"></div><button class="btn" id="hGo" style="width:100%">Start</button><button class="btn light" id="hStop" style="width:100%">Stop</button><div class="lbl" id="hRes" style="font-size:18px"></div><button class="btn" id="hNext" style="margin-top:auto;width:100%">Next round</button></div>`);
+  st.append(main,side);
+  function show(){
+    revealed=false; const R=rounds[r];
+    main.innerHTML=`<div class="cat">${R.cat}</div><div class="hhgrid"></div>`;
+    const grid=main.querySelector(".hhgrid");
+    shuffle(R.ok.concat(R.no)).forEach(w=>{ const b=document.createElement("button"); b.className="hh"; b.textContent=w; b.dataset.ok=R.ok.includes(w)?"1":"0"; b.disabled=true;
+      b.onclick=()=>{ if(!revealed) b.classList.toggle("sel"); }; grid.appendChild(b); });
+    side.querySelector("#hNo").textContent=(r+1)+" / "+rounds.length;
+    const tw=side.querySelector("#hT"); tw.innerHTML=""; T=timer(35,reveal); tw.appendChild(T.el);
+    side.querySelector("#hRes").textContent="";
+    side.querySelector("#hGo").disabled=false; side.querySelector("#hStop").disabled=true; side.querySelector("#hNext").disabled=true;
+  }
+  function reveal(){
+    if(revealed) return; revealed=true; T.stop(); let plus=0, minus=0;
+    main.querySelectorAll(".hh").forEach(b=>{ b.disabled=true; const s=b.classList.contains("sel"), ok=b.dataset.ok==="1"; b.classList.remove("sel");
+      if(s&&ok){b.classList.add("r-ok");plus++;} else if(s&&!ok){b.classList.add("r-bad");minus++;} else if(ok){b.classList.add("r-miss");} });
+    const pts=Math.max(0,plus-minus); add(S.turn,pts);
+    side.querySelector("#hRes").innerHTML=`${TN(S.turn)}<br><b style="font-size:34px;color:var(--ink)">+${pts}</b><br>${plus} right · ${minus} wrong`;
+    side.querySelector("#hStop").disabled=true; side.querySelector("#hGo").disabled=true; side.querySelector("#hNext").disabled=false;
+  }
+  side.querySelector("#hGo").onclick=()=>{ main.querySelectorAll(".hh").forEach(b=>b.disabled=false); T.start(); side.querySelector("#hGo").disabled=true; side.querySelector("#hStop").disabled=false; };
+  side.querySelector("#hStop").onclick=reveal;
+  side.querySelector("#hNext").onclick=()=>{ r++; if(r>=rounds.length){ banner("Hot Hands — finished!",`Team A: ${S.score[0]} · Team B: ${S.score[1]}`,"Home",goHome); confetti(); return;} nextTurn(); show(); };
+  show();
+}
+
+/* ================= 3. DANGER WORD ================= */
+function gDW(st){
+  let cards=shuffle(DW), i=0, T, got=0;
+  const main=el(`<div class="panel dw" style="flex:1"></div>`);
+  const side=el(`<div class="panel side"><div class="lbl">Guessed this turn</div><div class="big" id="dGot">0</div><div id="dT"></div><button class="btn" id="dStart" style="width:100%">Start turn</button><button class="btn okb" id="dOk" style="width:100%">Got it</button><button class="btn badb" id="dBad" style="width:100%">Danger!</button><button class="btn light" id="dSkip" style="width:100%">Skip</button><button class="btn" id="dNext" style="margin-top:auto;width:100%">Next team</button></div>`);
+  st.append(main,side);
+  const q=s=>side.querySelector(s);
+  function card(){
+    if(i>=cards.length){ cards=shuffle(DW); i=0; }
+    const c=cards[i];
+    main.innerHTML=`<div class="word">${c[0]}</div><div class="dlabel">Danger words</div><div class="dangers">${c[1].map(d=>`<span>${d}</span>`).join("")}</div>`;
+  }
+  function idle(){
+    main.innerHTML=`<div class="word" style="font-size:40px;color:var(--muted)">${TN(S.turn)}: guesser — back to the board</div>`;
+    got=0; q("#dGot").textContent=0;
+    const tw=q("#dT"); tw.innerHTML=""; T=timer(25,endTurn); tw.appendChild(T.el);
+    q("#dStart").disabled=false; ["#dOk","#dBad","#dSkip"].forEach(s=>q(s).disabled=true); q("#dNext").disabled=true;
+  }
+  function endTurn(){ T.stop(); ["#dOk","#dBad","#dSkip"].forEach(s=>q(s).disabled=true); q("#dNext").disabled=false;
+    main.innerHTML=`<div class="word" style="font-size:44px">Time! ${TN(S.turn)} +${got}</div>`; }
+  q("#dStart").onclick=()=>{ q("#dStart").disabled=true; ["#dOk","#dBad","#dSkip"].forEach(s=>q(s).disabled=false); card(); T.start(); };
+  q("#dOk").onclick=()=>{ got++; add(S.turn,1); q("#dGot").textContent=got; i++; card(); };
+  q("#dBad").onclick=()=>{ main.classList.remove("boom"); void main.offsetWidth; main.classList.add("boom"); i++; setTimeout(card,350); };
+  q("#dSkip").onclick=()=>{ i++; card(); };
+  q("#dNext").onclick=()=>{ nextTurn(); idle(); };
+  idle();
+}
+
+/* ================= 4. MOUNTAIN RACE ================= */
+function gMT(st){
+  const STEPS=8; let pos=[0,0], pool=shuffle(MT), k=0, over=false;
+  const left=el(`<div class="panel mtn" style="flex:1;padding:10px"></div>`);
+  const right=el(`<div class="panel qside"></div>`);
+  st.append(left,right);
+  function drawMtn(){
+    const W=600,H=420, base=400, top=40;
+    const lane=(t,s)=>{ const x0=t===0?90:510, x1=t===0?286:314; const f=s/STEPS; return [x0+(x1-x0)*f, base-(base-top-20)*f]; };
+    let steps="";
+    for(let t=0;t<2;t++) for(let s=0;s<=STEPS;s++){ const [x,y]=lane(t,s); steps+=`<circle cx="${x}" cy="${y}" r="5" fill="${s<=pos[t]?(t?'#24877C':'#D9604A'):'#CFC6B8'}"/>`; }
+    const pA=lane(0,pos[0]), pB=lane(1,pos[1]);
+    const climber=(p,c,l)=>`<g transform="translate(${p[0]},${p[1]-26})"><circle r="18" fill="${c}" stroke="#fff" stroke-width="3"/><text y="7" text-anchor="middle" font-family="Georgia" font-size="19" font-weight="bold" fill="#fff">${l}</text></g>`;
+    left.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
+      <polygon points="20,${base} 300,${top} 580,${base}" fill="#E9E1D3"/>
+      <polygon points="250,92 300,${top} 350,92 325,104 300,90 275,104" fill="#fff"/>
+      <line x1="300" y1="${top}" x2="300" y2="${top-34}" stroke="#1F2D3A" stroke-width="4"/>
+      <polygon points="300,${top-34} 338,${top-24} 300,${top-14}" fill="#E3A23B"/>
+      <rect x="0" y="${base}" width="${W}" height="${H-base}" fill="#D8CDBB"/>
+      ${steps}${climber(pA,'#D9604A','A')}${climber(pB,'#24877C','B')}
+      <text x="60" y="${base+16}" font-family="Georgia" font-size="15" fill="#6B7480">${pos[0]} / ${STEPS}</text>
+      <text x="490" y="${base+16}" font-family="Georgia" font-size="15" fill="#6B7480">${pos[1]} / ${STEPS}</text>
+    </svg>`;
+  }
+  function ask(){
+    if(k>=pool.length){pool=shuffle(MT);k=0;}
+    const it=pool[k++];let answered=false;
+    right.innerHTML=`<div class="q">${it[0].replace("___","<b>&nbsp;?&nbsp;</b>")}</div>`;
+    const box=ansButtons([it[1],it[2],it[3]],it[1],ok=>{
+      if(answered)return;answered=true;clock.stop();
+      const fb=right.querySelector('.feedback');
+      if(ok){pos[S.turn]++;add(S.turn,1);fb.textContent='Correct! +1';fb.style.color='var(--ok)';drawMtn();
+        if(pos[S.turn]>=STEPS){over=true;add(S.turn,3);setTimeout(()=>{confetti();banner(`${TN(S.turn)} reached the summit!`,`+3 bonus · Team A: ${S.score[0]} · Team B: ${S.score[1]}`,'Home',goHome);},600);return;}}
+      else {fb.textContent='Answer: '+it[1];fb.style.color='var(--bad)';}
+      nb.disabled=false;
+    });
+    box.style.gridTemplateColumns='1fr';right.appendChild(box);
+    right.appendChild(el(`<div class="feedback" aria-live="polite"></div>`));
+    const nb=el(`<button class="btn" style="margin-top:10px;align-self:flex-end" disabled>Next</button>`);
+    nb.onclick=()=>{if(over)return;nextTurn();ask();};right.appendChild(nb);
+    const clock=timer(25,()=>{if(answered)return;answered=true;box.lock();right.querySelector('.feedback').textContent='Time is up! Answer: '+it[1];nb.disabled=false;});
+    right.insertBefore(clock.el,right.firstChild);clock.start();
+  }
+  drawMtn(); ask();
+}
+
+/* ================= 5. TIC-TAC-KNOW ================= */
+function gTTT(st){
+  let owner, used, over, cats, T=null, theme=0, busy=false;
+  const left=el(`<div class="panel tt-board-pane"></div>`);
+  const right=el(`<div class="panel" style="flex:1;justify-content:center;min-width:0"></div>`);
+  st.append(left,right);
+  const chooser=el(`<div class="themes"><label for="ttTheme">Topic</label><select id="ttTheme"></select><button class="btn light" id="ttReset">New board</button></div>`);
+  TTT_THEMES.forEach((theme,i)=>{const op=document.createElement('option');op.value=i;op.textContent=theme.name;chooser.querySelector('select').appendChild(op);});
+  const board=el(`<div class="ttt"></div>`);
+  left.append(chooser,board);
+  const LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  function idle(){right.innerHTML=`<div class="q" style="color:var(--muted)">${TN(S.turn)}, choose a square</div><div class="hint">Each question: 25 seconds. Correct = your mark and +1 point.</div>`;}
+  function drawBoard(active){
+    board.innerHTML='';
+    cats.forEach((c,i)=>{const b=document.createElement('button');b.className='cell'+(owner[i]!==null?' '+(owner[i]?'B':'A'):'')+(active===i?' active':'');
+      b.innerHTML=owner[i]!==null?`<span class="mark">${owner[i]?'O':'X'}</span>`:c.c;
+      b.disabled=owner[i]!==null||over||busy;b.onclick=()=>ask(i);board.appendChild(b);});
+  }
+  function win(){for(const L of LINES){const o=owner[L[0]];if(o!==null&&L.every(x=>owner[x]===o))return L;}return null;}
+  function reset(){if(T)T.stop(); owner=Array(9).fill(null);used=Array(9).fill(0);over=false;busy=false;cats=shuffle(TTT_THEMES[theme].cats);drawBoard();idle();}
+  chooser.querySelector('select').onchange=e=>{theme=+e.target.value;reset();};
+  chooser.querySelector('#ttReset').onclick=reset;
+  function ask(i){
+    busy=true;drawBoard(i);
+    const it=cats[i].q[used[i]%cats[i].q.length];used[i]++;
+    right.innerHTML=`<div class="questionbar"><span class="chip">${cats[i].c}</span><div id="ttTimer"></div></div><div class="q">${it[0].replace('___','<b>&nbsp;?&nbsp;</b>')}</div>`;
+    let resolved=false;
+    const box=ansButtons([it[1],it[2],it[3]],it[1],ok=>finish(ok,false),'three');
+    right.appendChild(box);
+    const fb=el(`<div class="feedback" aria-live="polite"></div>`);right.appendChild(fb);
+    const nb=el(`<button class="btn" style="margin-top:12px;align-self:flex-end" disabled>Next team</button>`);
+    right.appendChild(nb);
+    T=timer(25,()=>{box.lock();finish(false,true);});right.querySelector('#ttTimer').appendChild(T.el);T.start();
+    function finish(ok,expired){
+      if(resolved)return;resolved=true;T.stop();box.lock();
+      if(ok){owner[i]=S.turn;add(S.turn,1);fb.textContent='Correct! Square claimed. +1 point.';fb.style.color='var(--ok)';}
+      else{fb.textContent=(expired?'Time is up. ':'Not quite. ')+'Answer: '+it[1];fb.style.color='var(--bad)';}
+      const L=win();if(L){over=true;busy=false;drawBoard();L.forEach(x=>board.children[x].classList.add('win'));add(owner[L[0]],3);setTimeout(()=>{confetti();banner(`${TN(owner[L[0]])} wins!`,`+3 bonus · Choose another topic or return Home.`,'Continue',()=>{});},400);return;}
+      if(owner.every(o=>o!==null)){over=true;busy=false;drawBoard();banner('Draw!','Select another topic or click New board.','OK');return;}
+      nb.disabled=false;
+    }
+    nb.onclick=()=>{if(!resolved)return;busy=false;nextTurn();drawBoard();idle();};
+  }
+  reset();
+}
+
+/* ================= 6. SPEED GAME ================= */
+function gSP(st){
+  let pool=shuffle(SP), k=0, T, count=0, running=false;
+  const main=el(`<div class="panel" style="flex:1;justify-content:center"></div>`);
+  const side=el(`<div class="panel side"><div class="lbl">Correct this turn</div><div class="big" id="sCnt">0</div><div id="sT"></div><button class="btn" id="sStart" style="width:100%">Start</button><button class="btn" id="sNext" style="margin-top:auto;width:100%">Next team</button></div>`);
+  st.append(main,side);
+  const q=s=>side.querySelector(s);
+  function idle(){
+    running=false; count=0; q("#sCnt").textContent=0;
+    main.innerHTML=`<div class="q" style="margin:auto;color:var(--muted)">${TN(S.turn)} — 25 seconds</div>`;
+    const tw=q("#sT"); tw.innerHTML=""; T=timer(25,end); tw.appendChild(T.el);
+    q("#sStart").disabled=false; q("#sNext").disabled=true;
+  }
+  function ask(){
+    if(!running) return;
+    if(k>=pool.length){ pool=shuffle(SP); k=0; }
+    const it=pool[k++];
+    main.innerHTML=`<div class="q">${it[0].replace("___","<b>&nbsp;&nbsp;?&nbsp;&nbsp;</b>")}</div>`;
+    const box=ansButtons([it[1],it[2],it[3]], it[1], ok=>{ if(!running) return; if(ok){count++; add(S.turn,1); q("#sCnt").textContent=count;} setTimeout(ask, ok?350:900); }, "three");
+    main.appendChild(box);
+  }
+  function end(){ running=false; T.stop(); main.querySelectorAll(".ans").forEach(b=>b.disabled=true);
+    main.innerHTML=`<div class="q" style="margin:auto">Time! ${TN(S.turn)} scored <b>${count}</b></div>`; q("#sNext").disabled=false; q("#sStart").disabled=true; }
+  q("#sStart").onclick=()=>{ running=true; q("#sStart").disabled=true; T.start(); ask(); };
+  q("#sNext").onclick=()=>{ nextTurn(); idle(); };
+  idle();
+}
+
+
+/* ================= 7. VERB PATTERN LAB ================= */
+function gVP(st){
+ let mode=0,round=0,clock=null,locked=false,team=S.turn,chosen=null,turnScore=0;
+ const root=el(`<div class="panel vp-panel"></div>`);st.append(root);
+ const quizPools=[VP_SORT,VP_QUIZ,VP_MEANING];
+ function heading(title,subtitle){
+   root.innerHTML='';const header=el(`<div class="vp-top"><div><strong></strong><div class="vp-rule"></div></div><div id="vpClock"></div></div>`);
+   header.querySelector('strong').textContent=title;header.querySelector('.vp-rule').textContent=subtitle;root.appendChild(header);
+   const t=timer(25,()=>finish(false,true));header.querySelector('#vpClock').appendChild(t.el);clock=t;
+ }
+ function footer(message){
+   const f=el(`<div class="vp-bottom"><span class="vp-result" aria-live="polite"></span><button class="btn" id="vpNext" disabled>Next</button></div>`);
+   f.querySelector('span').textContent=message||'';root.appendChild(f);return f;
+ }
+ function tabs(){
+   const box=el(`<div class="vp-tabs"></div>`);
+   ['01 Sort','02 Choose','03 Past or Present'].forEach((name,i)=>{
+      const b=document.createElement('button');b.textContent=name;b.className=mode===i?'active':'';
+      b.onclick=()=>{if(clock)clock.stop();mode=i;round=0;render();};box.appendChild(b);
+   });root.insertBefore(box,root.children[1]);
+ }
+ function nextBtn(){return root.querySelector('#vpNext');}
+ function award(points){if(points>0){add(team,points);turnScore+=points;}}
+ function finish(ok,expired){if(locked)return;locked=true;clock.stop();
+   if(mode===0){const buttons=root.querySelectorAll('.vp-word');let right=0;buttons.forEach(b=>{b.disabled=true;const valid=+b.dataset.group>=0 && +b.dataset.group===+b.dataset.answer;if(valid)right++;b.classList.add(valid?'correct':'wrong');});award(right);root.querySelector('.vp-result').textContent=(expired?'Time! ':'Checked. ')+right+'/'+buttons.length+' correct · +'+right+' points';}
+   else{const buttons=root.querySelectorAll('.vp-choices .ans');buttons.forEach(b=>{b.disabled=true;if(b.dataset.correct==='1')b.classList.add('ok');});if(ok){award(1);root.querySelector('.vp-result').textContent='Correct! +1 · '+(mode===1?VP_QUIZ[round][4]:VP_MEANING[round][4]);}else{root.querySelector('.vp-result').textContent=(expired?'Time! ':'Not quite. ')+(mode===1?VP_QUIZ[round][4]:VP_MEANING[round][4]);}}
+   nextBtn().disabled=false;
+ }
+ function sortScreen(){
+   const R=VP_SORT[round];heading(R.title,'Choose a word or phrase, then tap the correct column.');tabs();
+   const area=el(`<div class="vp-columns"><div class="vp-col"><h3></h3><div class="vp-list" data-col="0"></div></div><div class="vp-col"><h3></h3><div class="vp-list" data-col="1"></div></div></div>`);
+   area.querySelectorAll('h3')[0].textContent=R.left;area.querySelectorAll('h3')[1].textContent=R.right;
+   const entries=shuffle(R.items);const shuffled=el(`<div class="vp-list vp-bank"></div>`);
+   entries.forEach(([word,answer],i)=>{const b=document.createElement('button');b.className='vp-word';b.textContent=word;b.dataset.answer=answer;b.dataset.group='-1';b.dataset.uid=i;b.onclick=()=>{if(locked)return;chosen=b;root.querySelectorAll('.vp-word').forEach(x=>x.classList.remove('chosen'));b.classList.add('chosen');};shuffled.appendChild(b);});
+   const target=el(`<div class="vp-target"><button class="btn light" data-put="0">Place in LEFT</button><button class="btn light" data-put="1">Place in RIGHT</button><button class="btn light" data-put="-1">Undo</button><button class="btn okb" id="vpCheck">Check</button></div>`);
+   target.querySelectorAll('[data-put]').forEach(b=>b.onclick=()=>{if(!chosen||locked)return;const col=+b.dataset.put;chosen.dataset.group=col;chosen.classList.remove('chosen');if(col===-1)shuffled.appendChild(chosen);else area.querySelector(`[data-col="${col}"]`).appendChild(chosen);chosen=null;});
+   root.append(shuffled,area,target);const f=footer('25 seconds · click a word, then choose LEFT or RIGHT');
+   target.querySelector('#vpCheck').onclick=()=>finish(false,false);f.querySelector('#vpNext').onclick=advance;
+   clock.start();
+ }
+ function quizScreen(){
+   const R=(mode===1?VP_QUIZ:VP_MEANING)[round];heading(mode===1?'Complete the sentence':'Past or Present?',mode===1?'Choose the correct verb form.':'Read the time phrase carefully.');tabs();
+   const question=el(`<div class="q"></div>`);question.textContent=R[0];root.appendChild(question);
+   if(mode===2){const clue=el(`<p class="vp-note" style="text-align:center;font-size:20px"></p>`);clue.textContent='Time phrase: '+R[3];root.appendChild(clue);}
+   const options=el(`<div class="vp-choices"></div>`);shuffle([R[1],R[2],...(mode===1?[R[3]]:[])]).forEach(opt=>{const b=document.createElement('button');b.className='ans';b.textContent=opt;b.dataset.correct=opt===R[1]?'1':'0';b.onclick=()=>{if(locked)return;b.classList.add(opt===R[1]?'ok':'bad');finish(opt===R[1],false);};options.appendChild(b);});root.appendChild(options);
+   const f=footer('One attempt · 25 seconds');f.querySelector('#vpNext').onclick=advance;clock.start();
+ }
+ function advance(){if(clock)clock.stop();round++;const pool=quizPools[mode];if(round>=pool.length){
+     root.innerHTML='';const box=el(`<div style="margin:auto;text-align:center"><h2 style="font-size:34px">Challenge complete</h2><p style="font-size:23px;margin:16px">${TN(team)} earned ${turnScore} points in this visit.</p><div class="row" style="justify-content:center"><button class="btn" id="vpOther">Other challenge</button><button class="btn light" id="vpHome">Home</button></div></div>`);root.appendChild(box);
+     box.querySelector('#vpOther').onclick=()=>{nextTurn();team=S.turn;turnScore=0;mode=(mode+1)%3;round=0;render();};box.querySelector('#vpHome').onclick=goHome;return;
+   }nextTurn();team=S.turn;render();
+ }
+ function render(){locked=false;chosen=null;team=S.turn;if(mode===0)sortScreen();else quizScreen();}
+ render();
+}
+
+buildHome(); renderScore();
+</script>
+</body>
+</html>
