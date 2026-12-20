@@ -80,5 +80,5 @@
   window.addEventListener('message',e=>{if(e.origin===location.origin&&e.data==='ege-home')close();});
   document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('main a[href], .sitemenu a[href]');if(!a)return;
     const u=new URL(a.href,location.href);if(u.origin!==location.origin||/index\.html$/.test(u.pathname)||!/\.html$/.test(u.pathname))return;
-    e.preventDefault();open(u.pathname.split('/').pop()+u.search+u.hash);});
+    e.preventDefault();open(u.pathname+u.search+u.hash);});
 })();
