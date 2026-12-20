@@ -16,7 +16,11 @@
 .sheet dt,.sheet dd{margin:0;padding:5px 10px;display:flex;gap:6px;min-height:44px;align-items:center;border-bottom:1px solid var(--line)}
 .sheet dt:nth-last-child(2),.sheet dd:last-child{border-bottom:0}
 .sheet dt{background:#edf4fa;font-weight:650;font-size:.83em}.sheet dd{background:#fff;min-width:0}.field{width:min(100%,480px);font:inherit;font-size:.9em;padding:3px 7px;min-height:31px;color:var(--ink);border:1px solid #aebed3;border-radius:7px}.field:focus{outline:2px solid #3b68ac;outline-offset:1px}
-.field.good{border-color:#248268;background:#e8f7ef}.field.miss{border-color:#bb7439;background:#fff2df}
+.field.good{border:2px solid #248268;background:#e8f7ef}.field.miss{border:2px solid #a93c35;background:#fff0ee}
+.check-result{margin:0;padding:6px 10px;border-radius:8px;font-size:.84em;font-weight:750;color:#164537;background:#e8f7ef;align-self:center}
+.check-result[hidden]{display:none}
+.check-result[data-kind="retry"],.check-result[data-kind="empty"]{color:#772d23;background:#fff0e8}
+@media(max-width:680px){.profile .foot{display:grid;grid-template-columns:1fr;gap:6px}.profile .check-result{width:100%;margin:0}}
 .keyline{color:#145640;font-size:.76em;white-space:nowrap;flex-shrink:0}.keyline b{font-weight:770}.profile .portrait{align-self:start}.profile .task{padding-top:12px;padding-bottom:10px}
 @media(min-width:781px) and (max-height:800px){.sheet dt,.sheet dd{min-height:39px;padding:3px 7px}.profile{grid-template-columns:minmax(155px,220px) minmax(0,1fr)}}
 @media(max-width:680px){.profile{grid-template-columns:1fr}.sheet{grid-template-columns:minmax(108px,.75fr) minmax(0,1.25fr)}.sheet dd{flex-wrap:wrap}.field{width:100%}.keyline{white-space:normal}}
@@ -58,12 +62,41 @@ function render(){
  $('app').innerHTML='<div class="story profile"><aside class="portrait">'+photo(i)+'<div><b>'+E(d.name)+'</b><small>Interview '+(i+1)+' · '+E(d.accent)+'</small></div></aside><section id="work" class="task"><div class="headline"><h2>Listen &amp; complete the profile</h2><span class="pill">7 details</span></div>'+
  '<div class="playbar"><audio id="track" controls preload="metadata" aria-label="Interview '+(i+1)+' audio"></audio>'+B('replay','Replay')+'<label>Speed <select id="speed"><option value="1">1×</option><option value="0.85">0.85×</option><option value="1.1">1.1×</option></select></label>'+B('script','Open transcript')+'</div>'+
  '<p class="quiet">The introduction is not a scored answer. Write <b>one word</b> per line; ages in words.</p><dl class="sheet">'+labels.map((label,j)=>'<dt><label for="field'+j+'">'+(j+1)+'. '+E(label)+'</label></dt><dd><input class="field" id="field'+j+'" maxlength="40" autocapitalize="off" autocomplete="off" spellcheck="false" value="'+E(box[j])+'" placeholder="…"><span id="key'+j+'" class="keyline" hidden><b>'+E(d.answers[j])+'</b></span></dd>').join('')+'</dl>'+
- '<div class="foot"><div class="buttons">'+B('check','Check answers','primary')+B('key','Show key')+'</div><small id="status" role="status" class="quiet"></small>'+'<div class="buttons">'+B('prevStory','← Back')+B('nextStory',i<D.length-1?'Next interview →':'All interviews')+'</div>'+'</div></section></div>';
+ '<div class="foot"><div class="buttons">'+B('check','Check answers','primary')+B('key','Show key')+'</div><p id="status" role="status" tabindex="-1" class="check-result" hidden></p>'+'<div class="buttons">'+B('prevStory','← Back')+B('nextStory',i<D.length-1?'Next interview →':'All interviews')+'</div>'+'</div></section></div>';
+ const status=$('status');
+ function showStatus(message, kind, reveal=false){
+   status.textContent=message;
+   status.dataset.kind=kind;
+   status.hidden=false;
+   if(reveal) requestAnimationFrame(()=>{
+     const pos=status.getBoundingClientRect(), vv=window.visualViewport;
+     const top=vv?.offsetTop??0, bottom=top+(vv?.height??window.innerHeight);
+     if(pos.bottom>bottom-6||pos.top<top)status.scrollIntoView({block:'center',behavior:'instant'});
+   });
+ }
+ function checkAnswers(){
+   let correct=0, wrong=0, blank=0;
+   d.answers.forEach((v,j)=>{
+     const f=$('field'+j), has=Boolean(norm(f.value)),ok=has&&answerOK(f.value,v);
+     if(!has)blank++;else if(ok)correct++;else wrong++;
+     f.classList.toggle('good',ok);
+     f.classList.toggle('miss',has&&!ok);
+     if(has&&!ok)f.setAttribute('aria-invalid','true');else f.removeAttribute('aria-invalid');
+   });
+   if(blank===d.answers.length){showStatus('Enter at least one answer, then tap Check answers.','empty',true);return}
+   st.p[i]=correct;save();
+   const summary=correct+' / '+d.answers.length+' correct'+(wrong?' · '+wrong+' to retry':'')+(blank?' · '+blank+' blank':'');
+   showStatus(summary,wrong?'retry':'checked',true);
+ }
  const a=$('track');a.src=RAW[i];a.playbackRate=Number(rate);$('speed').value=rate;$('speed').onchange=e=>{rate=e.target.value;a.playbackRate=Number(rate)};
- btn('replay',()=>{a.currentTime=0;a.play().catch(()=>{$('status').textContent='Press Play on the recording.'})});
+ btn('replay',()=>{a.currentTime=0;a.play().catch(()=>showStatus('Press Play on the recording.','empty'))});
  btn('script',()=>modal(d.name+' · Transcript','<p><b>Introduction</b><br><b>Interviewer:</b> '+E(d.intro[0])+'<br><b>'+E(d.name)+':</b> '+E(d.intro[1])+'</p>'+d.lines.map((s,j)=>'<p><b>'+E(labels[j])+'</b><br><b>Interviewer:</b> '+E(d.questions[j])+'<br><b>'+E(d.name)+':</b> '+E(s)+'</p>').join('')));
- Array.from({length:7},(_,j)=>{$('field'+j).oninput=e=>{box[j]=e.target.value;delete st.p[i];e.target.classList.remove('good','miss');$('status').textContent='';save()}});
- btn('check',()=>{let n=0,done=0;d.answers.forEach((v,j)=>{const f=$('field'+j), has=Boolean(norm(f.value)),ok=has&&answerOK(f.value,v);done+=Number(has);n+=Number(ok);f.classList.toggle('good',ok);f.classList.toggle('miss',has&&!ok)});$('status').textContent=done===0?'Listen and enter at least one answer.':n+' / 7 correct'+(done<7?' · '+(7-done)+' blank':'');if(done){st.p[i]=n;save()}});
+ Array.from({length:d.answers.length},(_,j)=>{
+   const f=$('field'+j);
+   f.oninput=e=>{box[j]=e.target.value;delete st.p[i];f.classList.remove('good','miss');f.removeAttribute('aria-invalid');status.hidden=true;save()};
+   f.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();f.blur();checkAnswers()}};
+ });
+ btn('check',checkAnswers);
  btn('key',()=>{keys=!keys;$('key').textContent=keys?'Hide key':'Show key';d.answers.forEach((_,j)=>{$('key'+j).hidden=!keys})});
  btn('prevStory',()=>i>0?choose(i-1):$('home').click());
  btn('nextStory',()=>i<D.length-1?choose(i+1):$('home').click());
