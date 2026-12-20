@@ -108,7 +108,7 @@ body:has(#p-hw:not([hidden])) main{padding:4px 8px;gap:4px}body:has(#p-hw:not([h
 #p-hw .hwl-badge{font-size:10px!important;line-height:1.1!important;padding:2px 6px!important;margin:2px 0 0!important;width:auto!important;align-self:flex-start!important}
 #hw-todo{padding-top:2px}#hw-todo summary{cursor:pointer;display:inline-block;background:#fff4df;border:1px solid #e8c98c;color:#8a5a00;border-radius:7px;padding:5px 11px;font-size:13px;font-weight:700}#hw-todo summary::before{content:"▸ ";}#hw-todo[open] summary::before{content:"▾ ";}#hw-todo[open] .hwcards{margin-top:5px}#hw-archive{border-top:1px solid var(--line);padding-top:4px}#hw-archive summary{cursor:pointer;display:inline-block;background:#e6eeea;border:1px solid #b9cdc3;color:#24594c;border-radius:7px;padding:5px 11px;font-size:13px;font-weight:700}#hw-archive summary::before{content:'▸ ';}#hw-archive[open] summary::before{content:'▾ ';}#hw-archive[open] .hwcards{margin-top:5px}
 @media(max-width:1000px){#p-hw .hwcards{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){#p-hw .hwcards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){#p-hw .hwcards{grid-template-columns:1fr}}
-</style><style>#p-hw .hw-todo-label{display:inline-flex;align-self:flex-start;border:1px solid #e8c98c;background:#fff4df;color:#8a5a00;border-radius:6px;padding:2px 6px;font-size:10px!important;font-weight:800;line-height:1.2;margin-top:2px}#p-hw .lc:has(.hwl-badge)>.hw-todo-label{display:none!important}</style></head>
+</style><style>#p-hw .hw-todo-label{display:inline-flex;align-self:flex-start;border:1px solid #e8c98c;background:#fff4df;color:#8a5a00;border-radius:6px;padding:2px 6px;font-size:10px!important;font-weight:800;line-height:1.2;margin-top:2px}#p-hw .lc:has(.hwl-badge)>.hw-todo-label{display:none!important}#p-hw .hw-received{background:#e8f5ef;color:#186542;border-color:#aad0b9}#p-hw .hw-partial{background:#eaf1fa;color:#264e78;border-color:#b9cde6}#hw-receipt-status:empty{display:none}</style></head>
 <body>
 <header class="bar"><a class="home" href="index.html">ЕГЭ 2027 · К <span>· английский</span></a></header>
 <main>
@@ -169,7 +169,7 @@ body:has(#p-hw:not([hidden])) main{padding:4px 8px;gap:4px}body:has(#p-hw:not([h
   </section>
 
   <section class="pane" id="p-hw" hidden>
-    <h2>Homework</h2>
+    <h2>Homework</h2><p id="hw-receipt-status" role="status" class="note">Проверяю, какие работы получил учитель…</p>
     <details id="hw-todo" open><summary>To do <span id="hw-todo-count"></span></summary><div class="hwcards" id="hw-current">
       <a class="lc" style="--c:#165752" href="../ege-951-952/katya.html?v=1"><b>Exam · 951 / 952</b></a>
       <a class="lc" style="--c:#165752" href="education-revision-20261218.html?v=1"><b>Education Revision</b></a>
@@ -189,7 +189,7 @@ body:has(#p-hw:not([hidden])) main{padding:4px 8px;gap:4px}body:has(#p-hw:not([h
       <a class="lc" style="--c:#8f4d7c" href="mock1.html?v=2"><i>Пробник ЕГЭ 2027 · Вариант 1</i><b>Аудирование 3–9</b><span>Интервью, 7 вопросов, запись звучит дважды. В конце – «Отправить учителю на проверку».</span></a>
       <a class="lc" style="--c:#c28a12" href="home1.html?v=41"><i>Диагностика · домашняя часть</i><b>Аудирование, чтение, письмо</b><span>Аудирование 1–9, чтение 10 и 12–18, письмо 37 и 38. В конце – «Отправить учителю на проверку».</span></a>
     </div>
-  </details><details id="hw-archive" hidden><summary>Выполнено <span id="hw-count"></span></summary><div class="hwcards" id="hw-completed"></div></details>
+  </details><details id="hw-archive" open hidden><summary>✓ Done <span id="hw-count"></span></summary><div class="hwcards" id="hw-completed"></div></details>
   </section>
 
   <section class="pane tonly" id="p-check" hidden>
@@ -226,29 +226,75 @@ const openHomeworkFromLink = () => {
 window.addEventListener('hashchange', openHomeworkFromLink);
 openHomeworkFromLink();
 HWLock.hub([
- {sel:'a[href^="education-exam-practice.html"]',id:'katya-ege:education-skills-2026-11',card:'.lc'},
- {sel:'a[href^="diagnostic-part1.html"]',id:'katya-ege:diagnostic-part1',card:'.lc'},
- {sel:'a[href^="statgrad-20261205.html"]',id:'katya-ege:statgrad-20261205',card:'.lc,.stepc'},
  {sel:'a[href^="lesson1.html"][href*="#5"],a[href^="lesson1.html"][href*="#6"],a[href^="lesson1.html"][href*="#7"],a[href^="lesson1.html"][href*="#8"]',id:'katya-ege:lesson1',card:'.lc,.stepc',todo:false},
- {sel:'a[href^="hw1118.html"]',id:'katya-ege:hw1118',card:'.lc,.stepc'},
- {sel:'a[href^="write-hw1113.html"]',id:'katya-ege:write-hw1113',card:'.lc,.stepc'},
- {sel:'a[href^="family-hw.html"]',id:'katya-ege:family-hw',card:'.lc,.stepc'},
- {sel:'a[href^="family-week4-homework.html"]',id:'katya-ege:family-week4-homework',card:'.lc,.stepc'},
- {sel:'a[href^="home1.html"]',id:'katya-ege:home1',card:'.lc,.stepc'},
- {sel:'a[href^="mock1.html"]',id:'katya-ege:mock1',card:'.lc,.stepc'},
  {sel:'a[href*="lessonw1.html"][href$="#h"],a[href*="lessonw1.html"][href$="#m"]',id:'katya-ege:lessonw1',card:'self',todo:false}
 ]);
 </script><script src="../shared/page-label.js?v=20261104"></script>
 <script>document.querySelectorAll('a[data-statgrad-direct]').forEach(a=>a.addEventListener('click',e=>{if(a.getAttribute('aria-disabled')!=='true')e.stopPropagation()}));</script>
 <script>
 (function(){
-const current=document.getElementById('hw-current'),archive=document.getElementById('hw-archive'),completed=document.getElementById('hw-completed'),count=document.getElementById('hw-count');
-const cards=Array.from(current.querySelectorAll(':scope > a.lc'));
-let scheduled=false;
-function arrange(){scheduled=false;cards.forEach(card=>{const done=card.dataset.hwState==='done'||card.classList.contains('hwl-closed');const target=done?completed:current;if(card.parentElement!==target)target.appendChild(card);let badge=card.querySelector('.hw-todo-label');if(!done&&!card.querySelector('.hwl-badge')){if(!badge){badge=document.createElement('span');badge.className='hw-todo-label';badge.textContent='To do';card.appendChild(badge);}}else if(badge)badge.remove();});const todoCount=document.getElementById('hw-todo-count');const todoLabel='('+current.children.length+')';if(todoCount.textContent!==todoLabel)todoCount.textContent=todoLabel;const n=completed.children.length;archive.hidden=n===0;const label='('+n+')';if(count.textContent!==label)count.textContent=label;}
-function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(arrange);}}
-new MutationObserver(schedule).observe(document.getElementById('p-hw'),{subtree:true,attributes:true,attributeFilter:['data-hw-state','class'],childList:true});
-arrange();window.addEventListener('pageshow',schedule);
+const cfg={"url":"https://lzxcmrlubhjfdhtqvqzt.supabase.co","key":"sb_publishable_PmyZRwzWne8lqprej4XJQA_XiujtjEI"}, prefix='katya-ege:';
+const single={"education-revision-20261218.html":"education-revision-20261218","statgrad-20261205.html":"statgrad-20261205","education-vocabulary.html":"educationvocabulary","homework-reading-20261203.html":"hw1203reading","education-exam-practice.html":"education-skills-2026-11","hw1122.html":"hw1122","diagnostic-part1.html":"diagnostic-part1","hw1118.html":"hw1118","write-hw1113.html":"write-hw1113","family-hw.html":"family-hw","family-week4-homework.html":"family-week4-homework","mock1.html":"mock1","home1.html":"home1"};
+const groups={
+ 'katya.html':['ege-951-952:951','ege-951-952:952'],
+ 'exam-20261216.html':[['g',1,10],['wf',1,10],['v',11,15]].flatMap(([k,a,b])=>Array.from({length:b-a+1},(_,i)=>'exam-20261216:'+k+(a+i)))
+};
+function statusFor(name,index){
+ if(groups[name]){
+  const n=groups[name].filter(id=>index.full.has(id)).length;
+  return [n,groups[name].length];
+ }
+ const id=single[name];if(!id)return null;
+ if(index.full.has(id))return [1,1];
+ const p=index.parts.get(id);
+ return p?[p.ids.size,p.total]:[0,1];
+}
+function buildIndex(rows){
+ const full=new Set(),parts=new Map();
+ for(const row of rows){
+  const id=typeof row?.test_id==='string'?row.test_id:'';
+  if(!id.startsWith(prefix))continue;
+  const short=id.slice(prefix.length), m=short.match(/^(.*)~p(\d+)$/);
+  if(!m){full.add(short);continue}
+  const p=parts.get(m[1])||{ids:new Set(),total:0};
+  const t=String(row.test_title||'').match(/\((\d+)\s*\/\s*(\d+)\)\s*$/);
+  p.ids.add(m[2]);if(t)p.total=Math.max(p.total,+t[2]);parts.set(m[1],p);
+ }
+ return {full,parts};
+}
+const current=document.getElementById('hw-current'),archive=document.getElementById('hw-archive'),completed=document.getElementById('hw-completed'),cards=Array.from(current.querySelectorAll(':scope > a.lc'));
+const notice=document.getElementById('hw-receipt-status');
+function render(index){
+ for(const card of cards){
+  const name=new URL(card.href).pathname.split('/').pop();
+  const s=index?statusFor(name,index):null;
+  const done=!!(s&&s[1]&&s[0]>=s[1]);
+  const target=done?completed:current;
+  if(card.parentElement!==target)target.appendChild(card);
+  let badge=card.querySelector('.hw-todo-label');
+  const label=done?'✓ Done':s?.[0]?'Sent · '+s[0]+(s[1]?'/'+s[1]:''):s?'To do':'';
+  if(!label){badge?.remove();continue}
+  if(!badge){badge=document.createElement('span');card.appendChild(badge)}
+  badge.className='hw-todo-label'+(done?' hw-received':s[0]?' hw-partial':'');
+  if(badge.textContent!==label)badge.textContent=label;
+ }
+ document.getElementById('hw-todo-count').textContent='('+current.children.length+')';
+ archive.hidden=completed.children.length===0;
+ document.getElementById('hw-count').textContent='('+completed.children.length+')';
+}
+let busy=false, latest=null;
+async function sync(){
+ if(busy)return;busy=true;
+ try{
+  const res=await fetch(cfg.url+'/rest/v1/rpc/get_arina_done',{method:'POST',headers:{apikey:cfg.key,Authorization:'Bearer '+cfg.key,'Content-Type':'application/json','Content-Profile':'public'},body:'{}',signal:AbortSignal.timeout(8000)});
+  if(!res.ok)throw Error('Status unavailable');
+  const rows=await res.json();if(!Array.isArray(rows))throw Error('Invalid status');
+  latest=buildIndex(rows);render(latest);notice.textContent='';
+ }catch{notice.textContent='Не удалось обновить статусы. Обновите страницу, чтобы повторить.'}
+ finally{busy=false}
+}
+render(null);sync();window.addEventListener('pageshow',e=>{if(e.persisted)sync()});
+window.addEventListener('focus',sync);
 })();
 </script></body>
 </html>
