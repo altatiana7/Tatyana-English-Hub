@@ -179,6 +179,28 @@ ol.hunt{padding-left:2.1em}
   .bar .steps {order:1;flex:0 0 100%;min-width:0;justify-content:center;flex-wrap:wrap}
   .bar .steps i {display:none}
 }
+
+/* Short video + tasks, side by side on the teaching screen. */
+.fruit-clip,.fruit-tasks{min-width:0;color:#10233f}
+.fruit-clip{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.fruit-clip iframe{width:100%;flex:1;min-height:170px;border:0;border-radius:12px;background:#10233f}
+.fruit-clip a,.fruit-tasks summary{color:#145c94;font-weight:800}
+.fruit-clip .fruit-link{font-size:14px;line-height:1.2}
+.fruit-tasks{display:grid;align-content:start;gap:6px;font-size:clamp(15px,1.3vw,19px);line-height:1.28}
+.fruit-tasks p,.fruit-tasks details{margin:0;padding:7px 9px;border-radius:9px;background:#eef6fc}
+.fruit-tasks details>div{padding-top:5px}
+.fruit-tasks summary{cursor:pointer}
+.fruit-tasks strong{color:#0a6070}
+@media(min-width:860px) and (max-height:700px){
+ .sheet:has(.fruit-clip){margin-inline:clamp(14px,1.8vw,26px)}
+ .sheet:has(.fruit-clip) .work{padding:7px 10px 6px;gap:6px}
+ .sheet:has(.fruit-clip) .hint{font-size:18px;line-height:1.2}
+ .sheet:has(.fruit-clip) .hint small{font-size:14px;line-height:1.2}
+ .sheet:has(.fruit-clip) .act.panel{padding:5px 8px;gap:4px}
+ .fruit-tasks{gap:4px;font-size:15px}
+ .fruit-tasks p,.fruit-tasks details{padding:5px 7px}
+}
+@media(max-width:859px){.fruit-clip iframe{flex:none;aspect-ratio:16/9;height:auto}}
 </style>
 </head>
 <body>
@@ -328,6 +350,17 @@ const STEPS=[
   {q:'Latin was the language of …',o:['the Roman Empire','ancient China','the Vikings'],a:'the Roman Empire'},
   {q:'Athlete, athlète, atleta: what does this show?',o:['Languages share and borrow words','These languages are the same','English has no words of its own'],a:'Languages share and borrow words'},
   {q:'Kwaheri! Zàijiàn! At the end of the video people say …',o:['hello','sorry','goodbye'],a:'goodbye'}]}]},
+{stage:'Video',title:'The Fruit Language · Nas Daily',hint:'Predict → watch → prove it. <small>First give your guess. Then listen for two words that mean more than food.</small>',cols:'1.2fr 1fr',
+ acts:[
+ {type:'read',label:'Watch · The Fruit Language',html:`<div class="fruit-clip"><iframe title="The Fruit Language — Nas Daily" src="https://www.youtube-nocookie.com/embed/C07QTOrgsvk" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><div class="fruit-link"><a href="https://www.youtube.com/watch?v=C07QTOrgsvk" target="_blank" rel="noopener">Open on YouTube ↗</a></div></div>`},
+ {type:'read',label:'Predict · listen · speak',html:`<div class="fruit-tasks">
+ <p><strong>1 · Before watching.</strong> In Peruvian Spanish, can a food word describe a test? Make a guess: which word could mean “easy”: <i>papaya</i> or <i>yuca</i>?</p>
+ <p><strong>2 · While watching.</strong> Listen for two clues. Which word means “easy”? Which means “difficult”?</p>
+ <p><strong>3 · Test your answer.</strong> Leo finished in two minutes. Mia got stuck on every question. Whose test was <i>papaya</i>? Whose was <i>yuca</i>? Explain why.</p>
+ <p><strong>4 · Make it yours.</strong> Give a food word a new meaning at school. Say: “We call it ___ when ___. For example, ___.”</p>
+ <details><summary>Check answers</summary><div>2. <i>Papaya</i> = easy; <i>yuca</i> = difficult. 3. Leo’s test was <i>papaya</i>; Mia’s was <i>yuca</i>. <a href="https://diperu.apl.org.pe/buscar?entrada=5277" target="_blank" rel="noopener">Learner’s source</a> · <a href="https://www.asale.org/damer/yuca" target="_blank" rel="noopener">Dictionary</a>.</div></details>
+ <details><summary>Video unavailable? Use the reading clue</summary><div>These words are not always about food. After an easy task, someone in Peru might call it <i>papaya</i>. If a task was hard, they might call it <i>yuca</i>. Read this once, cover it, then do tasks 2–4.</div></details></div>`}
+ ]},
 {stage:'Plurilingual',title:'What is plurilingualism?',hint:'Read and explain the difference between multilingual and plurilingual in your own words. <small>Then listen to the question and answer: you are plurilingual too!</small>',cols:'1.2fr 1fr',
  acts:[
  {type:'read',title:'Plurilingual',html:PLUR_HTML},
