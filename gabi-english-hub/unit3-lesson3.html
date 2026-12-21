@@ -157,6 +157,28 @@ ol.hunt{padding-left:2.1em}
   .sheet:has(.adv) .bomb-start h3 {font-size: 23px; margin: 4px 0}
   .sheet:has(.adv) .bomb-start p {font-size: 15px; line-height: 1.25; margin: 0 0 7px}
 }
+
+/* Fit the teaching area to the current window without forcing fullscreen. */
+@media (min-width: 860px) {
+  body {height:100dvh;width:100%;min-width:0}
+  .bar {padding-inline:clamp(16px,2.1vw,30px);gap:10px}
+  .bar .steps {gap:clamp(3px,.4vw,6px)}
+  .bar .steps i {width:clamp(3px,.55vw,8px)}
+  .bar .chip {width:clamp(25px,2.55vw,34px);height:clamp(25px,2.55vw,34px)}
+  .sheet:has(.adv) {margin-inline:clamp(14px,1.8vw,26px)}
+  .sheet:has(.adv) .acts,.sheet:has(.adv) .act.panel {min-width:0}
+}
+@media (min-width: 1120px) and (max-height: 700px) {
+  .sheet:has(.adv) .adv .page {font-size:clamp(16px,1.33vw,18px);line-height:1.41}
+}
+@media (min-width: 860px) and (max-height: 700px) {
+  .sheet:has(.adv) .bomb-start {margin:0;align-content:start;padding-top:clamp(10px,4vh,24px)}
+}
+@media (max-width: 859px) {
+  .bar {height:auto;min-height:48px;flex-wrap:wrap;padding:6px 10px}
+  .bar .steps {order:1;flex:0 0 100%;min-width:0;justify-content:center;flex-wrap:wrap}
+  .bar .steps i {display:none}
+}
 </style>
 </head>
 <body>
