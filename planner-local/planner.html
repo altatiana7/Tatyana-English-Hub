@@ -56,6 +56,7 @@ textarea{width:100%;min-height:300px;border:1px solid var(--line);border-radius:
       <span id="saveStatus" class="status">Готово</span>
       <button onclick="toggleSchool()" id="schoolBtn">Школьное расписание</button>
       <button onclick="pickDataFile()" id="fileBtn">В файл…</button>
+      <button onclick="pickScheduleSync()" id="dotSyncBtn" title="Только расписание и заметки, без оплат">Dot Sync…</button>
       <button onclick="pickBackupFolder()" id="copiesBtn">Копии…</button>
       <button onclick="downloadBackup()">Backup</button>
       <button onclick="document.getElementById('restoreFile').click()">Restore</button>
@@ -191,6 +192,7 @@ function saveLocal(){
   }catch(e){}
   setStatus('Сохранено');
   queueFileSave();
+  queueScheduleSync();
 }
 
 function renderSchedule(){
@@ -442,6 +444,62 @@ function applyState(state){
 const HAS_FS = !!(window.showSaveFilePicker && window.showDirectoryPicker);
 const FS_DB = 'tatyana-planner-fs', FS_STORE = 'handles';
 let dataHandle = null, backupDirHandle = null, fileTimer = null, backupDay = '';
+let scheduleSyncHandle = null, scheduleSyncTimer = null, scheduleSyncChain = Promise.resolve();
+const hadLocalScheduleAtStart = !!localStorage.getItem(STORE);
+
+function scheduleSnapshot(){
+  const safeSchedule={};
+  Object.keys(schedule).forEach(function(k){
+    if(/^[sp]\|\d+\|[0-6]$/.test(k)) safeSchedule[k]=String(schedule[k]??'');
+  });
+  return {version:1,exported_at:new Date().toISOString(),timezone:'Asia/Yekaterinburg',
+    days:DAYS.slice(),personal_times:PERSONAL_TIMES.slice(),school_times:SCHOOL_TIMES.slice(),
+    schedule:safeSchedule,notes:String(notes??'')};
+}
+function writeScheduleSnapshot(){
+  if(!scheduleSyncHandle) return Promise.resolve(false);
+  const handle=scheduleSyncHandle;
+  const snapshot=JSON.stringify(scheduleSnapshot(),null,2);
+  scheduleSyncChain=scheduleSyncChain.catch(function(){}).then(async function(){
+    if(handle!==scheduleSyncHandle) return false;
+    const w=await handle.createWritable();
+    try { await w.write(snapshot); await w.close(); }
+    catch(e){try{await w.abort();}catch(_){} throw e;}
+    document.getElementById('dotSyncBtn').textContent='Dot Sync ✓';
+    return true;
+  }).catch(function(){
+    document.getElementById('dotSyncBtn').textContent='Dot Sync…';
+    setStatus('Dot Sync: выберите файл заново');
+    return false;
+  });
+  return scheduleSyncChain;
+}
+function queueScheduleSync(){
+  if(!scheduleSyncHandle) return;
+  clearTimeout(scheduleSyncTimer);
+  scheduleSyncTimer=setTimeout(writeScheduleSnapshot,900);
+}
+async function pickScheduleSync(){
+  if(!window.showSaveFilePicker){setStatus('Dot Sync доступна в Chrome/Edge на компьютере');return;}
+  try{
+    const h=await window.showSaveFilePicker({suggestedName:'schedule.json',
+      types:[{description:'Расписание и заметки (без финансов)',accept:{'application/json':['.json']}}]});
+    scheduleSyncHandle=h;
+    await fsPut('scheduleSync',h);
+    await writeScheduleSnapshot();
+  }catch(e){if(e.name!=='AbortError')setStatus('Не удалось выбрать файл Dot Sync');}
+}
+async function initScheduleSync(){
+  if(!hadLocalScheduleAtStart) return;
+  const h=await fsGet('scheduleSync');
+  if(!h) return;
+  if(await h.queryPermission({mode:'readwrite'})==='granted'){
+    scheduleSyncHandle=h;
+    await writeScheduleSnapshot();
+  }else{
+    setStatus('Dot Sync: подтвердите файл');
+  }
+}
 
 function fsDb(){
   return new Promise(function(res, rej){
@@ -584,7 +642,7 @@ const now=new Date();
 const ym=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
 if(document.getElementById('payFilterMonth')) document.getElementById('payFilterMonth').value=ym;
 syncStudentsFromSchedule();
-initFiles().then(function(){saveLocal();renderStudents();});
+initFiles().then(function(){saveLocal();renderStudents();return initScheduleSync();}).catch(function(){});
 let dirty=false;
 document.addEventListener('input',function(){dirty=true});
 document.addEventListener('change',function(){dirty=true});
