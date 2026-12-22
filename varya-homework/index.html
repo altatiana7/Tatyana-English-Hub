@@ -58,6 +58,7 @@ main.wrap:has(.footpair){padding-bottom:10px}
 @media(max-width:365px){.assignment-info{font-size:13px}}
 @media(max-width:440px){.assignment-info span:last-child{font-size:13px;line-height:1.4}.assignment-info span:last-child svg{flex-shrink:0}}
 .race-new{display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;margin:0 0 12px;padding:12px clamp(14px,2vw,24px);background:#f3efff;border-color:#d6c9ff}.race-new h2{margin:2px 0;font-size:clamp(20px,3vw,26px)}.race-new p{margin:2px 0;font-size:15px}.race-new .row{margin:0}.race-facts a{font-size:13px}.race-facts h3{margin:0}
+.current-homework{margin:9px 0 16px}.current-title{gap:8px;flex-wrap:wrap;font-size:15px;color:#433d79;padding:4px 2px 8px}.current-title strong{font-size:clamp(16px,1.4vw,20px)}.current-title span{font-size:14px;font-weight:700}.current-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.current-grid .race-new{margin:0;min-width:0;padding:13px 15px;align-items:center}.current-grid h2{font-size:clamp(20px,2vw,25px)}.current-grid .quant-new{background:#e8f7ed;border-color:#bde6c8}.current-grid .quant-new .stamp{color:#246344}.current-grid .quant-new .primary{background:#2e7953}.older-heading{font-size:14px;font-weight:700;color:#625b87;letter-spacing:.02em;margin:0 0 7px}.current-grid .btn{min-height:42px;padding:10px 15px}@media(max-width:680px){.current-grid{grid-template-columns:1fr;gap:8px}.current-grid .race-new{padding:9px 12px}.current-grid .race-new h2{font-size:20px}.current-homework{margin-bottom:12px}}
 </style></head>
 <body><header class="top"><div class="wrap between" id="top"></div></header>
 <div id="warn" role="status" hidden class="warning">Browser storage is unavailable. Enable storage to save your attempt.</div>
@@ -115,6 +116,8 @@ function page(title,body,tab=1,back='home()',backText='Home'){
 
 const taskID='varya:prepare2-u7-10-ski-trip-v1', oldID='varya:prepare2-u10-gift', oldKey='varya-homework-unit10-v1';
 const raceID='varya:prepare2-u11-night-ski-race-20261221';
+const quantID='varya:prepare2-quantifiers-test-20261222';
+const quantBank=[["There are just ___ empty seats on the bus — three, to be exact.","a few","a bit of","much","Seats are countable. A few means a small positive number."],["We only need ___ butter for this sandwich, not a whole pack.","a bit of","a few","many","Butter is uncountable; a bit of means a small amount."],["How ___ glasses should I put on the table for the party?","many","much","a lot of","How many goes with plural countable nouns."],["How ___ water is there in your bottle?","much","many","a few","How much goes with uncountable nouns."],["The library has ___ books — more than ten thousand!","a lot of","a bit of","a few","A lot of describes a large number."],["There isn't ___ bread in the cupboard. The bread bag is empty.","any","some","a few","Any is used in this negative sentence."],["Would you like ___ soup for lunch?","some","many","a few","Some is natural in an offer."],["The art project needs ___ paper — fifty sheets, at least.","a lot of","a bit of","many","A lot of works with an uncountable noun and means a large amount."],["Have you got ___ spare pencils? I left mine at home.","any","much","a bit of","Any is natural in an open question with a plural noun."],["We haven't got ___ eggs. We've only got two, but the recipe needs six.","many","any","a bit of","Not many means a small number. Not any would mean zero."]];
 const raceBank=[["Liv counts three spare headlamps. “We’ve got ___ spare headlamps,” she says.","a few","a bit of","much","Headlamps are countable. A few means a small number."],["“How ___ batteries does each lamp need?” asks Liv.","many","a lot of","a bit of","Use how many with plural countable nouns."],["It snowed all day. There’s ___ snow on the trail now, not just a thin layer.","a lot of","many","a few","Snow is uncountable. A lot of describes a large amount."],["The coach adds ___ wax to the skis. A tiny amount is enough.","a bit of","many","a few","Wax is uncountable here. A bit of means a small amount."],["At the bag check, Liv notices she hasn’t got ___ safety pins for her race number.","any","a few","a bit of","Use any in this negative sentence."],["“Would you like ___ hot tea before we go?” her teammate asks.","some","many","a few","Some is natural in an offer. Tea is uncountable here."],["“Are there ___ dry gloves in the kit bag?” Liv asks. Her teammate finds two.","any","a bit of","a lot","Use any in this open question."],["The new batteries work! There aren’t ___ people at the start yet. Liv can see only three.","many","any","a bit of","Not many means the number is small; not any would mean zero."],["After the race, Liv has only five minutes to pack. She has ___ time, but not much.","a bit of","a lot of","a few","Time is uncountable. Five minutes is a small amount in this situation."],["Liv opens her bag. “I brought ___ dry clothes, so we can get changed.”","some","any","a bit of","Use some in this positive statement."]];
 const short=['Trip','Places','Clothes','Shopping'];
 let nowTask=taskID,unit=0,view='home',busy=false,chosen=-1,answerOrder=[],pendingCheck=null,onlineChecked=false;
@@ -133,7 +136,7 @@ function persist(id,d){
  try{localStorage.setItem(keyOf(id),JSON.stringify(d));return true}
  catch{document.getElementById('warn').hidden=false;return false}
 }
-function questions(id){return id===raceID?raceBank:id===taskID?bank:hw}
+function questions(id){return id===quantID?quantBank:id===raceID?raceBank:id===taskID?bank:hw}
 const cnt=d=>d.a.filter(Boolean).length;
 function storeSent(id){let row=record(id);row.sent=true;persist(id,row)}
 async function checkRemote(){
@@ -144,7 +147,7 @@ async function checkRemote(){
    if(!r.ok)throw Error();
    const rows=await r.json();if(!Array.isArray(rows))throw Error();
    const ids=new Set(rows.map(x=>typeof x==='string'?x:x.test_id));
-   for(const id of [taskID,oldID,raceID])if(ids.has(id))storeSent(id);
+   for(const id of [taskID,oldID,raceID,quantID])if(ids.has(id))storeSent(id);
    onlineChecked=true;return true
   }catch{onlineChecked=false;return false}
  })();
@@ -155,8 +158,11 @@ function home(){
  const row=record(taskID),n=cnt(row),sent=row.sent,finished=sent||n===40;
  const race=record(raceID),rn=cnt(race),raceLabel=race.sent?'Submitted':rn===10?'Check delivery':rn?'Continue':'Start';
  const raceCTA=btn(raceLabel,'start(0,raceID)','primary',race.sent?'tick':'arrow');
+ const quant=record(quantID),qn=cnt(quant),quantLabel=quant.sent?'Submitted':qn===10?'Check delivery':qn?'Continue':'Start test';
+ const quantCTA=btn(quantLabel,'start(0,quantID)','primary',quant.sent?'tick':'arrow');
+ const completed=Number(race.sent)+Number(quant.sent);
  const label=sent?'Submitted':finished?'Check delivery':n?'Continue':'Start homework';
- show(`<div class="assignment-info" lang="en-GB"><span>${ic('calendar')}Homework · <time datetime="2026-12-14">14 December 2026</time></span><span>${ic('book')}Lessons on Mondays at 15:00 and Fridays at 14:00</span></div><section class="panel race-new" id="ski-race"><div><div class="stamp">21 December · New homework</div><h2>The Night Ski Race</h2><p>Race kit, headlamps and ten minutes of grammar.</p></div><div class="row">${raceCTA}</div></section><section class="hero"><div class="eyebrow"><span class="tag">${ic('book')}Prepare 2</span>Units 7–10</div>
+ show(`<div class="assignment-info" lang="en-GB"><span>${ic('calendar')}Current homework · <time datetime="2026-12-21">21–22 December 2026</time></span><span>${ic('book')}Lessons on Mondays at 15:00 and Fridays at 14:00</span></div><section class="current-homework" aria-label="Current homework"><div class="between current-title"><strong>Latest homework · Required</strong><span>${completed===2?'Both tasks submitted':completed+' / 2 tasks submitted'}</span></div><div class="current-grid"><article class="panel race-new" id="ski-race"><div><div class="stamp">Task 1 · Story</div><h2>The Night Ski Race</h2><p>10 questions · ${race.sent?'Done':rn+' / 10'}</p></div><div class="row">${raceCTA}</div></article><article class="panel race-new quant-new" id="quantifiers"><div><div class="stamp">Task 2 · Required grammar test</div><h2>Quantifiers</h2><p>10 new questions · ${quant.sent?'Done':qn+' / 10'}</p></div><div class="row">${quantCTA}</div></article></div></section><div class="older-heading">Earlier homework · 14 December</div><section class="hero"><div class="eyebrow"><span class="tag">${ic('book')}Prepare 2</span>Units 7–10</div>
  <h1>The ski trip</h1><p>One attempt. Your answers go to your teacher.</p>
  <div class="row">${btn(label,finished?'report()':'start()','primary',sent?'tick':'arrow')}<div class="label">${ic('clock')}20 min</div></div></section>
  <div class="between zone"><h2>Homework</h2><div class="row">${track(sent?40:n,40)}${sent?'Sent to teacher':n+' of 40 answered'}</div></div>
@@ -168,6 +174,13 @@ function start(i,id=taskID){
  if(busy)return;
  nowTask=id;let row=record(id);
  if(row.sent||cnt(row)===questions(id).length)return report(id);
+ if(id===quantID){
+  unit=0;
+  if(cnt(row))return begin();
+  view='intro';
+  page('Quantifiers · Grammar test',`<div class="grid"><section class="panel stack"><div class="stamp">Required · Unit 11</div><h2>Grammar Check</h2><p>Choose the best phrase to complete each sentence. There are ten questions and you have one attempt. Confirmed answers cannot be changed. Your work is sent automatically after question 10.</p><div class="row">${btn('Start test','begin()','primary','arrow')}</div></section><aside class="panel stack"><h3>10 questions · 5 minutes</h3><p>Read the whole sentence before you choose.</p></aside></div>`,0);
+  return;
+ }
  if(id===raceID){
   unit=0;
   if(cnt(row))return begin();
@@ -193,14 +206,14 @@ async function begin(){
  task()
 }
 function task(){
- const d=record(nowTask),list=questions(nowTask),isOld=nowTask===oldID,isRace=nowTask===raceID;
+ const d=record(nowTask),list=questions(nowTask),isOld=nowTask===oldID,isRace=nowTask===raceID,isQuant=nowTask===quantID;
  if(d.sent||cnt(d)===list.length)return report(nowTask);
  let first=isOld?0:unit*10;
  let j=list.findIndex((q,k)=>k>=first&&k<first+10&&!d.a[k]);
  if(j===-1)return report(nowTask);
  view='task';pos=j;chosen=-1;answerOrder=shuffle(list[j].slice(1,4));
- page(isRace?'The Night Ski Race':isOld?'A gift for a skier':units[unit],`<div class="grid"><section class="panel stack"><div class="between"><b>Unit ${isRace?11:isOld?10:unit+7} · ${j%10+1} / 10</b><span class="mini">One attempt</span></div>${track(j%10,10)}<h2 class="topic">${list[j][0]}</h2><div class="stack snug">${answerOrder.map((o,b)=>`<button class="answer" aria-pressed="false" onclick="pick(${b})"><span>${'ABC'[b]}</span>${o}</button>`).join('')}</div><div class="between">${btn('Pause','home()','outline')}<button class="btn primary" id="commitAnswer" disabled onclick="confirmAnswer()">${cnt(d)===list.length-1?'Confirm & send':'Confirm'} ${ic('arrow')}</button></div></section>
- <aside class="panel stack"><h3>${cnt(d)} / ${list.length} confirmed</h3>${track(cnt(d),list.length)}<p>Check your choice before you confirm. Your teacher will receive your answers after the last question.</p>${!isOld&&!isRace?units.map((u,i)=>`<div class="between mini"><b>${i+7} · ${u}</b>${d.a.slice(10*i,10*i+10).filter(Boolean).length}/10</div>`).join(''):''}</aside></div>`,0)
+ page(isQuant?'Quantifiers · Grammar test':isRace?'The Night Ski Race':isOld?'A gift for a skier':units[unit],`<div class="grid"><section class="panel stack"><div class="between"><b>Unit ${isRace||isQuant?11:isOld?10:unit+7} · ${j%10+1} / 10</b><span class="mini">One attempt</span></div>${track(j%10,10)}<h2 class="topic">${list[j][0]}</h2><div class="stack snug">${answerOrder.map((o,b)=>`<button class="answer" aria-pressed="false" onclick="pick(${b})"><span>${'ABC'[b]}</span>${o}</button>`).join('')}</div><div class="between">${btn('Pause','home()','outline')}<button class="btn primary" id="commitAnswer" disabled onclick="confirmAnswer()">${cnt(d)===list.length-1?'Confirm & send':'Confirm'} ${ic('arrow')}</button></div></section>
+ <aside class="panel stack"><h3>${cnt(d)} / ${list.length} confirmed</h3>${track(cnt(d),list.length)}<p>Check your choice before you confirm. Your teacher will receive your answers after the last question.</p>${!isOld&&!isRace&&!isQuant?units.map((u,i)=>`<div class="between mini"><b>${i+7} · ${u}</b>${d.a.slice(10*i,10*i+10).filter(Boolean).length}/10</div>`).join(''):''}</aside></div>`,0)
 }
 function pick(b){chosen=b;document.querySelectorAll('.answer').forEach((el,k)=>{el.classList.toggle('chosen',k===b);el.setAttribute('aria-pressed',String(k===b))});$('#commitAnswer').disabled=false}
 function confirmAnswer(){
@@ -217,15 +230,15 @@ function report(id=taskID){
  let d=record(id),n=cnt(d),list=questions(id),full=n===list.length;
  let title=d.sent?'Sent to your teacher':full?(busy?'Sending…':'Delivery not confirmed'):n?'Saved on this device':'One attempt';
  let note=d.sent?'Your work is closed. You can still use the flashcards and audio.':full?(busy?'Please wait for confirmation.':'Your answers are locked. Reconnect and send the same answers again.'):n?'Your confirmed answers cannot be changed.':'Review the words or start your homework.';
- page('My work',`<div class="grid"><section class="panel stack"><div class="stamp">${id===raceID?'The Night Ski Race':id===taskID?'The ski trip':'A gift for a skier'}</div><h2 role="status">${title}</h2>${track(d.sent?list.length:n,list.length)}<p>${note}</p><div class="row">${d.sent||busy?'':full?btn('Retry delivery','send(nowTask)','primary','arrow'):btn(n?'Continue':'Start homework','start(undefined,nowTask)','primary','arrow')}${btn('Flashcards','cards()','soft','book')}</div></section><aside class="panel stack"><h3>${d.sent?'Completed':n+' / '+list.length+' confirmed'}</h3>${id===taskID?units.map((u,i)=>`<div class="between"><b>${i+7} · ${u}</b>${d.sent?'Done':d.a.slice(10*i,10*i+10).filter(Boolean).length+'/10'}</div>`).join(''):''}
+ page('My work',`<div class="grid"><section class="panel stack"><div class="stamp">${id===quantID?'Quantifiers · Grammar test':id===raceID?'The Night Ski Race':id===taskID?'The ski trip':'A gift for a skier'}</div><h2 role="status">${title}</h2>${track(d.sent?list.length:n,list.length)}<p>${note}</p><div class="row">${d.sent||busy?'':full?btn('Retry delivery','send(nowTask)','primary','arrow'):btn(n?'Continue':'Start homework','start(undefined,nowTask)','primary','arrow')}${btn('Flashcards','cards()','soft','book')}</div></section><aside class="panel stack"><h3>${d.sent?'Completed':n+' / '+list.length+' confirmed'}</h3>${id===taskID?units.map((u,i)=>`<div class="between"><b>${i+7} · ${u}</b>${d.sent?'Done':d.a.slice(10*i,10*i+10).filter(Boolean).length+'/10'}</div>`).join(''):''}
  ${id===taskID&&(record(oldID).sent||cnt(record(oldID)))?btn('Earlier homework','report(oldID)','outline','back'):''}${btn('Grammar guide','guide()','outline','book')}</aside></div>`,3)
 }
 async function deliver(id){
  let d=record(id),qs=questions(id);
  if(d.sent||cnt(d)!==qs.length||!(await checkRemote())||record(id).sent)return;
- const items=qs.map((q,j)=>({number:j+1,unit:id===raceID?11:id===taskID?7+Math.floor(j/10):10,question:q[0],answer:d.a[j],correct:q[1],ok:q[1]===d.a[j],tip:q[4]}));
+ const items=qs.map((q,j)=>({number:j+1,unit:id===raceID||id===quantID?11:id===taskID?7+Math.floor(j/10):10,question:q[0],answer:d.a[j],correct:q[1],ok:q[1]===d.a[j],tip:q[4]}));
  const score=items.filter(x=>x.ok).length;
- const body={p_test_id:id,p_test_title:id===raceID?'Варя · Unit 11 · The Night Ski Race':id===taskID?'Варя · Units 7–10 · The ski trip':'Варя · Unit 10 · A gift for a skier',p_score:score,p_max_score:items.length,p_answers:{score,total:items.length,items},p_details:items};
+ const body={p_test_id:id,p_test_title:id===quantID?'Варя · Unit 11 · Quantifiers Grammar Test':id===raceID?'Варя · Unit 11 · The Night Ski Race':id===taskID?'Варя · Units 7–10 · The ski trip':'Варя · Unit 10 · A gift for a skier',p_score:score,p_max_score:items.length,p_answers:{score,total:items.length,items},p_details:items};
  let r=await fetch(DB+'/rest/v1/rpc/submit_arina_homework',{method:'POST',headers:H,body:JSON.stringify(body),signal:AbortSignal.timeout(20000),keepalive:true});
  if(!r.ok)throw Error();
  let raw=await r.text(),result=raw?JSON.parse(raw):null;
@@ -239,7 +252,7 @@ async function send(id){
 }
 function resumeLocked(){
  if(busy)return;
- for(const id of [taskID,oldID,raceID]){let d=read(keyOf(id));if(d&&!d.sent&&cnt(d)===questions(id).length)return send(id)}
+ for(const id of [taskID,oldID,raceID,quantID]){let d=read(keyOf(id));if(d&&!d.sent&&cnt(d)===questions(id).length)return send(id)}
 }
 addEventListener('online',resumeLocked);
 addEventListener('storage',e=>{if(e.key!==keyOf(nowTask)||busy)return;if(view==='task')task();else if(view==='status')report(nowTask);else if(view==='home')home()});
@@ -280,5 +293,6 @@ function mix(){let x=shuffle(s.order);if(x[0]===s.order[s.idx])x.push(x.shift())
 const tips=`<h3>Quick guide</h3><details><summary>Some or any?</summary><p>We’ve got <b>some</b> hats. Can I have <b>some</b> help?</p><p>We haven’t got <b>any</b> hats. Have you got <b>any</b> gloves?</p></details><details><summary>A few or a bit of?</summary><p>Countable → <b>a few</b> coins, <b>a few</b> pairs.</p><p>Uncountable → <b>a bit of</b> time, <b>a bit of</b> snow.</p></details><details><summary>A lot of</summary><p>Use this for large quantities with both kinds of noun. We have <b>a lot of</b> boots and <b>a lot of</b> work.</p></details>`;
 home();
 if(new URLSearchParams(location.search).get('assignment')==='ski-race')start(0,raceID);
+if(new URLSearchParams(location.search).get('assignment')==='quantifiers')start(0,quantID);
 checkRemote().then(()=>{if(view==='home')home();else if(view==='status'&&!busy)report(nowTask);resumeLocked()});
 </script></body></html>
