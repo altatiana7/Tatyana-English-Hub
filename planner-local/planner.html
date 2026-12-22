@@ -72,7 +72,6 @@ textarea{width:100%;min-height:300px;border:1px solid var(--line);border-radius:
     <button class="tab" data-panel="payments">Payments</button>
     <button class="tab" data-panel="attendance">Attendance</button>
     <button class="tab" data-panel="notes">Notes</button>
-    <button class="tab" data-panel="egetests">EGE Tests</button>
   </div>
 
   <section id="schedule" class="panel active">
@@ -121,17 +120,6 @@ textarea{width:100%;min-height:300px;border:1px solid var(--line);border-radius:
   </section>
   <section id="attendance" class="panel"><div class="notice">Посещаемость сохраняется вместе с остальными данными — в файл планнера.</div></section>
   <section id="notes" class="panel"><div class="card section"><textarea id="notesBox" placeholder="Notes..."></textarea></div></section>
-  <section id="egetests" class="panel">
-    <div class="card section">
-      <div class="cardhead">ЕГЭ • ПРОВЕРКА ТЕСТОВ <small>Teacher only</small></div>
-      <div style="display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin:12px 0">
-        <div class="filterbox" style="width:220px"><label>Код ученика</label><input id="egeResultCode" maxlength="6" autocomplete="off" placeholder="Например: A7K9Q2" style="text-transform:uppercase;font-size:18px;font-weight:900;letter-spacing:.12em"></div>
-        <button class="primary" type="button" onclick="checkEgeCode()">Проверить код</button>
-      </div>
-      <div id="egeCheckStatus" class="notice">Проверка кодов работает только в версии с облаком; здесь она отключена.</div>
-      <div id="egeCheckResult" style="display:none;margin-top:10px"></div>
-    </div>
-  </section>
 </div>
 
 <script>
@@ -624,13 +612,6 @@ function downloadBackup(){
 function restoreBackup(input){
   const file=input.files&&input.files[0];if(!file)return;
   const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);applyState(x.state||x);queueFileSave();setStatus('Восстановлено')}catch(e){alert('Не удалось прочитать файл')}};r.readAsText(file);input.value='';
-}
-
-function checkEgeCode(){
-  const status=document.getElementById('egeCheckStatus');
-  const box=document.getElementById('egeCheckResult');
-  if(box)box.style.display='none';
-  if(status)status.textContent='В локальной версии проверка кодов не работает: она обращалась к облаку. Результаты по-прежнему открываются у учеников на сайте.';
 }
 
 loadLocal();
