@@ -1,4 +1,4 @@
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>My Teaching Hub</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -146,13 +146,17 @@
     border: 1px solid rgba(255,255,255,0.22);
   }
 
+
+/* One hub, three destinations; original destinations and cards preserved. */
+[hidden]{display:none!important}.hub-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:6px auto 16px}.hub-nav a{min-width:145px;text-align:center;padding:11px 22px;border-radius:12px;background:#fff;color:#32372e;text-decoration:none;font-size:15px;font-weight:700;border:1px solid #d5d9ce}.hub-nav a[aria-current=page]{background:#17634d;border-color:#17634d;color:#fff}.hub-nav a:focus-visible{outline:2px solid #158050;outline-offset:3px}.group-label{font-size:.77rem;opacity:.8}.hub-quick{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}.hub-quick a{display:inline-block;margin-top:8px;border-radius:10px;padding:8px 13px;background:#17634d;color:#fff;text-decoration:none;font-size:13px;font-weight:700}.hub-quick a:nth-child(2){background:#874369}.hub-quick a:nth-child(3){background:#585d57}.hub-summary{text-align:center;color:var(--muted);font-size:.79rem;margin:4px 0 10px}.grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.card-title{font-size:.94rem}.card-sub{font-size:.73rem}.card-tag{font-size:.64rem}.group{margin-bottom:14px}.page-header{margin-bottom:4px}.foot-link{display:none}@media(max-width:600px){.hub-nav a{min-width:0;flex:1;padding:9px 5px;font-size:13px}.grid{grid-template-columns:repeat(auto-fill,minmax(148px,1fr))}.hub-quick a{font-size:12px;padding:7px 9px}.card-body{padding:9px}.hub-nav{gap:5px}}
 </style>
 
 <div class="page-header">
-  <h1>Мои сайты</h1>
-  <a href="teacher-inbox.html" style="display:inline-block;margin-top:8px;border-radius:10px;padding:9px 16px;background:#17634d;color:white;text-decoration:none;font-weight:700">Ответы учеников · для учителя</a>
-  <a href="teacher-topic-planner/" style="display:inline-block;margin-top:8px;margin-left:6px;border-radius:10px;padding:9px 16px;background:#874369;color:white;text-decoration:none;font-weight:700">Банк тем учеников</a>
+  <h1>Мой Teaching Hub</h1>
+  <div class="hub-quick"><a href="teacher-inbox.html">Ответы учеников</a><a href="teacher-topic-planner/">Банк тем учеников</a><a href="planner-local/planner.html">Планнер</a></div>
 </div>
+<nav class="hub-nav" aria-label="Разделы хаба"><a href="#ege">ЕГЭ</a><a href="#students">Ученики</a><a href="#school">Школа и игры</a></nav>
+<p class="hub-summary" id="hub-summary" aria-live="polite"></p>
 
 
 <!-- ИНСТРУМЕНТЫ И ИГРЫ — ВВЕРХУ -->
@@ -546,4 +550,38 @@
   <a href="planner-local/planner.html">Планнер</a>
 </div>
 
+
+<script>
+(function(){
+const nav=document.querySelector('.hub-nav');
+const groups=Array.from(document.querySelectorAll('.group'));
+const label=g=>g.querySelector('.group-label')?.textContent.trim()||'';
+const byLabel=t=>groups.find(g=>label(g)===t);
+const ege=byLabel('ЕГЭ тренажёры'),arina=byLabel('Арина · ЕГЭ'),tools=byLabel('Инструменты и игры'),go=byLabel('Go Getter');
+const card=(g,t)=>Array.from(g.querySelectorAll('.card')).find(c=>c.querySelector('.card-title')?.textContent.trim()===t);
+const newGroup=(title,category)=>{const g=document.createElement('section');g.className='group';g.dataset.category=category;const h=document.createElement('div');h.className='group-label';h.textContent=title;const grid=document.createElement('div');grid.className='grid';g.append(h,grid);return g};
+function move(c,g){if(c)g.querySelector('.grid').append(c)}
+for(const g of groups){const t=label(g);g.dataset.category=(t==='ЕГЭ тренажёры'||t==='Арина · ЕГЭ')?'ege':(['Инструменты и игры','Listening · для доски','Go Getter','Школьные классы'].includes(t)?'school':'students')}
+const reports=newGroup('ЕГЭ · проверка и кабинеты учеников','ege');reports.id='ege-reports';
+const reading=document.createElement('a');reading.className='card';reading.href='ege-trainers/reading-12-18-submit.html?v=reading-9-plus-11#teacher';reading.style.background='linear-gradient(135deg,#17634d,#2f7964)';
+reading.innerHTML='<div class="card-body"><div class="card-title">Чтение 11 и 12–18 · назначить и проверить</div><div class="card-sub">Персональные ссылки, сданные работы, баллы, CSV</div><span class="card-tag">для учителя</span></div>';
+reports.querySelector('.grid').append(reading);
+const allResults=document.createElement('a');allResults.className='card';allResults.href='teacher-inbox.html';allResults.style.background='linear-gradient(135deg,#2c5e65,#477f82)';allResults.innerHTML='<div class="card-body"><div class="card-title">Журнал ответов учеников</div><div class="card-sub">Домашние работы, баллы и ошибки по датам</div><span class="card-tag">для учителя</span></div>';reports.querySelector('.grid').append(allResults);
+const katya=newGroup('Катя · ЕГЭ','ege');
+move(card(ege,'Katya EGE - Teacher'),katya);move(card(ege,'Katya EGE-Homework'),katya);
+for(const c of Array.from(arina.querySelectorAll('.card')))move(c,reports);for(const c of Array.from(katya.querySelectorAll('.card')))move(c,reports);arina.remove();
+move(card(tools,'Задания ЕГЭ-2026'),ege);move(card(tools,'Russian Core'),ege);
+const young=newGroup('Даша и Соня · Go Getter','students');move(card(go,'Даша · 4 класс'),young);move(card(go,'Go Getter 3 · для Сони'),young);
+const anchor=nav.nextElementSibling;anchor.after(reports,ege);const lastStudent=byLabel('Тимофей');lastStudent.after(young);
+const titles={ege:'Общие тренажёры, результаты и кабинеты учеников ЕГЭ.',students:'Персональные уроки и домашние задания остальных учеников.',school:'Школьные классы, аудирование для доски, игры и общие материалы.'};
+function show(page){for(const g of document.querySelectorAll('.group[data-category]'))g.hidden=g.dataset.category!==page;
+ for(const a of nav.querySelectorAll('a')){if(a.hash==='#'+page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}document.getElementById('hub-summary').textContent=titles[page];}
+function navigate(){let hash=location.hash.slice(1),page=titles[hash]?hash:'';
+ if(!page&&hash){const el=document.getElementById(hash),g=el?.closest('.group[data-category]');page=g?.dataset.category||'';
+ if(!page&&hash.startsWith('listening'))page='school';}
+ show(page||'ege');if(hash&&!titles[hash]){const el=document.getElementById(hash);if(el)requestAnimationFrame(()=>el.scrollIntoView({block:'start'}));}}
+ nav.addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();history.replaceState(null,'',a.hash);show(a.hash.slice(1));window.scrollTo(0,0)}});
+ window.addEventListener('hashchange',navigate);navigate();
+})();
+</script>
 <script src="shared/page-label.js?v=20261104"></script>
