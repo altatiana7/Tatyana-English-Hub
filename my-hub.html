@@ -260,8 +260,8 @@
     <a class="card" href="ege-trainers/" style="background:linear-gradient(135deg,#1c1b18,#4a4740)">
       <div class="card-body">
         <div class="card-title">Папка · Тренажёры ЕГЭ</div>
-        <div class="card-sub">Чтение 12–18, грамматика 19–24, словообразование 25–29, устная часть 1, 3, 4 · для всех учеников ЕГЭ</div>
-        <span class="card-tag">12 тренажёров</span>
+        <div class="card-sub">Чтение 11 и 12–18: назначение и тренировка · грамматика, лексика, письмо, устная часть</div>
+        <span class="card-tag">все разделы</span>
       </div>
     </a>
     
@@ -563,9 +563,6 @@ const newGroup=(title,category)=>{const g=document.createElement('section');g.cl
 function move(c,g){if(c)g.querySelector('.grid').append(c)}
 for(const g of groups){const t=label(g);g.dataset.category=(t==='ЕГЭ тренажёры'||t==='Арина · ЕГЭ')?'ege':(['Инструменты и игры','Listening · для доски','Go Getter','Школьные классы'].includes(t)?'school':'students')}
 const reports=newGroup('ЕГЭ · проверка и кабинеты учеников','ege');reports.id='ege-reports';
-const reading=document.createElement('a');reading.className='card';reading.href='ege-trainers/reading-12-18-submit.html?v=reading-9-plus-11#teacher';reading.style.background='linear-gradient(135deg,#17634d,#2f7964)';
-reading.innerHTML='<div class="card-body"><div class="card-title">Чтение 11 и 12–18 · назначить и проверить</div><div class="card-sub">Персональные ссылки, сданные работы, баллы, CSV</div><span class="card-tag">для учителя</span></div>';
-reports.querySelector('.grid').append(reading);
 const katya=newGroup('Катя · ЕГЭ','ege');
 move(card(ege,'Katya EGE - Teacher'),katya);move(card(ege,'Katya EGE-Homework'),katya);
 for(const c of Array.from(arina.querySelectorAll('.card')))move(c,reports);for(const c of Array.from(katya.querySelectorAll('.card')))move(c,reports);arina.remove();
