@@ -201,7 +201,8 @@ button{font:inherit;cursor:pointer;color:inherit}
         <button class="act" style="background:linear-gradient(135deg,#1f4e79,#2f6fae)" onclick="openHelp()"><b>Идеи к фото</b><span>плюсы, минусы, различие</span></button>
         <button class="act" style="background:linear-gradient(135deg,#0f6f78,#2f8f96)" onclick="openSample()"><b>Образец ответа</b><span>14 фраз с озвучкой</span></button>
         <button class="act" style="background:linear-gradient(135deg,#2b7a5e,#3f9c7a)" onclick="openPhrases()"><b>Фразы-связки</b><span>карточки</span></button>
-        <button class="act" style="background:linear-gradient(135deg,#a8482c,#c96a45)" onclick="openSpeed()"><b>Speed Game</b><span>аргументы за 20 секунд</span></button>
+        <button class="act" style="background:linear-gradient(135deg,#a8482c,#c96a45)" onclick="openSpeed('advantages')"><b>Speed Game · Advantages</b><span>преимущества за 20 секунд</span></button>
+        <button class="act" style="background:linear-gradient(135deg,#a33a55,#c45b75)" onclick="openSpeed('disadvantages')"><b>Speed Game · Disadvantages</b><span>недостатки за 20 секунд</span></button>
         <button class="act" style="background:linear-gradient(135deg,#6a3a86,#8b5aa8)" onclick="openPM()"><b>Plus or Minus?</b><span>сортировка</span></button>
         <button class="act" style="background:linear-gradient(135deg,#b27a16,#cf9a33)" onclick="openMatch()"><b>Which Project?</b><span>фото ↔ тема</span></button>
         <button class="act" style="background:linear-gradient(135deg,#a33a55,#c45b75)" onclick="openErr()"><b>Error Hunter</b><span>найди ошибку</span></button>
@@ -300,17 +301,18 @@ function pGo(d){pIdx=(pIdx+d+PHRASES.length)%PHRASES.length;stopAudio();pDraw()}
 function pSay(){const p=PHRASES[pIdx];const flipped=$('#pc').classList.contains('f');playKey(flipped?p.ex[1]:p.en[1])}
 
 /* ---------- Speed Game ---------- */
-let spItems=[],spI=0,spT=null,spScope='all';
-function buildSpeed(){const src=spScope==='cur'?[DATA[cur]]:DATA;const a=[];src.forEach(v=>['A','B'].forEach(k=>{a.push({th:v.theme,ty:v[k].type,kind:'advantages',ans:v[k].adv});a.push({th:v.theme,ty:v[k].type,kind:'disadvantages',ans:v[k].dis})}));spItems=shuffle(a);spI=0}
-function openSpeed(){spScope='all';buildSpeed();openSheet('Speed Game · аргументы',`<div class="flipWrap">
-  <div class="row"><button class="btn l" id="scAll" onclick="spSet('all')">Все варианты</button><button class="btn l" id="scCur" onclick="spSet('cur')">Этот вариант</button></div>
+let spItems=[],spI=0,spT=null,spScope='all',spKind='advantages',spBaseKind='advantages';
+function buildSpeed(){const src=spScope==='cur'?[DATA[cur]]:DATA;const a=[];src.forEach(v=>['A','B'].forEach(k=>{if(spKind!=='disadvantages')a.push({th:v.theme,ty:v[k].type,kind:'advantages',ans:v[k].adv});if(spKind!=='advantages')a.push({th:v.theme,ty:v[k].type,kind:'disadvantages',ans:v[k].dis})}));spItems=shuffle(a);spI=0}
+function openSpeed(kind='advantages'){clearInterval(spT);spKind=spBaseKind=kind;spScope='all';buildSpeed();openSheet('Speed Game · '+({advantages:'Advantages',disadvantages:'Disadvantages',mixed:'Mixed'}[spKind]),`<div class="flipWrap">
+  <div class="row"><button class="btn l" id="scAll" onclick="spSet('all')">Все варианты</button><button class="btn l" id="scCur" onclick="spSet('cur')">Этот вариант</button><button class="btn l" id="scMix" onclick="spMode(spKind==='mixed'?'advantages':'mixed')">Плюсы и минусы</button></div>
   <div class="flip" id="sc" onclick="spFlip()"><div class="in">
   <div class="face"><svg class="ring" viewBox="0 0 46 46"><circle cx="23" cy="23" r="19" fill="none" stroke="#e7e1d3" stroke-width="5"/><circle id="spR" cx="23" cy="23" r="19" fill="none" stroke="#a8482c" stroke-width="5" transform="rotate(-90 23 23)" stroke-dasharray="119.4"/><text x="23" y="28" text-anchor="middle" id="spN">20</text></svg>
     <div class="sm" id="spTh"></div><div class="big" id="spTy"></div><div class="mid" id="spK"></div></div>
   <div class="face back"><div class="sm" id="spTh2"></div><ul id="spAns"></ul></div></div></div>
   <div class="row"><button class="btn l" onclick="spGo(-1)">&#8592;</button><button class="btn" onclick="spFlip()">Перевернуть</button><button class="btn l" onclick="spGo(1)">&#8594;</button><span class="cnt" id="spC"></span></div></div>`);spDraw()}
 function spSet(s){spScope=s;buildSpeed();spDraw()}
-function spDraw(){const it=spItems[spI];clearInterval(spT);$('#sc').classList.remove('f');$('#scAll').className='btn'+(spScope==='all'?'':' l');$('#scCur').className='btn'+(spScope==='cur'?'':' l');
+function spMode(kind){spKind=kind==='mixed'?'mixed':spBaseKind;buildSpeed();$('#shTitle').textContent='Speed Game · '+({advantages:'Advantages',disadvantages:'Disadvantages',mixed:'Mixed'}[spKind]);spDraw()}
+function spDraw(){const it=spItems[spI];clearInterval(spT);$('#sc').classList.remove('f');$('#scAll').className='btn'+(spScope==='all'?'':' l');$('#scCur').className='btn'+(spScope==='cur'?'':' l');$('#scMix').className='btn'+(spKind==='mixed'?'':' l');$('#scMix').textContent=spKind==='mixed'?(spBaseKind==='advantages'?'Только плюсы':'Только минусы'):'Плюсы и минусы';
   $('#spTh').textContent=it.th;$('#spTh2').textContent=it.ty+' · '+it.kind;$('#spTy').textContent=it.ty;$('#spK').textContent='Give two '+it.kind+'.';$('#spAns').innerHTML=it.ans.map(x=>`<li>${esc(x)}</li>`).join('');$('#spC').textContent=(spI+1)+' / '+spItems.length;
   let left=20;const draw=()=>{$('#spN').textContent=left;$('#spR').setAttribute('stroke-dashoffset',119.4*(1-left/20))};draw();
   spT=setInterval(()=>{left--;draw();if(left<=0){clearInterval(spT);beep();$('#sc').classList.add('f')}},1000)}
