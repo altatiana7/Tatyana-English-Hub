@@ -59,6 +59,29 @@ main.wrap:has(.footpair){padding-bottom:10px}
 @media(max-width:440px){.assignment-info span:last-child{font-size:13px;line-height:1.4}.assignment-info span:last-child svg{flex-shrink:0}}
 .race-new{display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;margin:0 0 12px;padding:12px clamp(14px,2vw,24px);background:#f3efff;border-color:#d6c9ff}.race-new h2{margin:2px 0;font-size:clamp(20px,3vw,26px)}.race-new p{margin:2px 0;font-size:15px}.race-new .row{margin:0}.race-facts a{font-size:13px}.race-facts h3{margin:0}
 .current-homework{margin:9px 0 16px}.current-title{gap:8px;flex-wrap:wrap;font-size:15px;color:#433d79;padding:4px 2px 8px}.current-title strong{font-size:clamp(16px,1.4vw,20px)}.current-title span{font-size:14px;font-weight:700}.current-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.current-grid .race-new{margin:0;min-width:0;padding:13px 15px;align-items:center}.current-grid h2{font-size:clamp(20px,2vw,25px)}.current-grid .quant-new{background:#e8f7ed;border-color:#bde6c8}.current-grid .quant-new .stamp{color:#246344}.current-grid .quant-new .primary{background:#2e7953}.older-heading{font-size:14px;font-weight:700;color:#625b87;letter-spacing:.02em;margin:0 0 7px}.current-grid .btn{min-height:42px;padding:10px 15px}@media(max-width:680px){.current-grid{grid-template-columns:1fr;gap:8px}.current-grid .race-new{padding:9px 12px}.current-grid .race-new h2{font-size:20px}.current-homework{margin-bottom:12px}}
+
+.current-homework.newest{border:2px solid #6c4ce1;border-radius:22px;background:#fff;padding:14px;box-shadow:0 6px 20px #6146db17;margin-top:12px}
+.current-homework.newest .current-title{align-items:center;padding:1px 5px 12px}
+.newest .latest-badge{background:#6146db;color:#fff;padding:5px 11px;border-radius:9px;font-size:13px;font-weight:700;letter-spacing:.035em;text-transform:uppercase}
+.current-grid.latest-three{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.latest-three .race-new{display:grid;align-content:space-between;gap:12px;min-height:166px;padding:15px}
+.latest-three .say-practice{background:#f0edff;border-color:#d6c9ff}
+.latest-three .say-test{background:#e8f7ed;border-color:#bde6c8}
+.latest-three .say-test .primary{background:#247651}
+.latest-three .vocab-test{background:#eaf3ff;border-color:#cfe0fc}
+.latest-three .vocab-test .primary{background:#2b66b3}
+.latest-three .row .btn{width:100%;justify-content:space-between}
+.archive-work{border:1px solid var(--line);border-radius:16px;background:#fff;margin-top:14px;padding:12px 16px}
+.archive-work>summary{display:flex;align-items:center;gap:9px;justify-content:space-between;font-weight:700;color:var(--mute);cursor:pointer}
+.archive-work[open]>summary{margin-bottom:13px}
+.archive-work .older-heading{margin-top:14px}
+.say-input{font:inherit;width:100%;min-height:50px;border:2px solid var(--line);border-radius:13px;padding:12px 16px;background:white;color:var(--ink)}
+.say-input:focus{outline:2px solid #845def;outline-offset:2px}
+.say-rule-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.say-rule-grid>div{background:var(--mist);padding:10px;border-radius:12px}
+.say-rule-grid b{color:#593cce}
+@media(max-width:850px){.current-grid.latest-three{grid-template-columns:1fr}.latest-three .race-new{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center}.latest-three .row .btn{width:auto}.latest-three .race-new h2{font-size:21px}}
+@media(max-width:410px){.latest-three .race-new{grid-template-columns:1fr}.latest-three .row .btn{width:100%}.current-homework.newest{padding:10px}.say-rule-grid{grid-template-columns:1fr}}
 </style></head>
 <body><header class="top"><div class="wrap between" id="top"></div></header>
 <div id="warn" role="status" hidden class="warning">Browser storage is unavailable. Enable storage to save your attempt.</div>
@@ -110,7 +133,7 @@ function show(content,t=1){
  document.title=(t===0?'Home':$('h1')?.innerText||tabs[t])+' · Varya Homework';
 }
 function page(title,body,tab=1,back='home()',backText='Home'){
- show(`<div class="stack sub"><div class="between subhead"><button class="textbtn" onclick="${back}">${ic('back')}${backText}</button><h1>${title}</h1><span class="eyebrow">Prepare 2 · Units 7–10</span></div>${body}</div>`,tab)
+ show(`<div class="stack sub"><div class="between subhead"><button class="textbtn" onclick="${back}">${ic('back')}${backText}</button><h1>${title}</h1><span class="eyebrow">Prepare 2</span></div>${body}</div>`,tab)
 }
 
 
@@ -119,8 +142,29 @@ const raceID='varya:prepare2-u11-night-ski-race-20261221';
 const quantID='varya:prepare2-quantifiers-test-20261222';
 const quantBank=[["There are just ___ empty seats on the bus — three, to be exact.","a few","a bit of","much","Seats are countable. A few means a small positive number."],["We only need ___ butter for this sandwich, not a whole pack.","a bit of","a few","many","Butter is uncountable; a bit of means a small amount."],["How ___ glasses should I put on the table for the party?","many","much","a lot of","How many goes with plural countable nouns."],["How ___ water is there in your bottle?","much","many","a few","How much goes with uncountable nouns."],["The library has ___ books — more than ten thousand!","a lot of","a bit of","a few","A lot of describes a large number."],["There isn't ___ bread in the cupboard. The bread bag is empty.","any","some","a few","Any is used in this negative sentence."],["Would you like ___ soup for lunch?","some","many","a few","Some is natural in an offer."],["The art project needs ___ paper — fifty sheets, at least.","a lot of","a bit of","many","A lot of works with an uncountable noun and means a large amount."],["Have you got ___ spare pencils? I left mine at home.","any","much","a bit of","Any is natural in an open question with a plural noun."],["We haven't got ___ eggs. We've only got two, but the recipe needs six.","many","any","a bit of","Not many means a small number. Not any would mean zero."]];
 const raceBank=[["Liv counts three spare headlamps. “We’ve got ___ spare headlamps,” she says.","a few","a bit of","much","Headlamps are countable. A few means a small number."],["“How ___ batteries does each lamp need?” asks Liv.","many","a lot of","a bit of","Use how many with plural countable nouns."],["It snowed all day. There’s ___ snow on the trail now, not just a thin layer.","a lot of","many","a few","Snow is uncountable. A lot of describes a large amount."],["The coach adds ___ wax to the skis. A tiny amount is enough.","a bit of","many","a few","Wax is uncountable here. A bit of means a small amount."],["At the bag check, Liv notices she hasn’t got ___ safety pins for her race number.","any","a few","a bit of","Use any in this negative sentence."],["“Would you like ___ hot tea before we go?” her teammate asks.","some","many","a few","Some is natural in an offer. Tea is uncountable here."],["“Are there ___ dry gloves in the kit bag?” Liv asks. Her teammate finds two.","any","a bit of","a lot","Use any in this open question."],["The new batteries work! There aren’t ___ people at the start yet. Liv can see only three.","many","any","a bit of","Not many means the number is small; not any would mean zero."],["After the race, Liv has only five minutes to pack. She has ___ time, but not much.","a bit of","a lot of","a few","Time is uncountable. Five minutes is a small amount in this situation."],["Liv opens her bag. “I brought ___ dry clothes, so we can get changed.”","some","any","a bit of","Use some in this positive statement."]];
+const sayID='varya:prepare2-say-tell-20261226', vocabID='varya:prepare2-vocab-u5-10-20261226', sayPracticeKey='varya-say-tell-practice-20261226';
+const sayPracticeBank=[["At training yesterday, Mia ___ hello to her new coach.","said","say hello (to someone); yesterday → said"],["Our coach always ___ us the time of the next race.","tells","tell + person; always + he/she → tells"],["Please ___ me your name.","tell","tell + person"],["What did your coach ___ after the race?","say","say something; after did → say"],["When I met the other skiers, I ___ them about my trip.","told","tell someone about something; past → told"],["I often ___ thank you to volunteers at the race.","say","say thank you (to someone)"],["My sister usually ___ that she likes winter best.","says","say + that-clause; he/she → says"],["Don't ___ anyone the answer.","tell","tell + person; after don't → tell"],["Yesterday Dad ___, “It’s time to go.”","said","say + direct words; yesterday → said"],["Did you ___ your friends the news last night?","tell","tell someone the news; after did → tell"],["Every evening Grandma ___ us a story.","tells","tell someone a story; third person singular"],["I ___ sorry to my teammate yesterday.","said","say sorry (to someone); past → said"]];
+const sayBank=[["After the race yesterday, the coach ___, ‘Well done!’","said","told","says","Say + direct speech; yesterday → said."],["Last Sunday I ___ my brother the result.","told","said","tell","Tell + person + information; past → told."],["What did Mia ___ to her friend on the phone?","say","tell","says","Say something to someone; did + base form."],["Could you ___ us a funny story?","tell","say","told","Tell + person + story; could + base form."],["My trainer usually ___ me how to improve.","tells","says","told","Tell + person + how; third person singular."],["Mum always ___ that warm gloves are important.","says","tells","said","Say + that-clause without a person; third person singular."],["Did you ___ the instructor your phone number?","tell","say","told","Tell someone information; did + base form."],["I want to ___ goodbye to the team before I leave.","say","tell","said","Say goodbye to someone; to + base form."],["On Monday he ___ that the trip was fantastic.","said","told","says","Say + that-clause; past time → said."],["Please don’t ___ anyone my secret.","tell","say","told","Tell someone a secret; don't + base form."]];
+const vocab510=[["U5 · A large building where a king or queen lives is a ___.","palace","factory","stadium","palace — дворец"],["U5 · They ___ a new bridge across the river last year.","built","invented","discovered","build a bridge → built"],["U5 · A tall structure that often has a clock at the top is a ___.","tower","cottage","tunnel","tower — башня"],["U5 · The museum opened a hundred years ___.","ago","later","next","a hundred years ago — сто лет назад"],["U5 · Alexander Graham Bell is known for helping to ___ the telephone.","invent","visit","repair","invent — изобретать"],["U6 · A person who prepares meals in a restaurant is a ___.","chef","mechanic","pilot","chef — повар"],["U6 · My aunt helps patients in a hospital. She's a ___.","nurse","farmer","journalist","nurse — медсестра / медбрат"],["U6 · Our school's new computer doesn't work. We need an ___.","IT technician","actor","waiter","IT technician — специалист по компьютерной технике"],["U6 · A ___ helps customers choose things in a shop.","shop assistant","police officer","dentist","shop assistant — продавец-консультант"],["U6 · My uncle doesn't work on Saturdays; he works ___ Monday to Friday.","from","at","by","work from Monday to Friday — работать с понедельника по пятницу"],["U7 · Don't forget your ___ before you go through airport security.","passport","postcard","guidebook","passport — паспорт"],["U7 · We ___ the train at the next station and walked to our hotel.","got off","got lost","got up","get off a train — выйти из поезда"],["U7 · We ___ bikes to explore the town; we returned them in the evening.","hired","lost","missed","hire a bike — взять велосипед напрокат"],["U7 · At the airport our ___ was delayed for two hours.","flight","suitcase","map","flight — рейс"],["U7 · Please ___ your suitcase tonight. We leave early tomorrow.","pack","catch","book","pack a suitcase — собирать чемодан"],["U8 · It's dark in the room. Can you open the ___?","curtains","drawers","pillows","curtains — шторы"],["U8 · My socks are in the top ___ of the chest of drawers.","drawer","carpet","lamp","drawer — выдвижной ящик"],["U8 · At weekends I ___ time with my cousins.","spend","take","make","spend time with someone — проводить время с кем-либо"],["U8 · We often ___ board games after dinner.","play","do","go","play board games — играть в настольные игры"],["U8 · There are four soft ___ on the sofa.","cushions","shelves","mirrors","cushions — декоративные подушки"],["U9 · These summer T-shirts are made of ___. It's a soft natural fabric.","cotton","metal","wood","cotton — хлопок"],["U9 · My mum's shoes are made of ___. They aren't made of plastic.","leather","paper","glass","leather — кожа"],["U9 · Put a ___ around your waist to keep your trousers up.","belt","scarf","tie","belt — ремень"],["U9 · The weather is wet, so I need my ___.","raincoat","swimsuit","sandals","raincoat — дождевик"],["U9 · I wear comfortable ___ on my feet when I run.","trainers","earrings","shorts","trainers — кроссовки"],["U10 · I bought an old book for £2; it was very ___.","cheap","expensive","closed","cheap — дешёвый"],["U10 · How much does that blue jumper ___?","cost","buy","sell","How much does it cost? — сколько это стоит?"],["U10 · I’m saving money ___ a new pair of ski goggles.","for","with","from","save money for — копить деньги на"],["U10 · The fruit was £4. I gave the seller £5 and got £1 in ___.","change","price","sale","change — сдача"],["U10 · My friend paid £18 ___ a new backpack.","for","by","in","pay for something — платить за что-либо"]];
+const vocabUnits=['Moments in history','What a great job!','An exciting trip','Favourite places','Clothes and fashion','Buying things'];
+function newTitle(id){return id===sayID?'Say & tell · Grammar test':id===vocabID?'Vocabulary · Units 5–10':null}
+function unitFor(id,j){return id===vocabID?5+Math.floor(j/5):id===sayID?null:id===raceID||id===quantID?11:id===taskID?7+Math.floor(j/10):10}
+const sayPracticeInitial=()=>({answers:[],index:0});
+function sayPracticeRecord(){const r=read(sayPracticeKey);return r&&Array.isArray(r.answers)?r:sayPracticeInitial()}
+function sayPracticeSave(d){try{localStorage.setItem(sayPracticeKey,JSON.stringify(d));return true}catch{document.getElementById('warn').hidden=false;return false}}
+function sayRule(){return `<h3>Quick guide</h3><div class="say-rule-grid"><div><b>SAY → SAID</b><p>say something<br>say something to someone</p><p>She <b>said</b> hello.</p></div><div><b>TELL → TOLD</b><p>tell someone something<br>tell someone about something</p><p>She <b>told me</b> a story.</p></div></div><details><summary>Useful phrases</summary><p>say hello / goodbye / sorry / thank you</p><p>tell a story / a secret / the truth / someone the news</p></details><details><summary>Remember the tense</summary><p>Yesterday: said / told<br>Every day: say(s) / tell(s)<br>After did, do, don't, can: say / tell</p></details>`}
+function sayPractice(i=undefined){
+ view='say-practice';
+ let d=sayPracticeRecord(),j=i??Math.min(d.index||0,sayPracticeBank.length-1),q=sayPracticeBank[j],a=d.answers[j],n=d.answers.filter(Boolean).length;
+ if(n===sayPracticeBank.length&&i===undefined){
+  page('Say & tell · Practice',`<section class="panel stack"><div class="stamp">Practice complete</div><h2>Ready for the test?</h2>${track(n,n)}<p>You practised all 12 examples. Now do the short test on your own.</p><div class="row">${btn('Start grammar test','start(0,sayID)','primary','arrow')}${btn('Practise again','resetSayPractice()','outline','replay')}</div></section>`,0);return;
+ }
+ page('Say & tell · Practice',`<div class="grid"><section class="panel stack"><div class="between"><b>Question ${j+1} / 12</b><span class="stamp">Learn & practise</span></div>${track(n,12)}<h2 class="topic">${q[0]}</h2>${a?`<div class="${a.correct?'yes':'no'}"><b>${a.correct?'Correct!':'Correct answer: '+q[1]}</b><p>${q[2]}</p></div>`:`<label for="sayPracticeInput">Complete with the correct form of say or tell.</label><input id="sayPracticeInput" class="say-input" autocomplete="off" spellcheck="false" aria-label="Your answer" placeholder="Type the missing word" onkeydown="if(event.key==='Enter')checkSayPractice(${j})"><div id="practiceFeedback" aria-live="polite"></div>`}<div class="between">${btn('Home','home()','outline')}${a?btn(j===11?'Finish':'Next',j===11?'sayPractice()':'sayPractice('+(j+1)+')','primary','arrow'):btn('Check','checkSayPractice('+j+')','primary','arrow')}</div></section><aside class="panel stack">${sayRule()}</aside></div>`,0);
+}
+function checkSayPractice(j){const inp=document.getElementById('sayPracticeInput');if(!inp)return;const value=inp.value.trim().toLowerCase();if(!value){document.getElementById('practiceFeedback').textContent='Type a word first.';inp.focus();return}let d=sayPracticeRecord();if(d.answers[j])return;d.answers[j]={correct:value===sayPracticeBank[j][1]};d.index=Math.min(j+1,sayPracticeBank.length-1);if(sayPracticeSave(d))sayPractice(j)}
+function resetSayPractice(){if(sayPracticeSave(sayPracticeInitial()))sayPractice(0)}
 const short=['Trip','Places','Clothes','Shopping'];
-let nowTask=taskID,unit=0,view='home',busy=false,chosen=-1,answerOrder=[],pendingCheck=null,onlineChecked=false;
+let nowTask=sayID,unit=0,view='home',busy=false,chosen=-1,answerOrder=[],pendingCheck=null,onlineChecked=false;
 const keyOf=id=>'varya-attempt:'+id;
 function read(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}}
 const prior=read(oldKey);
@@ -136,7 +180,7 @@ function persist(id,d){
  try{localStorage.setItem(keyOf(id),JSON.stringify(d));return true}
  catch{document.getElementById('warn').hidden=false;return false}
 }
-function questions(id){return id===quantID?quantBank:id===raceID?raceBank:id===taskID?bank:hw}
+function questions(id){return id===sayID?sayBank:id===vocabID?vocab510:id===quantID?quantBank:id===raceID?raceBank:id===taskID?bank:hw}
 const cnt=d=>d.a.filter(Boolean).length;
 function storeSent(id){let row=record(id);row.sent=true;persist(id,row)}
 async function checkRemote(){
@@ -147,14 +191,14 @@ async function checkRemote(){
    if(!r.ok)throw Error();
    const rows=await r.json();if(!Array.isArray(rows))throw Error();
    const ids=new Set(rows.map(x=>typeof x==='string'?x:x.test_id));
-   for(const id of [taskID,oldID,raceID,quantID])if(ids.has(id))storeSent(id);
+   for(const id of [sayID,vocabID,taskID,oldID,raceID,quantID])if(ids.has(id))storeSent(id);
    onlineChecked=true;return true
   }catch{onlineChecked=false;return false}
  })();
  try{return await pendingCheck}finally{pendingCheck=null}
 }
 function home(){
- view='home';nowTask=taskID;
+ view='home';nowTask=sayID;
  const row=record(taskID),n=cnt(row),sent=row.sent,finished=sent||n===40;
  const race=record(raceID),rn=cnt(race),raceLabel=race.sent?'Submitted':rn===10?'Check delivery':rn?'Continue':'Start';
  const raceCTA=btn(raceLabel,'start(0,raceID)','primary',race.sent?'tick':'arrow');
@@ -162,18 +206,27 @@ function home(){
  const quantCTA=btn(quantLabel,'start(0,quantID)','primary',quant.sent?'tick':'arrow');
  const completed=Number(race.sent)+Number(quant.sent);
  const label=sent?'Submitted':finished?'Check delivery':n?'Continue':'Start homework';
- show(`<div class="assignment-info" lang="en-GB"><span>${ic('calendar')}Current homework · <time datetime="2026-12-21">21–22 December 2026</time></span><span>${ic('book')}Lessons on Mondays at 15:00 and Fridays at 14:00</span></div><section class="current-homework" aria-label="Current homework"><div class="between current-title"><strong>Latest homework · Required</strong><span>${completed===2?'Both tasks submitted':completed+' / 2 tasks submitted'}</span></div><div class="current-grid"><article class="panel race-new" id="ski-race"><div><div class="stamp">Task 1 · Story</div><h2>The Night Ski Race</h2><p>10 questions · ${race.sent?'Done':rn+' / 10'}</p></div><div class="row">${raceCTA}</div></article><article class="panel race-new quant-new" id="quantifiers"><div><div class="stamp">Task 2 · Required grammar test</div><h2>Quantifiers</h2><p>10 new questions · ${quant.sent?'Done':qn+' / 10'}</p></div><div class="row">${quantCTA}</div></article></div></section><div class="older-heading">Earlier homework · 14 December</div><section class="hero"><div class="eyebrow"><span class="tag">${ic('book')}Prepare 2</span>Units 7–10</div>
+ const sp=sayPracticeRecord(),spn=sp.answers.filter(Boolean).length,sg=record(sayID),vg=record(vocabID),newDone=Number(sg.sent)+Number(vg.sent),testLabel=(d,max)=>d.sent?'Submitted':cnt(d)===max?'Check delivery':cnt(d)?'Continue test':'Start test';
+ show(`<div class="assignment-info" lang="en-GB"><span>${ic('calendar')}Current homework · <time datetime="2026-12-26">26 December 2026</time></span><span>${ic('book')}Lessons on Mondays at 15:00 and Fridays at 14:00</span></div><section class="current-homework newest" aria-label="Latest homework"><div class="between current-title"><div class="row"><span class="latest-badge">NEW</span><strong>Latest homework · Required</strong></div><span>${newDone===2?'Both tests submitted':newDone+' / 2 tests submitted'}</span></div><div class="current-grid latest-three"><article class="panel race-new say-practice" id="say-practice"><div><div class="stamp">1 · Learn and practise</div><h2>Say & tell</h2><p>12 examples · ${spn===12?'Practice complete':spn+' / 12'}</p></div><div class="row">${btn(spn===12?'Review practice':spn?'Continue':'Start practice','sayPractice()','primary','arrow')}</div></article><article class="panel race-new say-test" id="say-test"><div><div class="stamp">2 · Required grammar test</div><h2>Say & tell</h2><p>10 questions · ${sg.sent?'Done':cnt(sg)+' / 10'}</p></div><div class="row">${btn(testLabel(sg,10),'start(0,sayID)','primary',sg.sent?'tick':'arrow')}</div></article><article class="panel race-new vocab-test" id="vocab-test"><div><div class="stamp">3 · Required vocabulary test</div><h2>Units 5–10</h2><p>30 questions · ${vg.sent?'Done':cnt(vg)+' / 30'}</p></div><div class="row">${btn(testLabel(vg,30),'start(0,vocabID)','primary',vg.sent?'tick':'arrow')}</div></article></div></section><details class="archive-work"><summary><span>Earlier homework · 14–22 December</span><span>${completed===2&&sent?'3 works submitted':Number(sent)+completed+' / 3 submitted'} ${ic('book')}</span></summary><section class="current-homework" aria-label="Current homework"><div class="between current-title"><strong>21–22 December · Previous homework</strong><span>${completed===2?'Both tasks submitted':completed+' / 2 tasks submitted'}</span></div><div class="current-grid"><article class="panel race-new" id="ski-race"><div><div class="stamp">Task 1 · Story</div><h2>The Night Ski Race</h2><p>10 questions · ${race.sent?'Done':rn+' / 10'}</p></div><div class="row">${raceCTA}</div></article><article class="panel race-new quant-new" id="quantifiers"><div><div class="stamp">Task 2 · Required grammar test</div><h2>Quantifiers</h2><p>10 new questions · ${quant.sent?'Done':qn+' / 10'}</p></div><div class="row">${quantCTA}</div></article></div></section><div class="older-heading">Earlier homework · 14 December</div><section class="hero"><div class="eyebrow"><span class="tag">${ic('book')}Prepare 2</span>Units 7–10</div>
  <h1>The ski trip</h1><p>One attempt. Your answers go to your teacher.</p>
- <div class="row">${btn(label,finished?'report()':'start()','primary',sent?'tick':'arrow')}<div class="label">${ic('clock')}20 min</div></div></section>
+ <div class="row">${btn(label,finished?'report(taskID)':'start()','primary',sent?'tick':'arrow')}<div class="label">${ic('clock')}20 min</div></div></section>
  <div class="between zone"><h2>Homework</h2><div class="row">${track(sent?40:n,40)}${sent?'Sent to teacher':n+' of 40 answered'}</div></div>
  <div class="cards">${short.map((t,i)=>{const a=row.a.slice(i*10,i*10+10).filter(Boolean).length;return `<button class="tile c${i}" onclick="start(${i})"><strong>${t}</strong><small>Unit ${7+i} · ${sent||a===10?'Done':a+' / 10'}</small><span class="round">${ic(sent||a===10?'tick':'arrow')}</span><span class="art"></span></button>`}).join('')}</div>
- <button class="homework" onclick="cards()"><span class="hwicon">${ic('book')}</span><span class="hwtitle"><b>Unit 10 · Buying things</b><small>24 flashcards with audio · Discounts, cash and prices</small></span><span class="label">Review words ${ic('arrow')}</span></button>`,0)
+ <button class="homework" onclick="cards()"><span class="hwicon">${ic('book')}</span><span class="hwtitle"><b>Unit 10 · Buying things</b><small>24 flashcards with audio · Discounts, cash and prices</small></span><span class="label">Review words ${ic('arrow')}</span></button><button class="homework" onclick="start(0,oldID)"><span class="hwicon">${ic('bag')}</span><span class="hwtitle"><b>Unit 10 · A gift for a skier</b><small>Earlier separate homework</small></span><span class="label">${record(oldID).sent?'Submitted':'Open'} ${ic('arrow')}</span></button></details>`,0)
 }
 function firstOpen(row){return [0,1,2,3].find(i=>row.a.slice(i*10,i*10+10).filter(Boolean).length<10)}
 function start(i,id=taskID){
  if(busy)return;
  nowTask=id;let row=record(id);
  if(row.sent||cnt(row)===questions(id).length)return report(id);
+ if(id===sayID||id===vocabID){
+  unit=0;
+  if(cnt(row))return begin();
+  view='intro';
+  const g=id===sayID;
+  page(newTitle(id),`<div class="grid"><section class="panel stack"><div class="stamp">Required · 26 December</div><h2>${g?'Grammar Check':'Vocabulary Check'}</h2><p>${g?'Type the correct form of say or tell in each sentence. There are ten questions.':'Choose the best word or phrase to complete each sentence. There are five questions from each of Units 5–10.'}</p><p>One attempt. Confirmed answers cannot be changed. Your work is sent automatically after the last question.</p><div class="row">${btn('Start test','begin()','primary','arrow')}${g?btn('Practice first','sayPractice()','outline','book'):''}</div></section><aside class="panel stack"><h3>${g?'10 questions · about 5 min':'30 questions · about 12 min'}</h3>${g?'<p>Read the whole sentence and think about the tense. Do this test without the guide.</p>':vocabUnits.map((u,j)=>`<div class="between mini"><b>${j+5} · ${u}</b><span>5</span></div>`).join('')}</aside></div>`,0);
+  return;
+ }
  if(id===quantID){
   unit=0;
   if(cnt(row))return begin();
@@ -206,6 +259,7 @@ async function begin(){
  task()
 }
 function task(){
+ if(nowTask===sayID||nowTask===vocabID)return newTask();
  const d=record(nowTask),list=questions(nowTask),isOld=nowTask===oldID,isRace=nowTask===raceID,isQuant=nowTask===quantID;
  if(d.sent||cnt(d)===list.length)return report(nowTask);
  let first=isOld?0:unit*10;
@@ -215,6 +269,24 @@ function task(){
  page(isQuant?'Quantifiers · Grammar test':isRace?'The Night Ski Race':isOld?'A gift for a skier':units[unit],`<div class="grid"><section class="panel stack"><div class="between"><b>Unit ${isRace||isQuant?11:isOld?10:unit+7} · ${j%10+1} / 10</b><span class="mini">One attempt</span></div>${track(j%10,10)}<h2 class="topic">${list[j][0]}</h2><div class="stack snug">${answerOrder.map((o,b)=>`<button class="answer" aria-pressed="false" onclick="pick(${b})"><span>${'ABC'[b]}</span>${o}</button>`).join('')}</div><div class="between">${btn('Pause','home()','outline')}<button class="btn primary" id="commitAnswer" disabled onclick="confirmAnswer()">${cnt(d)===list.length-1?'Confirm & send':'Confirm'} ${ic('arrow')}</button></div></section>
  <aside class="panel stack"><h3>${cnt(d)} / ${list.length} confirmed</h3>${track(cnt(d),list.length)}<p>Check your choice before you confirm. Your teacher will receive your answers after the last question.</p>${!isOld&&!isRace&&!isQuant?units.map((u,i)=>`<div class="between mini"><b>${i+7} · ${u}</b>${d.a.slice(10*i,10*i+10).filter(Boolean).length}/10</div>`).join(''):''}</aside></div>`,0)
 }
+function newTask(){
+ const d=record(nowTask),list=questions(nowTask),g=nowTask===sayID;
+ if(d.sent||cnt(d)===list.length)return report(nowTask);
+ let j=list.findIndex((q,k)=>!d.a[k]); if(j<0)return report(nowTask);
+ view='task';pos=j;chosen=-1;answerOrder=shuffle(list[j].slice(1,4));
+ let q=list[j][0].replace(/^U\d+ · /,'');
+ let answerMarkup=g?`<label for="testInput">Type the missing word.</label><input id="testInput" class="say-input" aria-label="Your answer" autocomplete="off" spellcheck="false" oninput="$('#commitAnswer').disabled=!this.value.trim()" onkeydown="if(event.key==='Enter')confirmTyped()"><div id="typedFeedback" aria-live="polite"></div>`:`<div class="stack snug">${answerOrder.map((o,b)=>`<button class="answer" aria-pressed="false" onclick="pick(${b})"><span>${'ABC'[b]}</span>${o}</button>`).join('')}</div>`;
+ page(newTitle(nowTask),`<div class="grid"><section class="panel stack"><div class="between"><b>${g?'Grammar':('Unit '+unitFor(nowTask,j)+' · '+vocabUnits[Math.floor(j/5)])} · ${j+1} / ${list.length}</b><span class="mini">One attempt</span></div>${track(cnt(d),list.length)}<h2 class="topic">${q}</h2>${answerMarkup}<div class="between">${btn('Pause','home()','outline')}<button class="btn primary" id="commitAnswer" disabled onclick="${g?'confirmTyped()':'confirmAnswer()'}">${cnt(d)===list.length-1?'Confirm & send':'Confirm'} ${ic('arrow')}</button></div></section><aside class="panel stack"><h3>${cnt(d)} / ${list.length} confirmed</h3>${track(cnt(d),list.length)}<p>Check your answer before confirming. You will not see the answer key. Your teacher receives the checked report after the last question.</p>${g?'':vocabUnits.map((u,i)=>`<div class="between mini"><b>${i+5} · ${u}</b>${d.a.slice(5*i,5*i+5).filter(Boolean).length}/5</div>`).join('')}</aside></div>`,0);
+}
+function confirmTyped(){
+ if(nowTask!==sayID||view!=='task'||busy)return;
+ const e=$('#testInput');if(!e)return;let value=e.value.trim().toLowerCase();
+ if(!value)return;let d=record(nowTask);if(d.sent||d.a[pos])return task();
+ // Limit input to a single word, never display unescaped learner text.
+ if(!/^[a-z]{1,24}$/.test(value)){let f=$('#typedFeedback');if(f)f.textContent='Please enter one English word.';return}
+ d.a[pos]=value;if(!persist(nowTask,d))return;
+ if(cnt(d)===questions(nowTask).length)return send(nowTask);task();
+}
 function pick(b){chosen=b;document.querySelectorAll('.answer').forEach((el,k)=>{el.classList.toggle('chosen',k===b);el.setAttribute('aria-pressed',String(k===b))});$('#commitAnswer').disabled=false}
 function confirmAnswer(){
  if(chosen<0||view!=='task'||busy)return;
@@ -222,23 +294,23 @@ function confirmAnswer(){
  d.a[pos]=answerOrder[chosen];if(!persist(nowTask,d))return;
  chosen=-1;
  if(cnt(d)===questions(nowTask).length)return send(nowTask);
- if(pos%10===9)return report(nowTask);
+ if(pos%10===9&&nowTask!==vocabID&&nowTask!==sayID)return report(nowTask);
  task()
 }
-function report(id=taskID){
+function report(id=sayID){
  view='status';nowTask=id;
  let d=record(id),n=cnt(d),list=questions(id),full=n===list.length;
  let title=d.sent?'Sent to your teacher':full?(busy?'Sending…':'Delivery not confirmed'):n?'Saved on this device':'One attempt';
- let note=d.sent?'Your work is closed. You can still use the flashcards and audio.':full?(busy?'Please wait for confirmation.':'Your answers are locked. Reconnect and send the same answers again.'):n?'Your confirmed answers cannot be changed.':'Review the words or start your homework.';
- page('My work',`<div class="grid"><section class="panel stack"><div class="stamp">${id===quantID?'Quantifiers · Grammar test':id===raceID?'The Night Ski Race':id===taskID?'The ski trip':'A gift for a skier'}</div><h2 role="status">${title}</h2>${track(d.sent?list.length:n,list.length)}<p>${note}</p><div class="row">${d.sent||busy?'':full?btn('Retry delivery','send(nowTask)','primary','arrow'):btn(n?'Continue':'Start homework','start(undefined,nowTask)','primary','arrow')}${btn('Flashcards','cards()','soft','book')}</div></section><aside class="panel stack"><h3>${d.sent?'Completed':n+' / '+list.length+' confirmed'}</h3>${id===taskID?units.map((u,i)=>`<div class="between"><b>${i+7} · ${u}</b>${d.sent?'Done':d.a.slice(10*i,10*i+10).filter(Boolean).length+'/10'}</div>`).join(''):''}
- ${id===taskID&&(record(oldID).sent||cnt(record(oldID)))?btn('Earlier homework','report(oldID)','outline','back'):''}${btn('Grammar guide','guide()','outline','book')}</aside></div>`,3)
+ let note=d.sent?'Your work is closed. You can still review the practice activities.':full?(busy?'Please wait for confirmation.':'Your answers are locked. Reconnect and send the same answers again.'):n?'Your confirmed answers cannot be changed.':'Review the words or start your homework.';
+ page('My work',`<div class="grid"><section class="panel stack"><div class="stamp">${newTitle(id)|| (id===quantID?'Quantifiers · Grammar test':id===raceID?'The Night Ski Race':id===taskID?'The ski trip':'A gift for a skier')}</div><h2 role="status">${title}</h2>${track(d.sent?list.length:n,list.length)}<p>${note}</p><div class="row">${d.sent||busy?'':full?btn('Retry delivery','send(nowTask)','primary','arrow'):btn(n?'Continue':'Start homework','start(undefined,nowTask)','primary','arrow')}${btn('Flashcards','cards()','soft','book')}</div></section><aside class="panel stack"><h3>${d.sent?'Completed':n+' / '+list.length+' confirmed'}</h3>${id===taskID?units.map((u,i)=>`<div class="between"><b>${i+7} · ${u}</b>${d.sent?'Done':d.a.slice(10*i,10*i+10).filter(Boolean).length+'/10'}</div>`).join(''):''}
+ ${id===taskID&&(record(oldID).sent||cnt(record(oldID)))?btn('Earlier homework','report(oldID)','outline','back'):''}${id===sayID?btn('Say & tell practice','sayPractice()','outline','book'):id===vocabID?btn('Homework overview','home()','outline','back'):btn('Grammar guide','guide()','outline','book')}</aside></div>`,3)
 }
 async function deliver(id){
  let d=record(id),qs=questions(id);
  if(d.sent||cnt(d)!==qs.length||!(await checkRemote())||record(id).sent)return;
- const items=qs.map((q,j)=>({number:j+1,unit:id===raceID||id===quantID?11:id===taskID?7+Math.floor(j/10):10,question:q[0],answer:d.a[j],correct:q[1],ok:q[1]===d.a[j],tip:q[4]}));
+ const items=qs.map((q,j)=>({number:j+1,unit:unitFor(id,j),question:q[0],answer:d.a[j],correct:q[1],ok:q[1]===d.a[j],tip:q[4]}));
  const score=items.filter(x=>x.ok).length;
- const body={p_test_id:id,p_test_title:id===quantID?'Варя · Unit 11 · Quantifiers Grammar Test':id===raceID?'Варя · Unit 11 · The Night Ski Race':id===taskID?'Варя · Units 7–10 · The ski trip':'Варя · Unit 10 · A gift for a skier',p_score:score,p_max_score:items.length,p_answers:{score,total:items.length,items},p_details:items};
+ const body={p_test_id:id,p_test_title:id===sayID?'Варя · Say & tell · Grammar test':id===vocabID?'Варя · Units 5–10 · Vocabulary test':id===quantID?'Варя · Unit 11 · Quantifiers Grammar Test':id===raceID?'Варя · Unit 11 · The Night Ski Race':id===taskID?'Варя · Units 7–10 · The ski trip':'Варя · Unit 10 · A gift for a skier',p_score:score,p_max_score:items.length,p_answers:{score,total:items.length,items},p_details:items};
  let r=await fetch(DB+'/rest/v1/rpc/submit_arina_homework',{method:'POST',headers:H,body:JSON.stringify(body),signal:AbortSignal.timeout(20000),keepalive:true});
  if(!r.ok)throw Error();
  let raw=await r.text(),result=raw?JSON.parse(raw):null;
@@ -252,7 +324,7 @@ async function send(id){
 }
 function resumeLocked(){
  if(busy)return;
- for(const id of [taskID,oldID,raceID,quantID]){let d=read(keyOf(id));if(d&&!d.sent&&cnt(d)===questions(id).length)return send(id)}
+ for(const id of [sayID,vocabID,taskID,oldID,raceID,quantID]){let d=read(keyOf(id));if(d&&!d.sent&&cnt(d)===questions(id).length)return send(id)}
 }
 addEventListener('online',resumeLocked);
 addEventListener('storage',e=>{if(e.key!==keyOf(nowTask)||busy)return;if(view==='task')task();else if(view==='status')report(nowTask);else if(view==='home')home()});
@@ -294,5 +366,8 @@ const tips=`<h3>Quick guide</h3><details><summary>Some or any?</summary><p>We’
 home();
 if(new URLSearchParams(location.search).get('assignment')==='ski-race')start(0,raceID);
 if(new URLSearchParams(location.search).get('assignment')==='quantifiers')start(0,quantID);
+if(new URLSearchParams(location.search).get('assignment')==='say-practice')sayPractice();
+if(new URLSearchParams(location.search).get('assignment')==='say-tell')start(0,sayID);
+if(new URLSearchParams(location.search).get('assignment')==='vocabulary-5-10')start(0,vocabID);
 checkRemote().then(()=>{if(view==='home')home();else if(view==='status'&&!busy)report(nowTask);resumeLocked()});
 </script></body></html>
