@@ -183,8 +183,9 @@ button:focus-visible{outline:3px solid var(--teal); outline-offset:2px}
 
   <section class="panel">
     <div class="tabs" id="tabs">
+      <button class="tab on" data-t="practice">Практика · ЕГЭ</button>
       <button class="tab" data-t="pairs">Перевод <small id="s-pairs"></small></button>
-      <button class="tab on" data-t="col">Коллокации <small id="s-col"></small></button>
+      <button class="tab" data-t="col">Коллокации <small id="s-col"></small></button>
       <button class="tab" data-t="facts">Важное <small id="s-facts"></small></button>
       <button class="tab" data-t="text">Текст <small id="s-text"></small></button>
       <button class="tab" data-t="pron">Произношение <small id="s-pron"></small></button>
@@ -194,6 +195,7 @@ button:focus-visible{outline:3px solid var(--teal); outline-offset:2px}
 </main>
 
 <script src="../shared/lexika-fipi.js?v=20261115"></script>
+<script src="../shared/lexika-practice.js?v=20261226"></script>
 <script src="../card-audio.js?v=1"></script>
 <script>
 const MEMO = [
@@ -729,7 +731,7 @@ const $ = id => document.getElementById(id);
 const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
 const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
 
-let bi=0, order=[], ci=0, dir="en", tab="col", state={};
+let bi=0, order=[], ci=0, dir="en", tab="practice", state={};
 
 function chips(){
   $("chips").innerHTML = B.map((b,i)=>`<button class="chip${i===bi?" on":""}" data-i="${i}"><b>${b.letter||i+1}</b>${b.short}</button>`).join("");
@@ -765,7 +767,7 @@ $("restart").onclick=()=>{ order=B[bi].cards.map((_,k)=>k); ci=0; showCard(false
 $("dirEn").onclick=()=>{ dir="en"; $("dirEn").classList.add("on"); $("dirRu").classList.remove("on"); showCard(false); };
 $("dirRu").onclick=()=>{ dir="ru"; $("dirRu").classList.add("on"); $("dirEn").classList.remove("on"); showCard(false); };
 document.addEventListener("keydown",e=>{
-  if(e.target.closest("button")) return;
+  if(e.target.closest("button,input,textarea,select")) return;
   if(e.key==="ArrowRight") $("next").click();
   if(e.key==="ArrowLeft") $("prev").click();
 });
@@ -782,11 +784,11 @@ function scores(){
   $("s-text").textContent=b.text?`${state.text.done}/${b.text.s.length}`:"";
   $("s-pron").textContent=b.pron?`${state.pron.done}/${b.pron.length}`:"";
 }
-function renderTab(){ ({pairs:renderPairs, col:renderCol, facts:renderFacts, text:renderText, pron:renderPron})[tab](); }
+function renderTab(){ if(tab==="practice" && window.LexPractice){LexPractice.render(B[bi],B===MEMO?"m":"f",bi);return} if(window.LexPractice)LexPractice.stop(); ({pairs:renderPairs, col:renderCol, facts:renderFacts, text:renderText, pron:renderPron,practice:renderPairs})[tab](); }
 
 /* какие вкладки есть у блока: «Перевод» — у всех, остальные — только если в блоке есть данные */
 function tabsFor(b){
-  const has=t=>t==="pairs"||!!b[t];
+  const has=t=>t==="pairs"||t==="practice"||!!b[t];
   if(!has(tab)) tab="pairs";
   if(tab==="pairs" && b.col) tab="col";
   document.querySelectorAll(".tab").forEach(x=>{ x.hidden=!has(x.dataset.t); x.classList.toggle("on",x.dataset.t===tab); });
