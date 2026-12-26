@@ -55,7 +55,7 @@ main.wrap:has(.footpair){padding-bottom:10px}
 @media(max-width:620px){.assignment-info{display:grid;font-size:14px;gap:5px}.assignment-info+.hero{margin-top:10px}main.wrap:has(>.assignment-info:first-child){padding-top:10px}main.wrap:has(>.assignment-info:first-child) .hero{height:clamp(225px,28vh,245px)}.assignment-info svg{width:16px;height:16px}.assignment-info span{gap:6px}main.wrap:has(>.assignment-info:first-child) .tile{height:clamp(132px,15.9vh,145px)}}
 @media(max-width:365px){.assignment-info{font-size:13px}}
 @media(max-width:440px){.assignment-info span:last-child{font-size:13px;line-height:1.4}.assignment-info span:last-child svg{flex-shrink:0}}
-</style></head>
+.latest-teacher{border:2px solid #6c4ce1;background:#f0edff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;margin-bottom:12px}.latest-teacher h2{font-size:clamp(22px,2vw,28px);margin:3px 0}.latest-teacher p{font-size:15px}.latest-teacher .stamp{color:#593cce}.latest-teacher .row{justify-content:flex-end}@media(max-width:720px){.latest-teacher{display:grid;padding:12px}.latest-teacher .row{justify-content:flex-start}}</style></head>
 <body><header class="top"><div class="wrap between" id="top"></div></header>
 <div id="warn" role="status" hidden class="warning">Progress is available for this session only. Download your report before closing.</div>
 <main class="wrap" id="main" tabindex="-1"></main>
@@ -114,12 +114,12 @@ function page(title,body,tab=1,back='lessons()',backText='Lessons'){
 }
 function home(){
  const n=count();
- show(`<section class="hero"><div class="eyebrow"><span class="tag">${ic('book')}Prepare 2</span>Unit 10</div>
+ show(`<section class="panel latest-teacher"><div><div class="stamp">NEW · Homework · 26 December</div><h2>Say & tell · Units 5–10</h2><p>12 practice items · 10 grammar questions · 30 vocabulary questions</p></div><div class="row">${btn('Open homework','homework()','primary','arrow')}${btn('Входящие','inbox()','soft','inbox')}</div></section><section class="hero"><div class="eyebrow"><span class="tag">${ic('book')}Prepare 2</span>Unit 10</div>
  <h1>Buying things</h1><p>Get ready for your team’s ski trip.</p>
  <div class="row">${btn(n===4?'Review lesson':s.last==='warm'?'Start lesson':'Continue lesson',n===4?'lessons()':'resume()','primary','arrow')}<div class="label">${ic('clock')}30 min</div></div></section>
  <div class="between zone"><h2>Practice zone</h2><div class="row">${track(n,4)}${n} of 4 complete</div></div>
  <div class="cards">${labels.map((t,i)=>`<button class="tile c${i}" onclick="openTask(${i})"><strong>${names[i]}</strong><small>${done(i)?'Done · '+(i===3?'Role-play':score(i)+'/10'):t}</small><span class="round">${ic(done(i)?'tick':'arrow')}</span><span class="art"></span></button>`).join('')}</div>
- <div class="assignment-info" lang="en-GB"><span>${ic('calendar')}Homework · <time datetime="2026-12-14">14 December 2026</time></span><span>${ic('book')}Lessons on Mondays at 15:00 and Fridays at 14:00</span></div><div class="footpair"><button class="homework" onclick="overview()"><span class="hwicon">${ic('book')}</span><span class="hwtitle"><b>Units 7–10 · Review</b><small>4 units · 40 questions · Teacher preview</small></span><span class="label">${ic('arrow')}</span></button><button class="homework" onclick="homework()"><span class="hwicon">${ic('bag')}</span><span class="hwtitle"><b>Varya Homework</b><small>The ski trip · 1 attempt</small></span><span class="label">${done(4)?'View results':s.answers[4].length?'Continue homework':'Open homework'}${ic('arrow')}</span></button></div>`,0)
+ <div class="assignment-info" lang="en-GB"><span>${ic('calendar')}Homework · <time datetime="2026-12-26">26 December 2026</time></span><span>${ic('book')}Lessons on Mondays at 15:00 and Fridays at 14:00</span></div><div class="footpair"><button class="homework" onclick="overview()"><span class="hwicon">${ic('book')}</span><span class="hwtitle"><b>Units 7–10 · Review</b><small>4 units · 40 questions · Teacher preview</small></span><span class="label">${ic('arrow')}</span></button></div>`,0)
 }
 function remember(value){s.last=value;save()}
 function resume(){if(s.last==='warm')warm();else if(s.last==='cards')cards();else if(s.last==='shop')shop();else if(s.last==='finish')finish();else quiz(+s.last)}
@@ -166,7 +166,7 @@ function demo(j){
 function previewAnswer(el,j){let correct=el.textContent===bank[j][1];el.classList.add(correct?'yes':'no');el.textContent+=(correct?' ✓':' ✗');el.disabled=true;$('#key').open=true}
 
 
-function homework(){location.href='../varya-homework/?v=hw141226'}
+function homework(){location.href='../varya-homework/?v=hw261226'}
 function inbox(){
  page('Входящие',`<section class="panel stack" lang="ru"><div class="between"><h2>Varya Homework</h2>${btn('Обновить','loadWork(true)','soft','replay')}</div><div class="stack snug" id="sentWork" aria-live="polite"></div></section>`,3,'home()','Уроки');loadWork(false)
 }
@@ -188,7 +188,7 @@ async function loadWork(ask){
  head.textContent=(row.test_title||'Варя')+' · '+(data.score??row.score??'—')+'/'+(data.total||row.max_score||10)+' · '+new Date(row.created_at).toLocaleString('ru-RU',{timeZone:'Asia/Yekaterinburg'});
  wrap.append(head);let items=data.items||row.details;
  if(Array.isArray(items)&&items.length){
- if(items.length===40){for(let i=0;i<4;i++){let part=items.slice(i*10,i*10+10),h=document.createElement('p');h.textContent='Unit '+(i+7)+' · '+units[i]+' — '+part.filter(q=>q.ok).length+'/10';wrap.append(h)}}
+ if(items.length===40){for(let i=0;i<4;i++){let part=items.slice(i*10,i*10+10),h=document.createElement('p');h.textContent='Unit '+(i+7)+' · '+units[i]+' — '+part.filter(q=>q.ok).length+'/10';wrap.append(h)}}else if(row.test_id==='varya:prepare2-vocab-u5-10-20261226'&&items.length===30){const labels=['Moments in history','What a great job!','An exciting trip','Favourite places','Clothes and fashion','Buying things'];for(let i=0;i<6;i++){let part=items.filter(q=>q.unit===i+5),h=document.createElement('p');h.textContent='Unit '+(i+5)+' · '+labels[i]+' — '+part.filter(q=>q.ok).length+'/'+part.length;wrap.append(h)}}
  for(let q of items){let p=document.createElement('p');p.className=q.ok?'yes':'no';p.textContent=q.number+'. '+q.question+' → '+q.answer+(q.ok?' ✓':' · Верно — '+q.correct+'. '+q.tip);wrap.append(p)}}
  else{let p=document.createElement('p');p.textContent=JSON.stringify(data);wrap.append(p)}
  out.append(wrap)
