@@ -1,0 +1,82 @@
+name: Protect approved agent rules
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  guard:
+    name: Approved rules guard
+    runs-on: ubuntu-latest
+    steps:
+      - name: Inspect changed paths without executing repository code
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.parse
+          from pathlib import PurePosixPath
+
+          with open(os.environ["GITHUB_EVENT_PATH"]) as f:
+              event = json.load(f)
+          api = os.environ["GITHUB_API_URL"].rstrip("/")
+          repo = os.environ["GITHUB_REPOSITORY"]
+          def get(path):
+              req = urllib.request.Request(api + "/repos/" + repo + path, headers={
+                  "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                  "Accept": "application/vnd.github+json",
+                  "X-GitHub-Api-Version": "2022-11-28",
+              })
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  return json.load(resp)
+
+          kind = os.environ["GITHUB_EVENT_NAME"]
+          if kind == "pull_request_target":
+              pr = event["pull_request"]
+              expected = pr["changed_files"]
+              if expected > 3000:
+                  raise SystemExit("Cannot verify all PR paths: limit exceeded")
+              files = []
+              for page in range(1, 31):
+                  batch = get(f"/pulls/{pr['number']}/files?per_page=100&page={page}")
+                  files.extend(batch)
+                  if len(batch) < 100:
+                      break
+              if len(files) != expected:
+                  raise SystemExit("File list incomplete or PR changed; rerun")
+          else:
+              before, after = event["before"], event["after"]
+              if event.get("forced") or before == "0" * 40:
+                  raise SystemExit("Cannot verify a forced or initial branch update")
+              result = get("/compare/" + before + "..." + after)
+              files = result.get("files")
+              if files is None or len(files) >= 300:
+                  raise SystemExit("Cannot verify all push paths: compare limit")
+          def protected(path):
+              p = PurePosixPath(path)
+              parts = tuple(x.lower() for x in p.parts)
+              name = p.name.lower()
+              return (
+                  name in {"agents.md", "rules.md", "design_standard.md", "codeowners"}
+                  or name.startswith("ege_master_template")
+                  or parts[:2] in {(".agents", "skills"), (".github", "rulesets")}
+                  or parts[:1] == ("ege-written-exam-ui",)
+                  or any(x in {"tests", "test", "__tests__"} for x in parts[:-1])
+                  or name.startswith("test_") or ".test." in name or ".spec." in name
+                  or path.lower() == ".github/workflows/protect-agent-rules.yml"
+              )
+
+          touched = sorted({f[k] for f in files for k in ("filename", "previous_filename") if f.get(k)})
+          blocked = [p for p in touched if protected(p)]
+          if blocked:
+              print("Protected files changed. Owner must review manually:")
+              for path in blocked:
+                  print(repr(path))
+              raise SystemExit(1)
+          print("No protected paths changed.")
+          PY
