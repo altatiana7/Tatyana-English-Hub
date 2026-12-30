@@ -10,7 +10,8 @@ const materials={
  '2B':[{title:'Revision 2A + 2B · On top of the world · Past continuous',url:'2b-on-top-of-the-world.html?v=20261108d',type:'learn'},{title:'Holiday Photo Detective · Past Simple & Past Continuous',url:'2b-holiday-photo-detective.html?v=20261115a',type:'learn'}],
  '2C':[
   {title:'2C · Lesson 1 · English File finish-up',desc:'Verb phrases → Past Simple & Past Continuous → connectors and Satnav → one interview',url:'the-perfect-gift.html?route=file&v=2c-photo-layout',type:'learn'},
-  {title:'2C · Lesson 2 · The Perfect Gift',desc:'Prediction → film vocabulary → four scenes → past tenses from the film → retell',url:'the-perfect-gift.html?route=film&v=2c-photo-layout',type:'learn'}
+  {title:'2C · Lesson 2 · The Perfect Gift',desc:'Prediction → film vocabulary → four scenes → past tenses from the film → retell',url:'the-perfect-gift.html?route=film&v=2c-photo-layout',type:'learn'},
+  {title:'2C · Homework · The Midnight Portfolio',desc:'3D story with 2 endings → 14 modern collocations → Past Continuous & Simple + connectors → one try',url:'../maya-english-hub/homework-2c-midnight-portfolio.html?from=course&v=20261230a',type:'practice'}
  ]
 };
 const $=s=>document.querySelector(s),links=$('#links'),screen=$('#screen'),body=$('#body');let active=null,lastFocus=null;let completed=[];try{completed=JSON.parse(localStorage.getItem('maya-course-completed')||'[]');if(!Array.isArray(completed))completed=[];completed=completed.filter(x=>x!=='1C')}catch{}
