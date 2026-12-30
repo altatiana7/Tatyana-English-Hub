@@ -908,7 +908,7 @@ function getProgress() {
   return { b, done, max };
 }
 
-// Local neural recordings · British English (Kokoro bf_emma).
+// Local neural recordings · British English (Kokoro bf_lily).
 const narrator = new Audio();
 narrator.preload = 'none';
 let playbackToken = 0;
@@ -934,7 +934,7 @@ function playClips(ids) {
     if (token !== playbackToken) return;
     if (index >= ids.length) { audioStatus(''); return; }
     const id = ids[index++];
-    narrator.src = 'media/midnight-voice/' + id + '.mp3?v=20261230';
+    narrator.src = 'media/midnight-voice/' + id + '.mp3?v=20261230-lily';
     narrator.playbackRate = selectedRate();
     narrator.onended = next;
     narrator.onerror = () => {if(token === playbackToken) audioStatus('Audio unavailable. Please try again.');};
@@ -949,7 +949,7 @@ function renderAudioBar(playLabel, textId) {
       '<button type="button" class="small" data-act="stopSpeak">Stop</button>' +
       '<label><small>Speed:</small> <select data-act="rate">' +
         [0.9, 1, 1.1].map(r => '<option value="' + r + '"' + (selectedRate() === r ? ' selected' : '') + '>' + r + 'x</option>').join('') +
-      '</select></label><small>British English</small><span class="audio-status" role="status"></span>' +
+      '</select></label><small>British English · Lily</small><span class="audio-status" role="status"></span>' +
     '</div>';
 }
 function foldInfo(html, label='Instructions', open=false) {
