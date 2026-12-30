@@ -589,6 +589,7 @@ a { color: var(--plum); text-underline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
 }
+ .fold-info{margin:6px 0 10px;padding:0;border:0;background:transparent}.fold-info summary{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);color:var(--ink);font-size:13px;font-weight:700;cursor:pointer;list-style:none}.fold-info summary::-webkit-details-marker{display:none}.fold-info summary:after{content:'+';font-size:16px;line-height:1}.fold-info[open] summary:after{content:'−'}.fold-body{padding:9px 0 2px}.fold-body p{margin:0}.audio-status{font-size:12px;color:var(--teal)}
 </style>
 </head>
 <body>
@@ -702,7 +703,7 @@ function defaultState() {
     writingText: '',
     voiceOption: 0,
     speakChecked: {},
-    speechRate: 0.95,
+    speechRate: 1,
     voiceName: ''
   };
 }
@@ -907,64 +908,54 @@ function getProgress() {
   return { b, done, max };
 }
 
-// --- Web Speech API UK Narrator ---
-let availableVoices = [];
-function loadVoices() {
-  if (!('speechSynthesis' in window)) return;
-  const all = window.speechSynthesis.getVoices() || [];
-  availableVoices = all.filter(v => /^en/i.test(v.lang));
-  if (!S.voiceName && availableVoices.length) {
-    const preferred =
-      availableVoices.find(v => /en[-_]GB/i.test(v.lang) && /natural|google|sonia|libby|serena|daniel/i.test(v.name)) ||
-      availableVoices.find(v => /en[-_]GB/i.test(v.lang)) ||
-      availableVoices.find(v => /natural|google|aria|jenny|zira/i.test(v.name)) ||
-      availableVoices[0];
-    if (preferred) S.voiceName = preferred.name;
-  }
+// Local neural recordings · British English (Kokoro bf_emma).
+const narrator = new Audio();
+narrator.preload = 'none';
+let playbackToken = 0;
+function selectedRate() {
+  const r = Number(S.speechRate);
+  return [0.9,1,1.1].includes(r) ? r : 1;
 }
-if ('speechSynthesis' in window) {
-  loadVoices();
-  window.speechSynthesis.onvoiceschanged = () => { loadVoices(); updateVoiceSelect(); };
+function audioStatus(t) {
+  document.querySelectorAll('.audio-status').forEach(el => {el.textContent = t;});
 }
 function stopSpeech() {
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  playbackToken++;
+  narrator.pause();
+  narrator.onended = null;
+  narrator.onerror = null;
+  audioStatus('');
 }
-function stripTokens(text) {
-  return text.replace(/\[\[(pc|ps|cn):([^\]]+)\]\]/g, '$2');
-}
-function speakText(text) {
-  if (!('speechSynthesis' in window)) return;
+function playClips(ids) {
   stopSpeech();
-  const u = new SpeechSynthesisUtterance(stripTokens(text));
-  u.rate = Number(S.speechRate) || 0.95;
-  u.lang = 'en-GB';
-  const v = availableVoices.find(x => x.name === S.voiceName);
-  if (v) { u.voice = v; u.lang = v.lang; }
-  window.speechSynthesis.speak(u);
+  const token = playbackToken;
+  let index = 0;
+  function next() {
+    if (token !== playbackToken) return;
+    if (index >= ids.length) { audioStatus(''); return; }
+    const id = ids[index++];
+    narrator.src = 'media/midnight-voice/' + id + '.mp3?v=20261230';
+    narrator.playbackRate = selectedRate();
+    narrator.onended = next;
+    narrator.onerror = () => {if(token === playbackToken) audioStatus('Audio unavailable. Please try again.');};
+    audioStatus('Playing · British English');
+    narrator.play().catch(() => {if(token === playbackToken) audioStatus('Playback interrupted. Press Play again.');});
+  }
+  next();
 }
 function renderAudioBar(playLabel, textId) {
-  if (!('speechSynthesis' in window)) {
-    return '<div class="audio-bar"><small>Audio narrator requires a browser with Web Speech support.</small></div>';
-  }
-  const opts = availableVoices.length
-    ? availableVoices.map(v => '<option value="' + esc(v.name) + '"' + (v.name === S.voiceName ? ' selected' : '') + '>' + esc(v.name) + ' (' + esc(v.lang) + ')</option>').join('')
-    : '<option value="">Default English voice</option>';
-  return (
-    '<div class="audio-bar">' +
+  return '<div class="audio-bar">' +
       '<button type="button" class="small teal-btn" data-act="speak:' + textId + '">Play · ' + esc(playLabel) + '</button>' +
       '<button type="button" class="small" data-act="stopSpeak">Stop</button>' +
       '<label><small>Speed:</small> <select data-act="rate">' +
-        [0.85, 0.95, 1.1].map(r => '<option value="' + r + '"' + (Number(S.speechRate) === r ? ' selected' : '') + '>' + r + 'x</option>').join('') +
-      '</select></label>' +
-      '<label><small>Voice:</small> <select class="voice-sel" data-act="voice">' + opts + '</select></label>' +
-    '</div>'
-  );
+        [0.9, 1, 1.1].map(r => '<option value="' + r + '"' + (selectedRate() === r ? ' selected' : '') + '>' + r + 'x</option>').join('') +
+      '</select></label><small>British English</small><span class="audio-status" role="status"></span>' +
+    '</div>';
 }
-function updateVoiceSelect() {
-  document.querySelectorAll('.voice-sel').forEach(sel => {
-    sel.innerHTML = availableVoices.map(v => '<option value="' + esc(v.name) + '"' + (v.name === S.voiceName ? ' selected' : '') + '>' + esc(v.name) + ' (' + esc(v.lang) + ')</option>').join('');
-  });
+function foldInfo(html, label='Instructions', open=false) {
+  return '<details class="fold-info"' + (open ? ' open' : '') + '><summary>' + esc(label) + '</summary><div class="fold-body">' + html + '</div></details>';
 }
+window.addEventListener('pagehide',stopSpeech);
 
 function renderSendButtonHtml(isSmall) {
   const s = getSent();
@@ -1016,7 +1007,7 @@ function renderTopBanner() {
   if (s) {
     return '<div class="hw-banner done-banner"><strong>✓ Работа отправлена учителю' + (s.at ? ' (' + esc(s.at) + ')' : '') + '.</strong> Все ответы зафиксированы (1 попытка) и уже доступны преподавателю в Homework Check.</div>';
   }
-  return '<div class="hw-banner"><strong>Режим ДЗ (строго 1 попытка):</strong> после выбора варианта или нажатия «Сохранить ответ» исправить ответ нельзя. Правильные ответы проверит учитель после нажатия <strong>«Отправить учителю на проверку»</strong>.</div>';
+  return foldInfo('<p>После выбора варианта или нажатия «Сохранить ответ» исправить ответ нельзя. Правильные ответы проверит учитель после нажатия <strong>«Отправить учителю на проверку»</strong>.</p>', 'Homework rules · 1 attempt');
 }
 
 function renderWarmup() {
@@ -1028,7 +1019,7 @@ function renderWarmup() {
     renderTopBanner() +
     '<section class="panel">' +
       '<div class="between"><h2>' + esc(D.warmup.title) + '</h2><span class="badge once">' + esc(D.warmup.tag) + '</span></div>' +
-      '<p class="muted">' + esc(D.warmup.rule) + '</p>' +
+      foldInfo('<p class="muted">' + esc(D.warmup.rule) + '</p>') +
       '<div class="hero-grid">' +
         '<div class="scene-img-wrap" data-zoom="scene1" data-cap="Scene 1 · Rain Over Soho (9:40 p.m.)">' +
           '<img src="' + D.images.scene1 + '" alt="Rainy Soho London street outside an art gallery at night">' +
@@ -1065,7 +1056,7 @@ function renderCollocations() {
     renderTopBanner() +
     '<section class="panel">' +
       '<div class="between"><h2>Step 2 · Modern Adult Collocations (14)</h2><span class="badge teal">Карточка ' + (S.cardIx + 1) + ' / ' + D.collocations.length + '</span></div>' +
-      '<p class="muted">Изучи современные разговорные и рабочие коллокации уровня B1+, послушай произношение и примеры перед выполнением теста ниже.</p>' +
+      foldInfo('<p class="muted">Изучи современные разговорные и рабочие коллокации уровня B1+, послушай произношение и примеры перед выполнением теста ниже.</p>') +
       renderAudioBar('Collocation & example', 'vocabCard') +
       '<div class="flashcard">' +
         '<span class="badge accent">' + esc(item.tag) + '</span>' +
@@ -1084,7 +1075,7 @@ function renderCollocations() {
     '</section>' +
     '<section class="panel">' +
       '<div class="between"><h2>Exercise 1 · Modern Collocations in Context</h2><span class="badge once">1 попытка · ' + doneCount + ' / ' + D.collocQuiz.length + '</span></div>' +
-      '<p class="muted">Выбери современную коллокацию, которая точно подходит по смыслу.</p>' +
+      foldInfo('<p class="muted">Выбери современную коллокацию, которая точно подходит по смыслу.</p>') +
       D.collocQuiz.map((q, qi) => {
         const picked = S.cQuiz[qi];
         const locked = picked !== undefined || isLockedAll();
@@ -1112,7 +1103,7 @@ function renderStory() {
     renderTopBanner() +
     '<section class="panel ' + (S.highlightGrammar ? 'hl-on' : '') + '">' +
       '<div class="between">' +
-        '<div><h2>Step 3 · ' + esc(D.story.title) + '</h2><p class="muted" style="margin:2px 0 0">' + esc(D.story.subtitle) + '</p></div>' +
+        '<div><h2>Step 3 · ' + esc(D.story.title) + '</h2>' + foldInfo('<p class="muted">' + esc(D.story.subtitle) + '</p>', 'About the story') + '</div>' +
         '<button type="button" class="small ' + (S.highlightGrammar ? 'teal-btn' : '') + '" data-act="toggleHL">' + (S.highlightGrammar ? '✓ Подсветка 2C ВКЛ' : 'Подсветить грамматику 2C') + '</button>' +
       '</div>' +
       (S.highlightGrammar
@@ -1130,7 +1121,7 @@ function renderStory() {
             '<div>' +
               '<div class="between"><span class="badge accent">' + esc(sc.num) + '</span><button type="button" class="small ghost" data-act="speakScene:' + idx + '">Слушать сцену</button></div>' +
               '<h3 style="margin-top:8px">' + esc(sc.heading) + '</h3>' +
-              '<p class="story-prose">' + formatStory(sc.text) + '</p>' +
+              foldInfo('<p class="story-prose">' + formatStory(sc.text) + '</p>', 'Read the scene', S.highlightGrammar) +
             '</div>' +
           '</article>'
         )).join('') +
@@ -1144,12 +1135,12 @@ function renderStory() {
           '<button type="button" class="small teal-btn" data-act="speak:ending">Слушать Ending ' + S.ending + '</button>' +
         '</div>' +
         '<h3>' + esc(endObj.label) + ' <span class="badge plum">' + esc(endObj.badge) + '</span></h3>' +
-        '<p class="story-prose" style="margin-bottom:0">' + formatStory(endObj.text) + '</p>' +
+        foldInfo('<p class="story-prose" style="margin-bottom:0">' + formatStory(endObj.text) + '</p>', 'Read this ending', S.highlightGrammar) +
       '</div>' +
     '</section>' +
     '<section class="panel">' +
       '<div class="between"><h2>Exercise 2 · Story Detective Quiz</h2><span class="badge once">1 попытка · ' + doneCount + ' / ' + D.story.comprehension.length + '</span></div>' +
-      '<p class="muted">Ответь на вопросы по сюжету (Сцены 1–4 + обе концовки A и B). На каждый вопрос 1 попытка.</p>' +
+      foldInfo('<p class="muted">Ответь на вопросы по сюжету (Сцены 1–4 + обе концовки A и B). На каждый вопрос 1 попытка.</p>') +
       D.story.comprehension.map((c, ci) => {
         const picked = S.compAns[ci];
         const locked = picked !== undefined || isLockedAll();
@@ -1176,7 +1167,7 @@ function renderGrammarLab() {
     renderTopBanner() +
     '<section class="panel">' +
       '<div class="between"><h2>Exercise 3 · ' + esc(D.grammarLab.title) + '</h2><span class="badge once">1 попытка · ' + lockedCount + ' / ' + D.grammarLab.items.length + '</span></div>' +
-      '<p class="muted">' + esc(D.grammarLab.intro) + '</p>' +
+      foldInfo('<p class="muted">' + esc(D.grammarLab.intro) + '</p>') +
       '<details><summary>Шпаргалка English File 2B & 2C (нажми, чтобы открыть)</summary>' +
         '<div class="ref-grid">' +
           '<div class="ref-card"><strong>Past Continuous (was/were + V-ing)</strong><br><small>Длительное действие в процессе в конкретный момент прошлого или фон истории.<br><em>“Rain was pouring and a pianist was playing.”</em></small></div>' +
@@ -1219,7 +1210,7 @@ function renderConnectors() {
     renderTopBanner() +
     '<section class="panel">' +
       '<div class="between"><h2>Exercise 4A · 2C Connectors & Time Sequencers</h2><span class="badge once">1 попытка · ' + doneA + ' / ' + D.connectors.partA.length + '</span></div>' +
-      '<p class="muted">Выбери верную связку: <strong>because</strong> (причина), <strong>so</strong> (результат), <strong>but / although</strong> (контраст), <strong>while / suddenly / twenty minutes later</strong> (время).</p>' +
+      foldInfo('<p class="muted">Выбери верную связку: <strong>because</strong> (причина), <strong>so</strong> (результат), <strong>but / although</strong> (контраст), <strong>while / suddenly / twenty minutes later</strong> (время).</p>') +
       D.connectors.partA.map((q, idx) => {
         const picked = S.connA[idx];
         const locked = picked !== undefined || isLockedAll();
@@ -1239,7 +1230,7 @@ function renderConnectors() {
     '</section>' +
     '<section class="panel">' +
       '<div class="between"><h2>Exercise 4B · Sentence Transformation</h2><span class="badge once">1 попытка · ' + doneB + ' / ' + D.connectors.partB.length + '</span></div>' +
-      '<p class="muted">Объедини два предложения в одно с помощью указанного коннектора. После сохранения ответ фиксируется.</p>' +
+      foldInfo('<p class="muted">Объедини два предложения в одно с помощью указанного коннектора. После сохранения ответ фиксируется.</p>') +
       D.connectors.partB.map((q, idx) => {
         const val = S.connB[idx] || '';
         const locked = Boolean(S.connBLocked[idx]) || isLockedAll();
@@ -1286,7 +1277,7 @@ function renderFixWriteSend() {
     renderTopBanner() +
     '<section class="panel">' +
       '<div class="between"><h2>Exercise 5 · Spot & Fix the Grammar Slip</h2><span class="badge once">1 попытка · ' + errDone + ' / ' + D.errorSpotter.length + '</span></div>' +
-      '<p class="muted">В каждом предложении есть одна типичная ошибка уровня B1. Выбери верный вариант (1 попытка).</p>' +
+      foldInfo('<p class="muted">В каждом предложении есть одна типичная ошибка уровня B1. Выбери верный вариант (1 попытка).</p>') +
       D.errorSpotter.map((q, idx) => {
         const picked = S.errAns[idx];
         const locked = picked !== undefined || sent;
@@ -1463,20 +1454,12 @@ document.addEventListener('click', ev => {
   if (act === 'stopSpeak') { stopSpeech(); return; }
   if (act === 'speak') {
     const target = parts[1];
-    if (target === 'vocabCard') {
-      const v = D.collocations[S.deck[S.cardIx]];
-      speakText(v.phrase + '. ' + v.example);
-    } else if (target === 'fullStory') {
-      speakText(D.story.scenes.map(s => s.heading + '. ' + s.text).join(' '));
-    } else if (target === 'ending') {
-      speakText(D.story.endings[S.ending].text);
-    }
+    if (target === 'vocabCard') playClips(['vocab' + S.deck[S.cardIx]]);
+    else if (target === 'fullStory') playClips(['scene0','scene1','scene2','scene3']);
+    else if (target === 'ending') playClips(['ending' + S.ending]);
     return;
   }
-  if (act === 'speakScene') {
-    const sc = D.story.scenes[Number(parts[1])];
-    speakText(sc.heading + '. ' + sc.text);
-  }
+  if (act === 'speakScene') playClips(['scene' + Number(parts[1])]);
 });
 
 document.addEventListener('input', ev => {
@@ -1505,8 +1488,7 @@ document.addEventListener('input', ev => {
 document.addEventListener('change', ev => {
   const el = ev.target.closest('[data-act]');
   if (!el) return;
-  if (el.dataset.act === 'rate') { S.speechRate = Number(el.value); save(); }
-  if (el.dataset.act === 'voice') { S.voiceName = el.value; save(); }
+  if (el.dataset.act === 'rate') { S.speechRate = Number(el.value); narrator.playbackRate = selectedRate(); save(); }
 });
 
 document.addEventListener('submit', ev => {
