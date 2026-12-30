@@ -33,12 +33,15 @@ const $=id=>document.getElementById(id);
 const mk=(tag,text,host,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;if(host)host.append(n);return n};
 const canonicalKatyaId=id=>String(id??'').replace(/^hw1216-(g(?:1[1-9]|20)|wf(?:[1-9]|10)|v1[1-5])$/,'exam-20261216:$1');
 const legacyKatyaId=id=>/^exam-20261216:(g(?:1[1-9]|20)|wf(?:[1-9]|10)|v1[1-5])$|^hw-20261220:(r|g|w|e[1-3])$/.test(id);
+// Exact historical assignment IDs from Arina's own homework portal; preserve IDs and existing submissions.
+const arinaHomeworkIds=new Set(["hw1230-r","hw1230-g","hw1230-wf","hw1230-e1","hw1230-e2","hw1230-essay","hw1230-iv19","hw1230-iv33","hw1230-iv26","hw1230-iv10","hw1230-iv16","hw1230-photo","hw1220-ng","hw1220-nv","hw1220-e1","hw1220-e2","hw1220-e3","hw1220-e4","hw1220-e5","hw1220-e6","hw1223-listening23"]);
 const type=r=>{const id=String(r.test_id||''), title=String(r.test_title||'');
 const prefix=[['katya-ege:','Катя ЕГЭ'],['arina:','Арина'],['gabi:','Габи'],['varya:','Варя'],['vika:','Вика'],['timofey:','Тимофей']];
 for(const [p,n] of prefix)if(id.startsWith(p))return n;
+if(arinaHomeworkIds.has(id))return 'Арина';
 if(legacyKatyaId(canonicalKatyaId(id))||/^Катя\s*[·:–—]/i.test(title))return 'Катя ЕГЭ';
 if(/^Арина\s*[·:–—]/i.test(title)||/^(w[1-9](?:l[1-9])?[-:]|rec-w[1-9]|arina[-_])/i.test(id))return 'Арина';
-return 'Другие работы'};
+return 'Не определён'};
 const val=x=>typeof x==='object'&&x!==null?JSON.stringify(x):String(x??'—');
 const stamp=x=>{const d=new Date(x);return x&&!isNaN(d)?d.toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'}):'Дата не указана'};
 let rows=[],active=null,key='',selectedDate=null,page=0,datePage=0;
