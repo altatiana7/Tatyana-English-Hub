@@ -772,10 +772,23 @@ function isLockedAll() {
 }
 
 // --- Supabase Submit & Offline Flush ---
+async function confirmedOnServer() {
+  const params = new URLSearchParams({test_id:'eq.'+PFX+D.meta.testId,select:'test_id'});
+  const r = await fetch(DB + '/rest/v1/rpc/get_arina_done?' + params, {
+    method:'POST', headers:HEADERS, body:'{}', signal:AbortSignal.timeout(12000)
+  });
+  if (!r.ok) throw new Error('confirmation_http_'+r.status);
+  const rows = await r.json();
+  if (!Array.isArray(rows)) throw new Error('confirmation_invalid');
+  return rows.some(x => x && x.test_id === PFX + D.meta.testId);
+}
 async function submitToSupabase(payload) {
+  // Check for a previously accepted attempt before retrying after uncertain delivery.
+  if (await confirmedOnServer()) return true;
   const r = await fetch(DB + '/rest/v1/rpc/submit_arina_homework', {
     method: 'POST',
     headers: HEADERS,
+    signal: AbortSignal.timeout(20000),
     body: JSON.stringify({
       p_test_id: PFX + D.meta.testId,
       p_test_title: D.meta.testTitle,
@@ -785,7 +798,8 @@ async function submitToSupabase(payload) {
       p_details: []
     })
   });
-  if (!r.ok) throw new Error('submit_failed');
+  if (!r.ok) throw new Error('submit_http_'+r.status);
+  if (!(await confirmedOnServer())) throw new Error('confirmation_missing');
   if (window.HWLock && typeof window.HWLock.forget === 'function') window.HWLock.forget();
   return true;
 }
@@ -793,14 +807,7 @@ async function submitToSupabase(payload) {
 async function checkRemoteSent() {
   if (getSent()) return;
   try {
-    const r = await fetch(DB + '/rest/v1/rpc/get_arina_done', {
-      method: 'POST',
-      headers: HEADERS,
-      body: '{}'
-    });
-    if (!r.ok) return;
-    const rows = await r.json();
-    if (Array.isArray(rows) && rows.some(x => x && x.test_id === PFX + D.meta.testId)) {
+    if (await confirmedOnServer()) {
       setSent({ at: '', data: {}, pending: false });
       render();
     }
@@ -808,17 +815,29 @@ async function checkRemoteSent() {
 }
 
 let flushing = false;
+let sendIssue = '';
 async function flushPending() {
   const o = getSent();
-  if (!o || !o.pending || flushing) return;
+  if (!o || !o.pending || flushing) return false;
   flushing = true;
+  sendIssue = '';
+  render();
   try {
+    if (!o.data || !Array.isArray(o.data.sections)) throw new Error('missing_saved_payload');
     await submitToSupabase(o.data);
     o.pending = false;
     setSent(o);
+    if (window.HWLock && typeof window.HWLock.forget === 'function') window.HWLock.forget();
+    return true;
+  } catch (e) {
+    sendIssue = e && e.message === 'missing_saved_payload'
+      ? 'Saved answers are unavailable on this device.'
+      : 'Delivery has not been confirmed. Your answers are still saved on this device.';
+    return false;
+  } finally {
+    flushing = false;
     render();
-  } catch {}
-  flushing = false;
+  }
 }
 window.addEventListener('online', flushPending);
 window.addEventListener('load', () => { setTimeout(flushPending, 1200); setTimeout(checkRemoteSent, 1400); });
@@ -999,9 +1018,8 @@ window.addEventListener('pagehide',stopSpeech);
 function renderSendButtonHtml(isSmall) {
   const s = getSent();
   if (s) {
-    return '<span class="sent-pill' + (s.pending ? ' wait' : '') + '">' +
-      (s.pending ? 'Отправляется… (ждёт интернет)' : '✓ Отправлено учителю' + (s.at ? ' · ' + esc(s.at) : '')) +
-    '</span>';
+    if (s.pending) return '<button type="button" class="send-btn'+(isSmall?' small':'')+'" data-act="retrySend"'+(flushing?' disabled':'')+'>'+(flushing?'Sending…':'Retry sending to teacher')+'</button>';
+    return '<span class="sent-pill">✓ Отправлено учителю'+(s.at?' · '+esc(s.at):'')+'</span>';
   }
   return '<button type="button" class="send-btn' + (isSmall ? ' small' : '') + '" data-act="askSend">Отправить учителю на проверку</button>';
 }
@@ -1044,6 +1062,7 @@ function formatStory(text) {
 function renderTopBanner() {
   const s = getSent();
   if (s) {
+    if (s.pending) return '<div class="hw-banner"><strong>'+ (flushing?'Sending saved answers…':'Answers saved · not yet sent')+'</strong> '+esc(sendIssue||'The teacher has not received confirmation yet. Please keep this page open or retry sending.')+'</div>';
     return '<div class="hw-banner done-banner"><strong>✓ Работа отправлена учителю' + (s.at ? ' (' + esc(s.at) + ')' : '') + '.</strong> Все ответы зафиксированы (1 попытка) и уже доступны преподавателю в Homework Check.</div>';
   }
   return foldInfo('<p>После выбора варианта или нажатия «Сохранить ответ» исправить ответ нельзя. Правильные ответы проверит учитель после нажатия <strong>«Отправить учителю на проверку»</strong>.</p>', 'Homework rules · 1 attempt');
@@ -1402,18 +1421,11 @@ async function performSend() {
   const payload = buildTeacherPayload();
   const rec = { at: payload._at, data: payload, pending: true };
   setSent(rec);
-  let ok = false;
-  try {
-    await submitToSupabase(payload);
-    ok = true;
-  } catch {}
-  rec.pending = !ok;
-  setSent(rec);
-  render();
+  const ok = await flushPending();
   $('#resTitle').textContent = ok ? '✓ Работа отправлена учителю' : 'Работа сохранена';
   $('#resBody').textContent = ok
     ? 'Учитель уже видит все твои ответы и текст в Homework Check. Больше ничего делать не нужно — осталось только отправить голосовое в чат.'
-    : 'Сейчас нет связи с интернетом. Работа сохранена в этом браузере и уйдёт учителю автоматически, как только появится интернет.';
+    : 'Работа сохранена в этом браузере, но получение учителем пока не подтверждено. Нажми Retry sending to teacher или снова открой эту страницу на том же устройстве.';
   $('#resultDlg').showModal();
 }
 
@@ -1434,6 +1446,7 @@ document.addEventListener('click', ev => {
   const act = parts[0];
 
   if (act === 'go') { S.step = Number(parts[1]); stopTimer(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  if (act === 'retrySend') { flushPending(); return; }
   if (act === 'askSend') { openSendConfirm(); return; }
   if (act === 'warmPick') {
     if (S.warmAns[S.warmIx] !== undefined || isLockedAll()) return;
@@ -1581,7 +1594,7 @@ $('#guideBtn').onclick = () => {
 
 render();
 </script>
-<script src="../shared/hw-lock.js?v=20261205"></script>
+<script src="../shared/hw-lock.js?v=20261231-maya-send"></script>
 <script>HWLock.page({id:'maya:hw2c_midnight',home:'index.html'});</script>
 <script src="../shared/page-label.js?v=20261104"></script>
 </body>
