@@ -187,6 +187,154 @@ button{font:inherit}
 .wuGrid .tile span{display:block}
 @media(max-width:900px){.wuGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<style id="gabi-clean-dashboard">
+/* Unified navigation and dashboard. Scope all changes to the home screen. */
+.board {--rail:clamp(240px,19vw,286px);--navy:#103956;--accent:#187ba8;--soft:#eaf3f8;--edge:#d7e5ed;background:#173b56}
+.board .cover {left:var(--rail);width:calc(100% - var(--rail));min-width:0;object-fit:cover;object-position:center center}
+.board .coverShade {left:var(--rail);background:linear-gradient(180deg,rgba(8,36,55,.77) 0%,rgba(8,36,55,.45) 27%,transparent 48%,transparent 68%,rgba(8,36,55,.48) 100%)}
+.board .sidebar {width:var(--rail);padding:12px 12px 10px;background:#f4f8fa;border-right:1px solid #d5e2e8;box-shadow:none;backdrop-filter:none}
+.board .brand {padding:4px 4px 10px;margin-bottom:8px}
+.board .brand b {font-size:23px;color:var(--navy);letter-spacing:0}
+.board .brand span {font-size:10px;font-weight:600;letter-spacing:.06em;color:#567485}
+.board .navHeading {margin:12px 3px 6px;color:#527183;font-weight:700;font-size:10.5px;letter-spacing:.10em;text-transform:uppercase}
+.board .sidebar a.hwBtn,.board .sidebar a.olympiadBtn {display:flex;align-items:center;justify-content:space-between;gap:7px;min-height:39px;margin:0 0 5px;padding:8px 10px;border:1px solid var(--edge);background:#fff;color:var(--navy);border-radius:8px;box-shadow:none;font-family:Arial,sans-serif;font-size:14px;font-weight:600;letter-spacing:0;line-height:1.15;text-decoration:none}
+.board .sidebar a.hwBtn {background:#176d91;color:#fff;border-color:#176d91;font-weight:700}
+.board .sidebar a.olympiadBtn {min-height:45px}
+.board .sidebar a.olympiadBtn .olymText{display:flex;flex-direction:column;gap:2px;min-width:0}
+.board .sidebar a.olympiadBtn .olymText span{font-size:14px;font-weight:700}
+.board .sidebar a.olympiadBtn .olymText small{color:#5d7788;white-space:normal;font-size:10.5px;letter-spacing:0;font-weight:400}
+.board .sidebar a.olympiadBtn .olymArrow{color:#297ba2;font-size:17px;font-weight:400;flex:none}
+.board .sidebar a.olympiadBtn:hover,.board .sidebar a.olympiadBtn:focus-visible {background:#e5f1f7;border-color:#9fc6d9;filter:none;outline:2px solid #92bdd1;outline-offset:1px}
+.board .sidebar .hwNew {background:#fff;color:#176d91;font-size:10px;font-weight:700}
+.board .sidebar .module {margin-bottom:4px}
+.board .sidebar .moduleBtn{min-height:35px;padding:5px 8px;grid-template-columns:26px minmax(0,1fr) 12px;gap:7px;border:1px solid #dfeaf0;border-radius:8px;background:#fff;box-shadow:none;color:var(--navy)}
+.board .sidebar .moduleBtn .num{width:24px;height:24px;border-radius:6px;background:#e6f0f6;color:#176d91;font-size:12px}
+.board .sidebar .moduleBtn .name{font-size:13px;font-weight:600;line-height:1.2}
+.board .sidebar .moduleBtn.open,.board .sidebar .moduleBtn:hover{background:#e7f2f8;border-color:#a6c8da;box-shadow:none}
+.board .sidebar .lessonBtn{border-radius:6px;padding:7px 8px;min-height:31px;font-size:12px;font-weight:500;line-height:1.25;color:#294c65;box-shadow:none}
+.board .hero {left:var(--rail);background:none;min-width:0}
+.board .heroTop{max-width:none;padding:26px 26px 0;color:#fff}
+.board .heroTop .hi{display:block;letter-spacing:.07em;padding:0;border:0;background:none;backdrop-filter:none;font-size:11px;font-weight:600;color:#d9e8ef}
+.board .heroTop h1{font-size:clamp(30px,3.2vw,48px);font-weight:700;letter-spacing:-.03em;line-height:1.1;margin:7px 0 0;text-shadow:0 2px 8px #18394a80}
+.board .heroTop h1 em{color:#d8eaf5}
+.board .heroTop p{font-size:clamp(12px,1.15vw,17px);margin:5px 0 0;font-weight:500;color:#e5eff5;text-shadow:0 1px 5px #18394a}
+.board .heroActions{display:flex;align-items:stretch;gap:10px;margin-top:12px;max-width:100%;width:fit-content}
+.board .go{margin:0;background:#f7fbfd;color:var(--navy);border:1px solid #d1e4ee;box-shadow:0 3px 12px #082a4430;border-radius:10px;padding:9px 13px;gap:10px;min-width:0;flex:1}
+.board .go i{width:34px;height:34px;background:#187ba8}
+.board .go i::after{border-left-color:#fff;border-left-width:11px;border-top-width:7px;border-bottom-width:7px}
+.board .go small{font-size:10px;letter-spacing:.08em;color:#36718e}
+.board .go b{font-size:clamp(14px,1.45vw,20px);line-height:1.22}
+.board .go .prog{font-size:11px;font-weight:500;gap:7px;margin-top:4px;color:#557486}
+.board .go .prog span{height:4px;width:65px;background:#d6e5ec}
+.board .hero .wuBtn{position:static;inset:auto;min-height:0;align-items:center;justify-content:center;flex:none;padding:0 13px;background:#e8f3fa;border:1px solid #cfe3ed;border-radius:10px;color:#173c57;box-shadow:0 3px 12px #082a4430;font:700 13px Arial,sans-serif;letter-spacing:0}
+.board .hero .wuBtn i{width:27px;height:27px;background:#187ba8}
+.board .hero .wuBtn i:after{border-width:6px 0 6px 9px;border-color:transparent transparent transparent white}
+.board .go:hover,.board .hero .wuBtn:hover{transform:none;background:#dceef8}
+.board .go:active{transform:none;box-shadow:none}
+.board .dock{display:grid;gap:10px;padding:12px 20px 16px}
+.board .dock:not(.mod){grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.board .dock .tile{min-height:74px;border-radius:10px;padding:8px;gap:8px;box-shadow:0 2px 10px #12354b33;color:var(--navy);background:#f8fbfd;backdrop-filter:none;border:1px solid #e0eaf0}
+.board .dock .tile:hover{background:#e7f2f9;transform:none}
+.board .dock .tile .th{width:48px;min-width:48px;border-radius:7px}
+.board .dock .tile .th.num{background:#d8eaf4}
+.board .dock .tile .th.num u{color:#1b668c;font:700 23px Arial,sans-serif}
+.board .dock .tile small{font-size:10px;font-weight:600;letter-spacing:.03em;color:#537b92}
+.board .dock .tile b{font-size:clamp(12px,1.1vw,16px);font-weight:700;line-height:1.18}
+.board .dock .tile span{font-size:11px;font-weight:400;line-height:1.2;color:#638096}
+.board .dock .tile.word{padding:0;background:transparent;box-shadow:none;border:0}
+.board .dock .tile.word .fa,.board .dock .tile.word .fb{background:#e9f4fa;color:var(--navy);border:1px solid #d5e5ee;border-radius:10px;box-shadow:0 2px 10px #12354b33;padding:10px 12px}
+.board .dock .tile.word .fa small,.board .dock .tile.word .fb small{color:#527d93}
+.board .dock .tile.word .fa span,.board .dock .tile.word .fb span{color:#335e79}
+.board .dock.mod .tile .th{width:100%;min-width:0}
+.board .wuBox{background:#f4f8fa;border-radius:12px}
+.board .wuGrid .tile{border-radius:10px;box-shadow:none}
+@media(min-width:761px) and (max-height:640px){
+ .board .sidebar{padding:8px 10px}
+ .board .brand{padding-bottom:6px;margin-bottom:5px}
+ .board .navHeading{margin-top:7px;margin-bottom:4px}
+ .board .sidebar a.hwBtn{min-height:34px;padding:5px 8px}
+ .board .sidebar a.olympiadBtn{min-height:39px;padding:5px 8px;margin-bottom:4px}
+ .board .sidebar .moduleBtn{min-height:32px}
+ .board .heroTop{padding:24px 20px 0}
+ .board .heroActions{margin-top:9px}
+ .board .dock{padding:8px 14px 12px;gap:8px}
+}
+@media(min-width:761px) and (max-width:1050px){
+ .board .dock .tile .th{display:none}
+ .board .dock.mod .tile .th{display:grid}
+ .board .go .prog span{display:none}
+}
+@media(max-width:760px){
+ html,body{overflow:auto;height:auto;min-height:100%}
+ .board{--rail:0px;position:relative;display:flex;flex-direction:column;height:auto!important;min-height:100dvh;width:100%;overflow:visible}
+ .board .cover{position:absolute;top:0;left:0;right:0;width:100%;height:420px;min-height:0;object-position:center center}
+ .board .coverShade{height:420px;left:0}
+ .board .hero{position:relative;left:0;right:0;top:auto;bottom:auto;min-height:440px}
+ .board .heroTop{padding:26px 14px 0}
+ .board .heroTop p{display:block;font-size:12px}
+ .board .heroActions{gap:7px}
+ .board .go{padding:8px;gap:7px}.board .go i{width:28px;height:28px}
+ .board .go .prog{display:block}.board .go .prog span{display:none}
+ .board .hero .wuBtn{padding:0 9px;font-size:12px;flex-direction:column;gap:3px}
+ .board .dock{gap:7px;padding:12px 12px 16px}
+ .board .dock:not(.mod){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .board .dock .tile{min-height:66px}
+ .board .dock .tile .th{display:none}
+ .board .sidebar{position:relative;width:100%;height:auto;overflow:visible;padding:13px 15px}
+ .board .sidebar .olympiadBtn{min-height:45px}
+ .board .sidebar .moduleBtn{min-height:38px}
+ .board .wuLayer{position:fixed}.board .wuGrid{grid-template-columns:1fr}
+}
+</style>
+<style id="gabi-larger-controls">
+.board .sidebar {padding:10px 12px}
+.board .brand b{font-size:25px}
+.board .brand span{font-size:12px;line-height:1.2}
+.board .navHeading{font-size:12px;letter-spacing:.04em}
+.board .sidebar a.hwBtn,.board .sidebar .olymMenu>summary{
+ min-height:43px;line-height:1.25;font-size:16px;font-weight:700;border-radius:8px;
+ display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px;margin:0;
+}
+.board .sidebar .olymMenu{margin:7px 0 12px}
+.board .sidebar .olymMenu>summary{list-style:none;background:#fff;color:#103956;border:1px solid #c8dce7;cursor:pointer}
+.board .sidebar .olymMenu>summary::-webkit-details-marker{display:none}
+.board .sidebar .olymMenu>summary::after{content:"›";font-size:24px;color:#297ba2;line-height:1;transition:transform .15s}
+.board .sidebar .olymMenu[open]>summary::after{transform:rotate(90deg)}
+.board .sidebar .olymMenu>summary:hover,.board .sidebar .olymMenu>summary:focus-visible{background:#e5f1f7;outline:2px solid #92bdd1;outline-offset:1px}
+.board .sidebar .olymLinks{display:grid;gap:4px;padding-top:5px}
+.board .sidebar .olymLinks a.olympiadBtn{min-height:44px;margin:0;padding:7px 9px;border-radius:7px;background:#fff}
+.board .sidebar .olymLinks .olymText span{font-size:15px;line-height:1.2}
+.board .sidebar .olymLinks .olymText small{font-size:12px;line-height:1.15}
+.board .sidebar .moduleBtn{min-height:40px;padding:5px 8px;grid-template-columns:28px minmax(0,1fr) 12px}
+.board .sidebar .moduleBtn .name{font-size:15.5px;line-height:1.2}
+.board .sidebar .moduleBtn .num{font-size:13px;width:26px;height:26px}
+.board .sidebar .lessonBtn{font-size:14px;min-height:36px}
+.board .heroTop .hi{font-size:13px}
+.board .heroTop p{font-size:16px}
+.board .go small,.board .go .prog{font-size:12px}
+.board .go b{font-size:clamp(16px,1.5vw,21px)}
+.board .hero .wuBtn{font-size:15px}
+.board .dock .tile small{font-size:12px;letter-spacing:0;line-height:1.1}
+.board .dock .tile b{font-size:clamp(15px,1.25vw,18px)}
+.board .dock .tile span{font-size:12px}
+.board .dock .tile{min-height:82px}
+@media(min-width:761px) and (max-width:1180px){
+ .board .dock .tile .th{display:none}
+ .board .dock.mod .tile .th{display:grid}
+}
+@media(min-width:761px) and (max-height:640px){
+ .board .sidebar .moduleBtn{min-height:37px}
+ .board .sidebar a.hwBtn,.board .sidebar .olymMenu>summary{min-height:39px}
+ .board .sidebar .olymMenu{margin:5px 0 7px}
+}
+@media(max-width:760px){
+ .board .heroTop p{font-size:14px}
+ .board .hero .wuBtn{font-size:13px}
+ .board .go b{font-size:15px}
+ .board .go .prog{font-size:12px}
+ .board .dock .tile{min-height:80px}
+}
+</style>
 </head>
 <body>
 <main class="board" id="board" aria-label="Gabi English Hub Gateway to the World B1 interactive board">
@@ -195,12 +343,11 @@ button{font:inherit}
   <div class="loader" id="loader">LOADING GABI HUB…</div>
 
   <section class="hero" id="hero" aria-label="Home">
-    <button class="wuBtn" id="wuBtn" type="button"><i></i>WARM-UP</button>
     <div class="heroTop">
       <span class="hi" id="hi">WELCOME BACK, GABI</span>
       <h1>Your English <em>Hub</em></h1>
       <p>Gateway to the World B1 · Module 3 of 10 · Plurilingual</p>
-      <button class="go" id="continueBtn"><i></i><div><small>CONTINUE</small><b>Module 3 · Lesson 2 · The language that never sleeps</b><div class="prog"><span><u id="progFill" style="width:0"></u></span><em id="progText" style="font-style:normal"></em></div></div></button>
+      <div class="heroActions"><button class="go" id="continueBtn"><i></i><div><small>CONTINUE</small><b>Module 3 · Lesson 2 · The language that never sleeps</b><div class="prog"><span><u id="progFill" style="width:0"></u></span><em id="progText" style="font-style:normal"></em></div></div></button><button class="wuBtn" id="wuBtn" type="button"><i></i>Warm-up</button></div>
     </div>
     <div class="dock">
       <button class="tile word" id="wordTile" aria-label="Word of the day, tap to flip"><div class="fl"><div class="fa"><small>WORD OF THE DAY · TAP</small><b id="wodWord"></b><span>What does it mean?</span></div><div class="fb"><small id="wodWord2"></small><span id="wodDef"></span></div></div></button>
@@ -209,11 +356,14 @@ button{font:inherit}
 
   <aside class="sidebar" aria-label="Modules">
     <div class="brand"><b>GABI</b><span>GATEWAY B1 + FOCUS 2</span></div>
-    <a class="hwBtn" id="hwBtn" href="../gabi-homework/teacher-check.html?v=20261209public">HOMEWORK GABI</a>
-    <a class="olympiadBtn" href="olympiad-dec23.html?v=20261223" style="background:linear-gradient(135deg,#127b82,#246d94)"><span>23 DEC · OLYMPIAD LAB</span><small>↗</small></a>
-    <a class="olympiadBtn" href="culture-archive/"><span>СТРАНОВЕДЕНИЕ</span><small>ВсОШ 7–8 ↗</small></a>
-    <a class="olympiadBtn" href="municipal-olympiad-review.html" style="background:linear-gradient(135deg,#147c77,#239d92)" title="Разбор муниципальной олимпиады · Reading · Use of English · Writing · Gateway B1"><span>РАЗБОР ОЛИМПИАДЫ</span><small>2026–27 ↗</small></a>
-    <a class="olympiadBtn" id="olympiadBtn" href="olympiad-lab/?v=20261122-formats-v3-refresh" target="_blank" rel="noopener noreferrer" title="Олимпиадный тренажёр: Speaking · Writing · Culture"><span>ОЛИМПИАДЫ</span><small>LAB 03 ↗</small></a>
+    <a class="hwBtn" id="hwBtn" href="../gabi-homework/teacher-check.html?v=20261209public">Homework Gabi</a>
+    <details class="olymMenu"><summary>Олимпиады</summary><div class="olymLinks">
+    <a class="olympiadBtn" href="olympiad-dec23.html?v=20261223"><div class="olymText"><span>Olympiad Lab</span><small>23 December</small></div><b class="olymArrow" aria-hidden="true">›</b></a>
+    <a class="olympiadBtn" href="culture-archive/"><div class="olymText"><span>Страноведение</span><small>ВсОШ 7–8</small></div><b class="olymArrow" aria-hidden="true">›</b></a>
+    <a class="olympiadBtn" href="municipal-olympiad-review.html" title="Разбор муниципальной олимпиады · Reading · Use of English · Writing · Gateway B1"><div class="olymText"><span>Разбор олимпиады</span><small>2026–27</small></div><b class="olymArrow" aria-hidden="true">›</b></a>
+    <a class="olympiadBtn" id="olympiadBtn" href="olympiad-lab/?v=20261122-formats-v3-refresh" target="_blank" rel="noopener noreferrer" title="Олимпиадный тренажёр: Speaking · Writing · Culture"><div class="olymText"><span>Олимпиадный тренажёр</span><small>Lab 03 · Speaking, Writing, Culture</small></div><b class="olymArrow" aria-hidden="true">↗</b></a>
+    </div></details>
+    <div class="navHeading">Gateway B1 · Modules</div>
     <div id="moduleNav"></div>
   </aside>
   <div class="wuLayer" id="wuLayer" aria-hidden="true">
