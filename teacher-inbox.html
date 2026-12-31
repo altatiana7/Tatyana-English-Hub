@@ -36,7 +36,7 @@ const legacyKatyaId=id=>/^exam-20261216:(g(?:1[1-9]|20)|wf(?:[1-9]|10)|v1[1-5])$
 // Exact historical assignment IDs from Arina's own homework portal; preserve IDs and existing submissions.
 const arinaHomeworkIds=new Set(["hw1230-r","hw1230-g","hw1230-wf","hw1230-e1","hw1230-e2","hw1230-essay","hw1230-iv19","hw1230-iv33","hw1230-iv26","hw1230-iv10","hw1230-iv16","hw1230-photo","hw1220-ng","hw1220-nv","hw1220-e1","hw1220-e2","hw1220-e3","hw1220-e4","hw1220-e5","hw1220-e6","hw1223-listening23"]);
 const type=r=>{const id=String(r.test_id||''), title=String(r.test_title||'');
-const prefix=[['katya-ege:','Катя ЕГЭ'],['arina:','Арина'],['gabi:','Габи'],['varya:','Варя'],['vika:','Вика'],['timofey:','Тимофей']];
+const prefix=[['katya-ege:','Катя ЕГЭ'],['arina:','Арина'],['gabi:','Габи'],['varya:','Варя'],['maya:','Майя'],['vika:','Вика'],['timofey:','Тимофей']];
 for(const [p,n] of prefix)if(id.startsWith(p))return n;
 if(arinaHomeworkIds.has(id))return 'Арина';
 if(legacyKatyaId(canonicalKatyaId(id))||/^Катя\s*[·:–—]/i.test(title))return 'Катя ЕГЭ';
