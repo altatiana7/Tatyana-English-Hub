@@ -36,7 +36,7 @@ window.HWLock=(function(){
     const full=new Set(),parts=new Map();
     try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i)||'';let m;
       if(k.indexOf('hw-sent:')===0){const v=LS(k);if(v&&v!=='null')full.add(k.slice(8));}
-      else if((m=k.match(/^(katya|rita|maya)-sent-(.+)$/))){const v=LS(k);if(v&&v!=='null')full.add(PFX[m[1]]+m[2]);}
+      else if((m=k.match(/^(katya|rita|maya)-sent-(.+)$/))){const v=LS(k);if(v&&v!=='null'){if(k==='maya-sent-hw2c_midnight'){let rec;try{rec=JSON.parse(v)}catch(e){}if(rec&&(rec.pending||(!rec.verified&&rec.data&&Array.isArray(rec.data.sections))))continue;}full.add(PFX[m[1]]+m[2]);}}
       else if(k.indexOf('hw-parts:')===0){let rec=null;try{rec=JSON.parse(LS(k)||'null')}catch(e){}
         if(rec&&rec.rows&&rec.rows.length){let best=null;rec.rows.forEach(r=>{best=better(best,count(r.title))});
           const tid=(rec.rows[0].tid||'').replace(PART,'')||k.slice(9);
