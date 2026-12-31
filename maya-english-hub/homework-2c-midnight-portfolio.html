@@ -805,11 +805,16 @@ async function submitToSupabase(payload) {
 }
 
 async function checkRemoteSent() {
-  if (getSent()) return;
+  const saved = getSent();
+  if (saved && (saved.pending || saved.verified)) return;
   try {
     if (await confirmedOnServer()) {
-      setSent({ at: '', data: {}, pending: false });
+      setSent(saved ? {...saved,verified:true} : {at:'',data:{},pending:false,verified:true});
       render();
+    } else if (saved && saved.data && Array.isArray(saved.data.sections)) {
+      // Recover legacy local "sent" marks that were never confirmed by the server.
+      setSent({...saved,pending:true});
+      await flushPending();
     }
   } catch {}
 }
@@ -826,6 +831,7 @@ async function flushPending() {
     if (!o.data || !Array.isArray(o.data.sections)) throw new Error('missing_saved_payload');
     await submitToSupabase(o.data);
     o.pending = false;
+    o.verified = true;
     setSent(o);
     if (window.HWLock && typeof window.HWLock.forget === 'function') window.HWLock.forget();
     return true;
@@ -1018,6 +1024,7 @@ window.addEventListener('pagehide',stopSpeech);
 function renderSendButtonHtml(isSmall) {
   const s = getSent();
   if (s) {
+    if (!s.pending && !s.verified && s.data && Array.isArray(s.data.sections)) return '<button type="button" class="send-btn'+(isSmall?' small':'')+'" data-act="verifySend">Verify delivery</button>';
     if (s.pending) return '<button type="button" class="send-btn'+(isSmall?' small':'')+'" data-act="retrySend"'+(flushing?' disabled':'')+'>'+(flushing?'Sending…':'Retry sending to teacher')+'</button>';
     return '<span class="sent-pill">✓ Отправлено учителю'+(s.at?' · '+esc(s.at):'')+'</span>';
   }
@@ -1062,6 +1069,7 @@ function formatStory(text) {
 function renderTopBanner() {
   const s = getSent();
   if (s) {
+    if (!s.pending && !s.verified && s.data && Array.isArray(s.data.sections)) return '<div class="hw-banner"><strong>Checking delivery of saved answers…</strong></div>';
     if (s.pending) return '<div class="hw-banner"><strong>'+ (flushing?'Sending saved answers…':'Answers saved · not yet sent')+'</strong> '+esc(sendIssue||'The teacher has not received confirmation yet. Please keep this page open or retry sending.')+'</div>';
     return '<div class="hw-banner done-banner"><strong>✓ Работа отправлена учителю' + (s.at ? ' (' + esc(s.at) + ')' : '') + '.</strong> Все ответы зафиксированы (1 попытка) и уже доступны преподавателю в Homework Check.</div>';
   }
@@ -1446,6 +1454,7 @@ document.addEventListener('click', ev => {
   const act = parts[0];
 
   if (act === 'go') { S.step = Number(parts[1]); stopTimer(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  if (act === 'verifySend') { checkRemoteSent(); return; }
   if (act === 'retrySend') { flushPending(); return; }
   if (act === 'askSend') { openSendConfirm(); return; }
   if (act === 'warmPick') {
