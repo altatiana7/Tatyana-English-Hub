@@ -19,11 +19,12 @@
 .it .n{font:900 12px Arial,sans-serif;color:#6b6880;margin-right:4px}.it .a{font-weight:700}.it.bad .a{color:var(--bad);text-decoration:line-through}.it .r{color:var(--ok);font-weight:700;margin-left:6px}
 .only{font:700 13px Arial,sans-serif;color:var(--p);margin-left:10px;cursor:pointer;user-select:none}
 .hideOk .it.ok{display:none}
+.previews{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}.previews a{display:block;color:var(--p);background:#fff;text-decoration:none;padding:8px 12px;border:1px solid var(--line);border-radius:8px;font:700 13px Arial,sans-serif}.previews a:hover{background:#eee7fc}.previewnote{font:12px Arial,sans-serif;color:#6b6880;margin:0 0 9px}
 @media(max-width:700px){.items{grid-template-columns:1fr}}
 </style></head><body>
 <div class="wrap">
   <div class="bar"><h1>Майя · Homework Check</h1><button id="reload">Обновить</button></div>
-  <div id="out"><div class="msg">Загрузка…</div></div>
+  <div class="previews"><a href="../maya-english-hub/homework-2c-midnight-portfolio.html?mode=teacher-preview&amp;v=20261231-part2" target="_top">Part 1 · The Midnight Portfolio</a><a href="../maya-english-hub/homework-2c-vocabulary-bridge.html?mode=teacher-preview&amp;v=20261231-part2" target="_top">Part 2 · Revision &amp; Practice</a></div><p class="previewnote">Открыть задания для просмотра или работы на уроке без отправки результатов.</p><div id="out"><div class="msg">Загрузка…</div></div>
 </div>
 <script>
 (()=>{
@@ -32,10 +33,10 @@ const H={'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/
 const PFX='maya:',out=document.getElementById('out');
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 function code(ask){let c='';try{c=localStorage.getItem('arina-teacher-code')||''}catch(e){}
-  if(!c&&ask){c=(prompt('Пароль учителя к результатам (тот же, что для работ Арины и Кати):')||'').trim();if(c)try{localStorage.setItem('arina-teacher-code',c)}catch(e){}}return c}
-async function load(){
+  if(!c&&ask){c=(prompt('Пароль учителя к результатам Майи:')||'').trim();if(c)try{localStorage.setItem('arina-teacher-code',c)}catch(e){}}return c}
+async function load(ask=false){
   out.innerHTML='<div class="msg">Загрузка…</div>';
-  const c=code(true);if(!c){out.innerHTML='<div class="msg">Нужен пароль учителя. Нажмите «Обновить».</div>';return}
+  const c=code(ask);if(!c){out.innerHTML='<div class="msg">Нужен пароль учителя. Нажмите «Обновить».</div>';return}
   let r;try{r=await fetch(DB+'/rest/v1/rpc/get_arina_homework',{method:'POST',headers:H,body:JSON.stringify({p_teacher_code:c})})}catch(e){out.innerHTML='<div class="msg">Нет связи с базой. Проверьте интернет и нажмите «Обновить».</div>';return}
   if(r.status===400||r.status===401||r.status===403){try{localStorage.removeItem('arina-teacher-code')}catch(e){}out.innerHTML='<div class="msg">Неверный пароль. Нажмите «Обновить» и введите снова.</div>';return}
   if(!r.ok){out.innerHTML='<div class="msg">Не удалось загрузить работы. Нажмите «Обновить».</div>';return}
@@ -45,12 +46,12 @@ async function load(){
     /* работа отправлена по частям: в каждой записи только блоки, ушедшие в этой части */
     if(P){const base=String(x.test_id||'').split('~p')[0];const maps={'maya:hw2a':{v:0,t:1,s:2},'maya:hw2b':{a:0,b:1,l:2},'maya:hw2bphoto':{g:0,pa:1,pb:2,pc:3}};const ix=maps[base]||{};secs=secs.filter((section,i)=>(P.ids||[]).some(id=>ix[id]===i));d.total=secs.reduce((a,section)=>a+Number(section.score||0),0);d.max=secs.reduce((a,section)=>a+Number(section.max||0),0);d.summary='часть '+P.k+(P.final?' · всё отправлено':': отправлено '+(P.all||[]).length+' из '+P.total)+' · в этой части '+(P.ids||[]).length+' блок(а)';}
     const at=d._at||new Date(x.created_at).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
-    const body=secs.map(s=>s.text?`<div class="sec"><h3>${esc(s.name)} · ${s.words||0} words</h3><div class="it" style="white-space:pre-wrap;font-size:17px;line-height:1.5">${esc((s.items&&s.items[0]&&s.items[0].a)||'нет текста')}</div></div>`:`<div class="sec"><h3>${esc(s.name)} · ${s.score} / ${s.max}</h3><div class="items">${(s.items||[]).map(it=>{const ok=it.a===it.right;
+    const body=secs.map(s=>s.text?`<div class="sec"><h3>${esc(s.name)} · ${s.words||0} words</h3><div class="it" style="white-space:pre-wrap;font-size:17px;line-height:1.5">${esc((s.items&&s.items[0]&&s.items[0].a)||'нет текста')}</div></div>`:`<div class="sec"><h3>${esc(s.name)} · ${s.score} / ${s.max}</h3><div class="items">${(s.items||[]).map(it=>{const ok=String(x.test_id)==='maya:hw2c_vocab_bridge_20261231'&&typeof it.ok==='boolean'?it.ok:it.a===it.right;
       return `<div class="it ${ok?'ok':'bad'}"><span class="n">${it.n}</span>${esc(it.q)}<br><span class="a">${esc(it.a||'нет ответа')}</span>${ok?'':`<span class="r">${esc(it.right)}</span>`}</div>`}).join('')}</div></div>`).join('')||'<div class="msg">Нет подробностей.</div>';
     return `<div class="work${k===0?' open':''}"><div class="head"><b>${esc(x.test_title)}</b><span class="at">${esc(at)}</span><span class="sum">${d.total!=null?d.total+' / '+d.max:''}${d.summary?' · '+esc(d.summary):''}</span><span class="only">только ошибки</span></div><div class="body">${body}</div></div>`}).join('');
   out.querySelectorAll('.work').forEach(w=>{w.querySelector('.head').onclick=e=>{if(e.target.classList.contains('only')){w.classList.add('open');w.classList.toggle('hideOk');return}w.classList.toggle('open')}});
 }
-document.getElementById('reload').onclick=load;load();
+document.getElementById('reload').onclick=()=>load(true);load(false);
 })();
 </script>
 <script src="../shared/page-label.js?v=20261104"></script>
